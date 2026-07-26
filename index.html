@@ -122,32 +122,44 @@
     <div class="container">
       <div class="energy-flow-container">
         <div class="energy-node node-1 reveal stagger-1">
-          <div class="energy-node-icon">☀️</div>
+          <div class="energy-node-icon">
+            <i data-lucide="sun"></i>
+          </div>
           <div class="energy-node-label">Sunlight</div>
         </div>
         <div class="energy-arrow reveal stagger-2">→</div>
         <div class="energy-node node-2 reveal stagger-2">
-          <div class="energy-node-icon">🔋</div>
+          <div class="energy-node-icon">
+            <i data-lucide="solar-panel"></i>
+          </div>
           <div class="energy-node-label">Solar Panels</div>
         </div>
         <div class="energy-arrow reveal stagger-3">→</div>
         <div class="energy-node node-3 reveal stagger-3">
-          <div class="energy-node-icon">⚡</div>
+          <div class="energy-node-icon">
+            <i data-lucide="zap"></i>
+          </div>
           <div class="energy-node-label">Clean Energy</div>
         </div>
         <div class="energy-arrow reveal stagger-4">→</div>
         <div class="energy-node node-4 reveal stagger-4">
-          <div class="energy-node-icon">🏠</div>
+          <div class="energy-node-icon">
+            <i data-lucide="home"></i>
+          </div>
           <div class="energy-node-label">Homes</div>
         </div>
         <div class="energy-arrow reveal stagger-5">→</div>
         <div class="energy-node node-5 reveal stagger-5">
-          <div class="energy-node-icon">🏢</div>
+          <div class="energy-node-icon">
+            <i data-lucide="building-2"></i>
+          </div>
           <div class="energy-node-label">Businesses</div>
         </div>
         <div class="energy-arrow reveal stagger-6">→</div>
         <div class="energy-node node-6 reveal stagger-6">
-          <div class="energy-node-icon">🚗</div>
+          <div class="energy-node-icon">
+            <i data-lucide="car"></i>
+          </div>
           <div class="energy-node-label">EV Charging</div>
         </div>
       </div>
@@ -155,65 +167,64 @@
   </div>
 
   <!-- ============================================
-       ABOUT SECTION
+       ABOUT SECTION (Redesigned)
        ============================================ -->
-  <section class="section section-white" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-content">
-          <div class="section-label reveal">
-            About Flyby Power
+  <section class="about-redesign-section" id="about">
+    <div class="about-bg-wrapper">
+      <img src="images/solar-commercial.png" alt="Commercial rooftop solar installation" class="about-bg-image">
+      <div class="about-bg-overlay"></div>
+    </div>
+    <div class="container about-container-flex">
+      <div class="about-glass-card">
+        <div class="about-eyebrow">ABOUT FLYBY POWER</div>
+        <h2 class="about-headline">Your Trusted Partner in <span class="highlight">Renewable Energy</span></h2>
+        <p class="about-paragraph">
+          We help homes, businesses, and institutions transition toward clean, reliable energy. From solar panel installation and preventive maintenance to EV charging infrastructure and technical training, our solutions are designed to reduce energy costs while improving efficiency and sustainability.
+        </p>
+        
+        <div class="about-redesign-features">
+          <div class="about-redesign-feature">
+            <div class="about-feature-icon-wrapper">
+              <i data-lucide="sun"></i>
+            </div>
+            <span class="about-feature-label">Solar Experts</span>
           </div>
-          <h2 class="reveal">Your Trusted Partner in <span style="color: var(--color-green-500);">Renewable
-              Energy</span></h2>
-          <p class="reveal">We help homes, businesses, and institutions shift toward clean and reliable energy. From solar panel installation to EV charging infrastructure, technical training, and wind energy solutions — our services are designed to reduce energy costs and improve efficiency.</p>
-          <div class="about-features">
-            <div class="about-feature reveal stagger-1">
-              <div class="about-feature-icon">
-                <i data-lucide="sun" style="width:20px;height:20px;color:white"></i>
-              </div>
-              <span>Solar Experts</span>
+          <div class="about-redesign-feature">
+            <div class="about-feature-icon-wrapper">
+              <i data-lucide="shield-check"></i>
             </div>
-            <div class="about-feature reveal stagger-2">
-              <div class="about-feature-icon">
-                <i data-lucide="shield-check" style="width:20px;height:20px;color:white"></i>
-              </div>
-              <span>Certified Team</span>
+            <span class="about-feature-label">Certified Team</span>
+          </div>
+          <div class="about-redesign-feature">
+            <div class="about-feature-icon-wrapper">
+              <i data-lucide="leaf"></i>
             </div>
-            <div class="about-feature reveal stagger-3">
-              <div class="about-feature-icon">
-                <i data-lucide="trending-up" style="width:20px;height:20px;color:white"></i>
-              </div>
-              <span>Cost Savings</span>
+            <span class="about-feature-label">Eco-Friendly</span>
+          </div>
+          <div class="about-redesign-feature">
+            <div class="about-feature-icon-wrapper">
+              <i data-lucide="zap"></i>
             </div>
-            <div class="about-feature reveal stagger-4">
-              <div class="about-feature-icon">
-                <i data-lucide="leaf" style="width:20px;height:20px;color:white"></i>
-              </div>
-              <span>Eco-Friendly</span>
+            <span class="about-feature-label">EV Solutions</span>
+          </div>
+          <div class="about-redesign-feature">
+            <div class="about-feature-icon-wrapper">
+              <i data-lucide="trending-up"></i>
             </div>
-            <div class="about-feature reveal stagger-5">
-              <div class="about-feature-icon">
-                <i data-lucide="zap" style="width:20px;height:20px;color:white"></i>
-              </div>
-              <span>EV Solutions</span>
-            </div>
+            <span class="about-feature-label">Cost Savings</span>
           </div>
         </div>
-        <div class="about-visual reveal-right">
-          <div class="about-image-wrapper">
-            <img src="images/solar-installation.png" alt="Professional solar panel installation by Flyby Power team"
-              loading="lazy" decoding="async">
+
+        <div class="about-redesign-divider"></div>
+
+        <div class="about-redesign-stats">
+          <div class="about-redesign-stat">
+            <div class="about-redesign-stat-val" data-target="500" data-suffix="+">0</div>
+            <div class="about-redesign-stat-label">Installations</div>
           </div>
-          <div class="about-stats">
-            <div class="about-stat reveal stagger-2">
-              <div class="about-stat-number counter" data-target="500">0</div>
-              <div class="about-stat-label">Installations</div>
-            </div>
-            <div class="about-stat reveal stagger-3">
-              <div class="about-stat-number counter" data-target="98">0</div>
-              <div class="about-stat-label">% Satisfaction</div>
-            </div>
+          <div class="about-redesign-stat">
+            <div class="about-redesign-stat-val" data-target="98" data-suffix="%">0</div>
+            <div class="about-redesign-stat-label">Customer Satisfaction</div>
           </div>
         </div>
       </div>
@@ -234,121 +245,181 @@
           <h2>Powering a cleaner, smarter future</h2>
           <p>We deliver smart green energy solutions that cut costs and power a cleaner future.</p>
         </div>
-        <div class="services-header-right">
-          <button class="carousel-nav-btn prev-btn" id="servicesPrevBtn" aria-label="Previous service">
-            <i data-lucide="arrow-left" style="width:20px;height:20px"></i>
-          </button>
-          <button class="carousel-nav-btn next-btn" id="servicesNextBtn" aria-label="Next service">
-            <i data-lucide="arrow-right" style="width:20px;height:20px"></i>
-          </button>
-        </div>
       </div>
 
-      <div class="services-carousel-wrapper" id="servicesCarouselWrapper">
-        <div class="services-carousel" id="servicesCarousel">
-          <!-- Solar Panel Installation -->
-          <div class="service-carousel-card">
-            <div class="card-image-wrapper">
-              <img src="images/solar-installation.png" alt="Solar Panel Installation" loading="lazy">
+      <div class="services-carousel-outer">
+        <button class="carousel-nav-btn prev-btn" id="servicesPrevBtn" aria-label="Previous service">
+          <i data-lucide="arrow-left" style="width:20px;height:20px"></i>
+        </button>
+
+        <div class="services-carousel-wrapper" id="servicesCarouselWrapper">
+          <div class="services-carousel" id="servicesCarousel">
+            <!-- Solar Panel Installation -->
+            <div class="service-carousel-card">
+              <div class="card-image-wrapper">
+                <img src="images/solar-installation.png" alt="Solar Panel Installation" loading="lazy">
+              </div>
+              <div class="card-content">
+                <h3>Solar Panel Installation</h3>
+                <p>Residential and commercial solar panel installation with professional design and commissioning.</p>
+              </div>
             </div>
-            <div class="card-content">
-              <h3>Solar Panel Installation</h3>
-              <p>Residential and commercial solar panel installation with professional design and commissioning.</p>
+
+            <!-- EV Charger Installation -->
+            <div class="service-carousel-card">
+              <div class="card-image-wrapper">
+                <img src="images/ev-charger.png" alt="EV Charger Installation" loading="lazy">
+              </div>
+              <div class="card-content">
+                <h3>EV Charger Installation</h3>
+                <p>Installation of EV chargers for homes, commercial spaces, and public locations.</p>
+              </div>
+            </div>
+
+            <!-- Technical Training -->
+            <div class="service-carousel-card">
+              <div class="card-image-wrapper">
+                <img src="images/training.png" alt="Technical Training" loading="lazy">
+              </div>
+              <div class="card-content">
+                <h3>Technical Training</h3>
+                <p>Practical training programs focusing on solar technology and maintenance.</p>
+              </div>
+            </div>
+
+            <!-- Wind Energy -->
+            <div class="service-carousel-card">
+              <div class="card-image-wrapper">
+                <img src="images/wind-turbines.png" alt="Wind Energy" loading="lazy">
+              </div>
+              <div class="card-content">
+                <h3>Wind Energy</h3>
+                <p>Wind energy solutions and consultation for residential and commercial systems.</p>
+              </div>
             </div>
           </div>
-
-
-
-          <!-- EV Charger Installation -->
-          <div class="service-carousel-card">
-            <div class="card-image-wrapper">
-              <img src="images/ev-charger.png" alt="EV Charger Installation" loading="lazy">
-            </div>
-            <div class="card-content">
-              <h3>EV Charger Installation</h3>
-              <p>Installation of EV chargers for homes, commercial spaces, and public locations.</p>
-            </div>
-          </div>
-
-          <!-- Technical Training -->
-          <div class="service-carousel-card">
-            <div class="card-image-wrapper">
-              <img src="images/training.png" alt="Technical Training" loading="lazy">
-            </div>
-            <div class="card-content">
-              <h3>Technical Training</h3>
-              <p>Practical training programs focusing on solar technology and maintenance.</p>
-            </div>
-          </div>
-
-          <!-- Wind Energy -->
-          <div class="service-carousel-card">
-            <div class="card-image-wrapper">
-              <img src="images/wind-turbines.png" alt="Wind Energy" loading="lazy">
-            </div>
-            <div class="card-content">
-              <h3>Wind Energy</h3>
-              <p>Wind energy solutions and consultation for residential and commercial systems.</p>
-            </div>
-          </div>
-
         </div>
+
+        <button class="carousel-nav-btn next-btn" id="servicesNextBtn" aria-label="Next service">
+          <i data-lucide="arrow-right" style="width:20px;height:20px"></i>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- ============================================
-       SOLAR SOLUTIONS SECTION
+       SOLAR SOLUTIONS SECTION (Redesigned)
        ============================================ -->
-  <section class="section section-white" id="solar">
+  <!-- ============================================
+       SOLAR SOLUTIONS SECTION (Luxury Redesign)
+       ============================================ -->
+  <section class="solar-solutions-section" id="solar">
     <div class="container">
-      <div class="section-header">
-        <div class="section-label reveal">Solar Solutions</div>
-        <h2 class="section-title reveal">Solar Solutions for <span class="text-gradient">Homes and Businesses</span>
-        </h2>
-        <p class="section-desc reveal">We provide complete solar panel installation for both residential and commercial
-          spaces, delivering reliable clean energy that reduces your electricity costs.</p>
+      <div class="solar-solutions-header">
+        <div class="solar-label-wrapper">
+          <span class="solar-label-line"></span>
+          <span class="solar-label">SOLAR SOLUTIONS</span>
+          <span class="solar-label-line"></span>
+        </div>
+        <h2 class="solar-title">Solar Solutions for <span class="solar-gradient-green">Homes</span> & <span class="solar-gradient-green">Businesses</span></h2>
+        <p class="solar-desc">We provide premium residential, commercial, and hybrid solar energy solutions designed for long-term efficiency, sustainability, and energy independence.</p>
       </div>
+    </div>
 
-      <div class="solar-showcase">
-        <div class="solar-card reveal stagger-1">
-          <div class="solar-card-image">
-            <img src="images/solar-residential.png" alt="Residential solar panel installation on modern home"
-              loading="lazy" decoding="async">
-            <span class="solar-card-badge">Residential</span>
-          </div>
-          <div class="solar-card-content">
-            <h3>Residential Solar</h3>
-            <p>Reduce home electricity bills with reliable rooftop solar systems designed specifically for your home's
-              energy needs and roof configuration.</p>
-          </div>
+    <!-- The storytelling wrapper -->
+    <div class="solar-story-panels-wrapper">
+      
+      <!-- Story Panel 1 — Residential Solar -->
+      <div class="solar-story-panel panel-1">
+        <div class="solar-story-img-container">
+          <img src="images/solar-res-lux.png" alt="Residential Solar" class="solar-story-img">
+          <div class="solar-story-overlay"></div>
         </div>
+        
+        <!-- Floating Glass content panel -->
+        <div class="solar-story-glass-card">
+          <div class="solar-glass-glow"></div>
+          <span class="solar-story-badge">Residential Solar</span>
+          <h3 class="solar-story-card-title">Power Your Home with Clean Energy</h3>
+          <p class="solar-story-card-desc">Custom-designed rooftop solar systems that reduce electricity bills while increasing your home's energy independence.</p>
+          
+          <div class="solar-story-features">
+            <span class="feature-chip"><i data-lucide="check"></i> Rooftop Installation</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Net Metering</span>
+            <span class="feature-chip"><i data-lucide="check"></i> 25-Year Warranty</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Annual Maintenance</span>
+          </div>
 
-        <div class="solar-card reveal stagger-2">
-          <div class="solar-card-image">
-            <img src="images/solar-commercial.png" alt="Commercial solar panel installation on business building"
-              loading="lazy" decoding="async">
-            <span class="solar-card-badge">Commercial</span>
-          </div>
-          <div class="solar-card-content">
-            <h3>Commercial Solar</h3>
-            <p>Lower operational costs for offices, shops, industries, schools, and institutions with professionally
-              designed solar energy systems.</p>
-          </div>
-        </div>
-
-        <div class="solar-card reveal stagger-3">
-          <div class="solar-card-image">
-            <img src="images/hero-bg.png" alt="On-grid and hybrid solar systems" loading="lazy" decoding="async">
-            <span class="solar-card-badge">Hybrid</span>
-          </div>
-          <div class="solar-card-content">
-            <h3>On-grid & Hybrid Systems</h3>
-            <p>Choose grid-connected solar or hybrid systems with backup support based on your energy needs and budget
-              requirements.</p>
+          <button class="solar-story-btn" onclick="window.location.href='#contact'">
+            Explore Residential
+          </button>
+          
+          <div class="solar-scroll-indicator">
+            <span class="arrow-down">↓</span>
           </div>
         </div>
       </div>
+
+      <!-- Story Panel 2 — Commercial Solar -->
+      <div class="solar-story-panel panel-2">
+        <div class="solar-story-img-container">
+          <img src="images/solar-comm-lux.png" alt="Commercial Solar" class="solar-story-img">
+          <div class="solar-story-overlay"></div>
+        </div>
+        
+        <!-- Floating Glass content panel -->
+        <div class="solar-story-glass-card">
+          <div class="solar-glass-glow"></div>
+          <span class="solar-story-badge">Commercial Solar</span>
+          <h3 class="solar-story-card-title">Power Your Business Sustainably</h3>
+          <p class="solar-story-card-desc">High-capacity commercial solar systems engineered to reduce operational costs while supporting long-term sustainability goals.</p>
+          
+          <div class="solar-story-features">
+            <span class="feature-chip"><i data-lucide="check"></i> High Efficiency</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Industrial Scale</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Cost Savings</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Preventive Maintenance</span>
+          </div>
+
+          <button class="solar-story-btn" onclick="window.location.href='#contact'">
+            Explore Commercial
+          </button>
+          
+          <div class="solar-scroll-indicator">
+            <span class="arrow-down">↓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Panel 3 — On-grid & Hybrid Systems -->
+      <div class="solar-story-panel panel-3">
+        <div class="solar-story-img-container">
+          <img src="images/solar-hybrid-lux.png" alt="On-grid & Hybrid Systems" class="solar-story-img">
+          <div class="solar-story-overlay"></div>
+        </div>
+        
+        <!-- Floating Glass content panel -->
+        <div class="solar-story-glass-card">
+          <div class="solar-glass-glow"></div>
+          <span class="solar-story-badge">On-grid & Hybrid Systems</span>
+          <h3 class="solar-story-card-title">Energy Security for Every Day</h3>
+          <p class="solar-story-card-desc">Combine solar generation, battery storage, and grid connectivity to ensure uninterrupted, intelligent energy management.</p>
+          
+          <div class="solar-story-features">
+            <span class="feature-chip"><i data-lucide="check"></i> Battery Backup</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Grid Connected</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Smart Monitoring</span>
+            <span class="feature-chip"><i data-lucide="check"></i> Hybrid Ready</span>
+          </div>
+
+          <button class="solar-story-btn" onclick="window.location.href='#contact'">
+            Explore Hybrid
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
       <!-- Flyby Savings Calculator -->
       <div class="reveal calculator-section">
@@ -898,78 +969,136 @@
   </section>
 
   <!-- ============================================
-       WHY CHOOSE US SECTION
+       WHY CHOOSE US SECTION (Redesigned)
        ============================================ -->
-  <section class="section section-dark" id="why-us">
+  <section class="why-choose-section" id="why-us">
+    <!-- Leaf decorations -->
+    <div class="why-leaf-decor top-left">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 110C40 70 80 40 110 10M110 10C80 40 70 80 10 110" stroke="#59C84B" stroke-width="1.5" stroke-opacity="0.12" stroke-linecap="round"/>
+        <path d="M40 80C55 60 70 50 90 30" stroke="#59C84B" stroke-width="1" stroke-opacity="0.08" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="why-leaf-decor bottom-right">
+      <svg width="150" height="150" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M140 10C100 40 40 100 10 140M10 140C40 100 100 40 140 10" stroke="#59C84B" stroke-width="1.5" stroke-opacity="0.12" stroke-linecap="round"/>
+        <path d="M100 50C80 70 70 80 50 100" stroke="#59C84B" stroke-width="1" stroke-opacity="0.08" stroke-linecap="round"/>
+      </svg>
+    </div>
+
     <div class="container">
-      <div class="section-header">
-        <div class="section-label reveal">Why Choose Us</div>
-        <h2 class="section-title reveal">Why Choose <span style="color: var(--color-yellow-400);">Flyby Power</span>
-        </h2>
-        <p class="section-desc reveal">We are committed to delivering reliable, future-ready renewable energy solutions
-          that make a real difference.</p>
-      </div>
-
-      <div class="trust-grid">
-        <div class="trust-card reveal stagger-1">
-          <div class="trust-icon">
-            <i data-lucide="sun" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>Renewable Energy Specialists</h4>
-          <p>Deep expertise across solar, wind, and clean energy technologies.</p>
-        </div>
-        <div class="trust-card reveal stagger-2">
-          <div class="trust-icon">
-            <i data-lucide="building-2" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>Residential & Commercial</h4>
-          <p>Solutions tailored for homes, offices, industries, and institutions.</p>
-        </div>
-        <div class="trust-card reveal stagger-3">
-          <div class="trust-icon">
-            <i data-lucide="shield-check" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>On-grid & Hybrid Solutions</h4>
-          <p>Flexible solar systems with grid-connected and backup options.</p>
-        </div>
-        <div class="trust-card reveal stagger-4">
-          <div class="trust-icon">
-            <i data-lucide="wrench" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>Preventive Maintenance</h4>
-          <p>Ongoing support to keep your systems running at peak performance.</p>
-        </div>
-        <div class="trust-card reveal stagger-1">
-          <div class="trust-icon">
-            <i data-lucide="plug-zap" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>EV Charger Installation</h4>
-          <p>Complete EV charging infrastructure for all settings.</p>
-        </div>
-        <div class="trust-card reveal stagger-2">
-          <div class="trust-icon">
-            <i data-lucide="bar-chart-3" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>Energy Auditing</h4>
-          <p>Professional audits for energy optimization and cost savings.</p>
-        </div>
-        <div class="trust-card reveal stagger-3">
-          <div class="trust-icon">
-            <i data-lucide="graduation-cap" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>Technical Training</h4>
-          <p>Hands-on training programs for aspiring energy professionals.</p>
-        </div>
-        <div class="trust-card reveal stagger-4">
-          <div class="trust-icon">
-            <i data-lucide="rocket" style="width:28px;height:28px;color:white"></i>
-          </div>
-          <h4>Future-Ready Solutions</h4>
-          <p>Clean, reliable, and sustainable energy for tomorrow.</p>
+      <div class="why-header">
+        <div class="why-header-left">
+          <h2 class="why-title">Why Choose <span class="why-highlight">Flyby Power?</span></h2>
+          <p class="why-subtitle">We are committed to delivering reliable, future-ready renewable energy solutions that make a real difference.</p>
         </div>
       </div>
 
-      <!-- Counters -->
+      <div class="why-carousel-outer">
+        <button class="why-nav-btn prev-btn" id="whyPrevBtn" aria-label="Previous slide">
+          <i data-lucide="arrow-left" style="width:20px;height:20px"></i>
+        </button>
+
+        <div class="why-carousel-container" id="whyCarouselContainer">
+          <div class="why-carousel-track" id="whyCarouselTrack">
+            <!-- Card 1: Specialists -->
+            <div class="why-card" data-index="0">
+              <div class="why-card-img-container">
+                <img src="images/why-specialists.png" alt="Wind Turbines field representing renewable energy specialists" loading="lazy">
+                <div class="why-card-icon-badge">
+                  <i data-lucide="sun"></i>
+                </div>
+              </div>
+              <div class="why-card-body">
+                <h3>Renewable Energy Specialists</h3>
+                <p>Deep expertise across solar, wind, and clean energy technologies.</p>
+                <button class="why-card-btn">Learn More <span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <!-- Card 2: Residential & Commercial -->
+            <div class="why-card" data-index="1">
+              <div class="why-card-img-container">
+                <img src="images/why-res-comm.png" alt="Residential solar rooftop panel installation" loading="lazy">
+                <div class="why-card-icon-badge">
+                  <i data-lucide="building-2"></i>
+                </div>
+              </div>
+              <div class="why-card-body">
+                <h3>Residential & Commercial</h3>
+                <p>Solutions tailored for homes, offices, industries, and institutions.</p>
+                <button class="why-card-btn">Learn More <span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <!-- Card 3: On-grid & Hybrid Solutions -->
+            <div class="why-card active" data-index="2">
+              <div class="why-card-img-container">
+                <img src="images/why-hybrid-sys.png" alt="Commercial solar panel grid network installation" loading="lazy">
+                <div class="why-card-icon-badge">
+                  <i data-lucide="shield-check"></i>
+                </div>
+              </div>
+              <div class="why-card-body">
+                <h3>On-grid & Hybrid Solutions</h3>
+                <p>Flexible solar systems with grid-connected and backup options.</p>
+                <button class="why-card-btn">Learn More <span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <!-- Card 4: Preventive Maintenance -->
+            <div class="why-card" data-index="3">
+              <div class="why-card-img-container">
+                <img src="images/why-maintenance.png" alt="Specialist technician maintaining solar installations" loading="lazy">
+                <div class="why-card-icon-badge">
+                  <i data-lucide="wrench"></i>
+                </div>
+              </div>
+              <div class="why-card-body">
+                <h3>Preventive Maintenance</h3>
+                <p>Ongoing support to keep your systems running at peak performance.</p>
+                <button class="why-card-btn">Learn More <span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <!-- Card 5: EV Charger Installation -->
+            <div class="why-card" data-index="4">
+              <div class="why-card-img-container">
+                <img src="images/why-ev-charge.png" alt="Electric vehicle charging station infrastructure" loading="lazy">
+                <div class="why-card-icon-badge">
+                  <i data-lucide="plug-zap"></i>
+                </div>
+              </div>
+              <div class="why-card-body">
+                <h3>EV Charger Installation</h3>
+                <p>Complete EV charging infrastructure for all settings.</p>
+                <button class="why-card-btn">Learn More <span class="arrow">→</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="why-nav-btn next-btn" id="whyNextBtn" aria-label="Next slide">
+          <i data-lucide="arrow-right" style="width:20px;height:20px"></i>
+        </button>
+      </div>
+
+      <!-- Pagination Indicators -->
+      <div class="why-pagination" id="whyPagination">
+        <span class="why-dot" data-index="0"></span>
+        <span class="why-dot" data-index="1"></span>
+        <span class="why-dot active" data-index="2"></span>
+        <span class="why-dot" data-index="3"></span>
+        <span class="why-dot" data-index="4"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       COUNTERS SECTION (White Redesign)
+       ============================================ -->
+  <section class="counter-section-white">
+    <div class="container">
       <div class="counter-section">
         <div class="counter-item reveal stagger-1">
           <div class="counter-value counter" data-target="500">0</div>

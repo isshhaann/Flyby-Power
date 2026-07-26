@@ -945,6 +945,200 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cards.length > 0) {
         tl.fromTo(cards, { opacity: 0, y: 50, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, 0.3);
       }
+
+      // ============================================
+      // ABOUT SECTION REDESIGN ANIMATION
+      // ============================================
+      const aboutSection = document.getElementById('about');
+      if (aboutSection) {
+        const aboutBgImage = aboutSection.querySelector('.about-bg-image');
+        const glassCard = aboutSection.querySelector('.about-glass-card');
+        const redesignFeatures = aboutSection.querySelectorAll('.about-redesign-feature');
+        const redesignStats = aboutSection.querySelectorAll('.about-redesign-stat-val');
+
+        // Set initial states
+        gsap.set(aboutSection, { opacity: 0 });
+        if (aboutBgImage) gsap.set(aboutBgImage, { scale: 1.05 });
+        if (glassCard) gsap.set(glassCard, { opacity: 0, y: 80 });
+        if (redesignFeatures.length > 0) gsap.set(redesignFeatures, { opacity: 0, y: 20 });
+
+        const aboutTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: aboutSection,
+            start: 'top 75%',
+            toggleActions: 'play none none none'
+          }
+        });
+
+        aboutTl.to(aboutSection, {
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power2.out'
+        })
+        .to(aboutBgImage, {
+          scale: 1.0,
+          duration: 1.5,
+          ease: 'power2.out'
+        }, 0)
+        .to(glassCard, {
+          opacity: 1,
+          y: 0,
+          duration: 1.0,
+          ease: 'power3.out'
+        }, 0.2)
+        .to(redesignFeatures, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power2.out'
+        }, 0.6);
+
+        // Count up animation for stats
+        redesignStats.forEach(stat => {
+          const targetVal = parseInt(stat.getAttribute('data-target'), 10);
+          const suffix = stat.getAttribute('data-suffix') || '';
+          const countObj = { value: 0 };
+          
+          aboutTl.to(countObj, {
+            value: targetVal,
+            duration: 1.5,
+            ease: 'power2.out',
+            onUpdate: () => {
+              stat.textContent = Math.round(countObj.value) + suffix;
+            }
+          }, 0.6);
+        });
+      }
+
+      // ============================================
+      // SOLAR SOLUTIONS STACKED STORYTELLING ANIMATION
+      // ============================================
+      const solarSection = document.getElementById('solar');
+      if (solarSection) {
+        const solarLabelWrapper = solarSection.querySelector('.solar-label-wrapper');
+        const solarTitle = solarSection.querySelector('.solar-title');
+        const solarDesc = solarSection.querySelector('.solar-desc');
+        const storyWrapper = solarSection.querySelector('.solar-story-panels-wrapper');
+
+        // Fade in intro headers first
+        gsap.set(solarLabelWrapper, { opacity: 0, y: -20 });
+        gsap.set(solarTitle, { opacity: 0, y: 30 });
+        gsap.set(solarDesc, { opacity: 0, y: 20 });
+
+        const headerTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: solarSection,
+            start: 'top 75%',
+            toggleActions: 'play none none none'
+          }
+        });
+
+        headerTl.to(solarLabelWrapper, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' })
+          .to(solarTitle, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+          .to(solarDesc, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.4');
+
+        // Stacked storytelling panels scroll animation
+        if (storyWrapper) {
+          // Set initial starting state for story panel contents to animate on scroll
+          gsap.set('.panel-1 .solar-story-glass-card', { opacity: 1, y: 0 });
+          gsap.set('.panel-2 .solar-story-glass-card', { opacity: 0, y: 60 });
+          gsap.set('.panel-3 .solar-story-glass-card', { opacity: 0, y: 60 });
+
+          const storyTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: storyWrapper,
+              start: 'top top',
+              end: '+=200%', // scroll length equal to 200vh
+              scrub: true,
+              pin: true,
+              anticipatePin: 1
+            }
+          });
+
+          // Transition 1: Panel 1 recedes/scales down, Panel 2 slides up from bottom
+          storyTl.to('.solar-story-panel.panel-1', {
+            scale: 0.96,
+            opacity: 0.85,
+            duration: 1,
+            ease: 'power1.inOut'
+          }, 'transition-1')
+          .to('.solar-story-panel.panel-1 .solar-story-img', {
+            y: '12%',
+            scale: 1.05,
+            duration: 1,
+            ease: 'power1.inOut'
+          }, 'transition-1')
+          .to('.solar-story-panel.panel-2', {
+            y: '0%',
+            duration: 1,
+            ease: 'power1.inOut'
+          }, 'transition-1')
+          .to('.panel-2 .solar-story-glass-card', {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power2.out'
+          }, 'transition-1+=0.3');
+
+          // Transition 2: Panel 2 recedes/scales down, Panel 3 slides up from bottom
+          storyTl.to('.solar-story-panel.panel-2', {
+            scale: 0.96,
+            opacity: 0.85,
+            duration: 1,
+            ease: 'power1.inOut'
+          }, 'transition-2')
+          .to('.solar-story-panel.panel-2 .solar-story-img', {
+            y: '12%',
+            scale: 1.05,
+            duration: 1,
+            ease: 'power1.inOut'
+          }, 'transition-2')
+          .to('.solar-story-panel.panel-3', {
+            y: '0%',
+            duration: 1,
+            ease: 'power1.inOut'
+          }, 'transition-2')
+          .to('.panel-3 .solar-story-glass-card', {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power2.out'
+          }, 'transition-2+=0.3');
+        }
+      }
+
+      // ============================================
+      // WHY CHOOSE US REDESIGN ANIMATION
+      // ============================================
+      const whyUs = document.getElementById('why-us');
+      if (whyUs) {
+        const title = whyUs.querySelector('.why-title');
+        const subtitle = whyUs.querySelector('.why-subtitle');
+        const nav = whyUs.querySelector('.why-header-right');
+        const carousel = whyUs.querySelector('.why-carousel-container');
+        const pagination = whyUs.querySelector('.why-pagination');
+
+        gsap.set(title, { opacity: 0, y: 30 });
+        gsap.set(subtitle, { opacity: 0 });
+        gsap.set(nav, { opacity: 0, scale: 0.95 });
+        gsap.set(carousel, { opacity: 0, y: 40 });
+        gsap.set(pagination, { opacity: 0 });
+
+        const whyTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: whyUs,
+            start: 'top 75%',
+            toggleActions: 'play none none none'
+          }
+        });
+
+        whyTl.to(title, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+          .to(subtitle, { opacity: 1, duration: 0.7, ease: 'power2.out' }, '-=0.4')
+          .to(nav, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' }, '-=0.4')
+          .to(carousel, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3')
+          .to(pagination, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.3');
+      }
     }
   })();
 
@@ -956,13 +1150,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const energyObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.style.animation = 'energyPulse 2s ease-in-out infinite';
+        // Calculate delay based on node class (node-1, node-2, etc.) to animate sequentially from left to right
+        const parentNode = entry.target.closest('.energy-node');
+        let index = 0;
+        if (parentNode) {
+          const match = parentNode.className.match(/node-(\d+)/);
+          if (match) {
+            index = parseInt(match[1], 10) - 1;
+          }
+        }
+        entry.target.style.animation = 'energyPulse 3s ease-in-out infinite';
+        entry.target.style.animationDelay = `${index * 0.4}s`;
       } else {
         entry.target.style.animation = '';
+        entry.target.style.animationDelay = '';
       }
     });
   }, {
-    threshold: 0.5
+    threshold: 0.2
   });
 
   energyNodes.forEach(node => {
@@ -973,8 +1178,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const styleSheet = document.createElement('style');
   styleSheet.textContent = `
     @keyframes energyPulse {
-      0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-      50% { box-shadow: 0 4px 20px rgba(46,125,50,0.3), 0 0 0 8px rgba(46,125,50,0.05); }
+      0%, 100% {
+        transform: scale(1);
+        border-color: var(--color-green-200);
+        box-shadow: var(--shadow-md);
+      }
+      15% {
+        transform: scale(1.08);
+        border-color: var(--color-green-400);
+        box-shadow: 0 0 20px rgba(46,125,50,0.4), 0 0 0 6px rgba(46,125,50,0.1);
+      }
+      30%, 90% {
+        transform: scale(1);
+        border-color: var(--color-green-200);
+        box-shadow: var(--shadow-md);
+      }
     }
   `;
   document.head.appendChild(styleSheet);
@@ -1689,6 +1907,252 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+})();
+
+// ============================================
+// SOLAR SOLUTIONS 3D TILT EFFECT
+// ============================================
+(function () {
+  if (typeof window !== 'undefined') {
+    const cards = document.querySelectorAll('.solar-redesign-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth > 768) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = ((centerY - y) / centerY) * 3; // Max 3 degrees
+          const rotateY = ((x - centerX) / centerX) * 3; // Max 3 degrees
+          
+          card.style.transition = 'none';
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
+        }
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1)';
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+  }
+})();
+
+// ============================================
+// WHY CHOOSE US CAROUSEL & INTERACTIVE TRACK
+// ============================================
+(function () {
+  const track = document.getElementById('whyCarouselTrack');
+  const container = document.getElementById('whyCarouselContainer');
+  const prevBtn = document.getElementById('whyPrevBtn');
+  const nextBtn = document.getElementById('whyNextBtn');
+  const dots = document.querySelectorAll('.why-dot');
+  const cards = document.querySelectorAll('.why-card');
+
+  if (!track || !container || !prevBtn || !nextBtn || cards.length === 0) return;
+
+  let activeIndex = 2; // Default active card (On-grid & Hybrid Solutions)
+  const cardWidth = 380;
+  const gap = 32;
+  
+  // Update carousel positioning based on index
+  function updateCarousel() {
+    const containerWidth = container.offsetWidth;
+    // Calculate the translateX needed to center the active card
+    const targetTranslate = (containerWidth / 2) - (cardWidth / 2) - (activeIndex * (cardWidth + gap));
+    
+    // Apply transform to the track
+    track.style.transform = `translate3d(${targetTranslate}px, 0, 0)`;
+
+    // Update active class on cards
+    cards.forEach((card, idx) => {
+      if (idx === activeIndex) {
+        card.classList.add('active');
+        // snap active styles
+        card.style.transform = 'scale(1.08) translateY(-12px)';
+      } else {
+        card.classList.remove('active');
+        // snap inactive styles
+        card.style.transform = 'scale(0.9) translateY(0px)';
+      }
+    });
+
+    // Update pagination dots
+    dots.forEach((dot, idx) => {
+      if (idx === activeIndex) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  }
+
+  // Set event listeners on buttons
+  prevBtn.addEventListener('click', () => {
+    if (activeIndex > 0) {
+      activeIndex--;
+      updateCarousel();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (activeIndex < cards.length - 1) {
+      activeIndex++;
+      updateCarousel();
+    }
+  });
+
+  // Set event listeners on pagination dots
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      activeIndex = parseInt(dot.getAttribute('data-index'), 10);
+      updateCarousel();
+    });
+  });
+
+  // Set event listeners on cards (click to make active)
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      activeIndex = parseInt(card.getAttribute('data-index'), 10);
+      updateCarousel();
+    });
+  });
+
+  // Handle window resizing
+  window.addEventListener('resize', updateCarousel);
+
+  // Initialize carousel position
+  setTimeout(updateCarousel, 150);
+
+  // Drag / Swipe support
+  let isDragging = false;
+  let startX = 0;
+  let dragTranslate = 0;
+  let baseTranslate = 0;
+
+  container.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button')) return;
+    isDragging = true;
+    startX = e.clientX;
+    const containerWidth = container.offsetWidth;
+    baseTranslate = (containerWidth / 2) - (cardWidth / 2) - (activeIndex * (cardWidth + gap));
+    container.style.cursor = 'grabbing';
+    track.style.transition = 'none'; // disable transition
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const currentX = e.clientX;
+    const diff = currentX - startX;
+    dragTranslate = baseTranslate + diff;
+    track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+  });
+
+  window.addEventListener('mouseup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    container.style.cursor = 'grab';
+    track.style.transition = 'transform 600ms cubic-bezier(0.25, 1, 0.5, 1)';
+    
+    const diff = e.clientX - startX;
+    const threshold = 100;
+    if (diff < -threshold && activeIndex < cards.length - 1) {
+      activeIndex++;
+    } else if (diff > threshold && activeIndex > 0) {
+      activeIndex--;
+    }
+    updateCarousel();
+  });
+
+  // Touch support for mobile
+  container.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    const containerWidth = container.offsetWidth;
+    baseTranslate = (containerWidth / 2) - (cardWidth / 2) - (activeIndex * (cardWidth + gap));
+    track.style.transition = 'none';
+  });
+
+  container.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const currentX = e.touches[0].clientX;
+    const diff = currentX - startX;
+    dragTranslate = baseTranslate + diff;
+    track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+  });
+
+  container.addEventListener('touchend', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.transition = 'transform 600ms cubic-bezier(0.25, 1, 0.5, 1)';
+    const diff = e.changedTouches[0].clientX - startX;
+    const threshold = 80;
+    if (diff < -threshold && activeIndex < cards.length - 1) {
+      activeIndex++;
+    } else if (diff > threshold && activeIndex > 0) {
+      activeIndex--;
+    }
+    updateCarousel();
+  });
+})();
+
+// ============================================
+// WHY CHOOSE US 3D TILT EFFECT
+// ============================================
+(function () {
+  if (typeof window !== 'undefined') {
+    const cards = document.querySelectorAll('.why-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth > 768) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = ((centerY - y) / centerY) * 3;
+          const rotateY = ((x - centerX) / centerX) * 3;
+          
+          card.style.transition = 'none';
+          const isActive = card.classList.contains('active');
+          const lift = isActive ? -16 : -6;
+          
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(${lift}px) scale(${isActive ? 1.08 : 0.9})`;
+        }
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transition = 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 500ms cubic-bezier(0.25, 1, 0.5, 1)';
+        const isActive = card.classList.contains('active');
+        if (isActive) {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(-12px) scale(1.08)';
+        } else {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px) scale(0.9)';
+        }
+      });
+    });
+  }
+})();
+
+// ============================================
+// SOLAR SOLUTIONS LUXURY MOUSE LIGHTING REFLECTION
+// ============================================
+(function () {
+  if (typeof window !== 'undefined') {
+    const cards = document.querySelectorAll('.solar-story-glass-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+  }
 })();
 
 

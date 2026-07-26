@@ -14,7 +14,29 @@ import {
   X, 
   Shield, 
   BarChart3, 
-  Star 
+  Star,
+  Building2,
+  ShieldCheck,
+  Wrench,
+  PlugZap,
+  Phone,
+  ArrowDownCircle,
+  SolarPanel,
+  Home,
+  Car,
+  ArrowLeft,
+  ArrowRight,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Twitter,
+  Youtube,
+  Check,
+  Award,
+  Trees,
+  Landmark,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -26,7 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Lucide Icons
   createIcons({
     icons: {
-      Sun, Leaf, Battery, Zap, GraduationCap, Wind, CheckCircle2, ChevronDown, MessageSquare, Menu, X, Shield, BarChart3, Star
+      Sun, Leaf, Battery, Zap, GraduationCap, Wind, CheckCircle2, ChevronDown, MessageSquare, Menu, X, Shield, BarChart3, Star,
+      Building2, ShieldCheck, Wrench, PlugZap, Phone, ArrowDownCircle, SolarPanel, Home, Car, ArrowLeft, ArrowRight,
+      Facebook, Instagram, Linkedin, Twitter, Youtube, Check, Award, Trees, Landmark, ChevronLeft, ChevronRight
     }
   });
 

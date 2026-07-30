@@ -2,7 +2,7 @@
    FLYBY POWER - Interactive JavaScript
    ============================================ */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initInteractive() {
   // Initialize Lucide icons
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();
@@ -479,7 +479,24 @@ document.addEventListener('DOMContentLoaded', () => {
     isReady = true;
     resizeCanvas();
     if (heroCanvas) heroCanvas.classList.add('ready');
-    if (pageLoader) setTimeout(() => pageLoader.classList.add('loaded'), 300);
+    if (pageLoader) {
+      setTimeout(() => {
+        pageLoader.classList.add('loaded');
+        if (typeof gsap !== 'undefined') {
+          // Entrance animations for the redesigned capsule navbar links and CTA
+          const navTL = gsap.timeline({ delay: 0.2 });
+          navTL.fromTo('.nav-links a:not(.nav-cta)', 
+            { opacity: 0, y: -10 }, 
+            { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' }
+          )
+          .fromTo('.nav-cta', 
+            { opacity: 0, scale: 0.95 }, 
+            { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 
+            '-=0.3'
+          );
+        }
+      }, 300);
+    }
     loadChunks();
   };
   firstFrame.onerror = () => { loadChunks(); };
@@ -659,20 +676,14 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
-    // --- Stage 1: Text Pops In on early scroll ---
-    const revealFrom = { opacity: 0, y: 60, scale: 0.85 };
-    const revealTo = (dur) => ({ opacity: 1, y: 0, scale: 1, ease: 'back.out(1.5)', duration: dur });
-
-    if (heroEyebrow) heroTL.fromTo(heroEyebrow, { ...revealFrom }, revealTo(0.1), 0.0);
-    if (heroHeading) heroTL.fromTo(heroHeading, { ...revealFrom }, revealTo(0.1), 0.02);
-    if (heroSubtitle) heroTL.fromTo(heroSubtitle, { ...revealFrom }, revealTo(0.1), 0.04);
-    if (heroBtnPrimary) heroTL.fromTo(heroBtnPrimary, { ...revealFrom }, revealTo(0.1), 0.06);
-    if (heroBtnSecondary) heroTL.fromTo(heroBtnSecondary, { ...revealFrom }, revealTo(0.1), 0.08);
-
-    // Fade out text late in the scroll so the end of the 3D animation is fully visible
+    // Fade in text late in the scroll after the 3D animation completes
     const heroContentWrapper = document.getElementById('heroContent');
     if (heroContentWrapper) {
-      heroTL.to(heroContentWrapper, { opacity: 0, y: -40, scale: 0.95, duration: 0.15, ease: 'power2.in' }, 0.80);
+      heroTL.fromTo(heroContentWrapper,
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.20, ease: 'power3.out' },
+        0.75
+      );
     }
   }
 
@@ -1049,8 +1060,8 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollTrigger: {
               trigger: storyWrapper,
               start: 'top top',
-              end: '+=200%', // scroll length equal to 200vh
-              scrub: true,
+              end: '+=280%', // extended scroll length for slower, smoother transition
+              scrub: 1.2,    // smooth catch-up interpolation instead of instant jumps
               pin: true,
               anticipatePin: 1
             }
@@ -1061,18 +1072,18 @@ document.addEventListener('DOMContentLoaded', () => {
             scale: 0.96,
             opacity: 0.85,
             duration: 1,
-            ease: 'power1.inOut'
+            ease: 'power2.inOut' // smoother acceleration/deceleration curve
           }, 'transition-1')
           .to('.solar-story-panel.panel-1 .solar-story-img', {
             y: '12%',
             scale: 1.05,
             duration: 1,
-            ease: 'power1.inOut'
+            ease: 'power2.inOut'
           }, 'transition-1')
           .to('.solar-story-panel.panel-2', {
             y: '0%',
             duration: 1,
-            ease: 'power1.inOut'
+            ease: 'power2.inOut'
           }, 'transition-1')
           .to('.panel-2 .solar-story-glass-card', {
             opacity: 1,
@@ -1086,18 +1097,18 @@ document.addEventListener('DOMContentLoaded', () => {
             scale: 0.96,
             opacity: 0.85,
             duration: 1,
-            ease: 'power1.inOut'
+            ease: 'power2.inOut'
           }, 'transition-2')
           .to('.solar-story-panel.panel-2 .solar-story-img', {
             y: '12%',
             scale: 1.05,
             duration: 1,
-            ease: 'power1.inOut'
+            ease: 'power2.inOut'
           }, 'transition-2')
           .to('.solar-story-panel.panel-3', {
             y: '0%',
             duration: 1,
-            ease: 'power1.inOut'
+            ease: 'power2.inOut'
           }, 'transition-2')
           .to('.panel-3 .solar-story-glass-card', {
             opacity: 1,
@@ -1311,7 +1322,13 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCarousel();
   })();
 
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initInteractive);
+} else {
+  initInteractive();
+}
 // ============================================
 // PARTNERS SECTION HOVER EFFECTS
 // ============================================
@@ -1953,7 +1970,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!track || !container || !prevBtn || !nextBtn || cards.length === 0) return;
 
-  let activeIndex = 2; // Default active card (On-grid & Hybrid Solutions)
+  let activeIndex = 0; // Default active card (Renewable Energy Specialists)
   const cardWidth = 380;
   const gap = 32;
   

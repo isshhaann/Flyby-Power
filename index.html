@@ -12,7 +12,7 @@
   <link rel="preload" href="images/hero-bg.png" as="image">
   <link rel="stylesheet" href="styles.css">
   <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/lucide.min.js"></script>
 </head>
 
 <body>
@@ -34,7 +34,8 @@
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="#home" class="nav-logo" id="navLogo">
-        <img src="images/logo.png" class="nav-logo-img" alt="Flyby Power">
+        <img src="images/logo.png" class="nav-logo-img" alt="Flyby Power Logo">
+        <span class="nav-brand-name">Flyby Power</span>
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#home" class="active">Home</a>
@@ -92,19 +93,15 @@
 
       <div class="container">
         <div class="hero-content" id="heroContent">
-          <h1 id="heroHeading">Powering a <span class="highlight">Cleaner Future</span> with Renewable Energy Solutions
-          </h1>
-          <p class="hero-subtitle" id="heroSubtitle">Expert solar installation, EV charger installation, technical training, and wind energy solutions for homes, businesses, and institutions.</p>
+          <div class="hero-eyebrow" id="heroEyebrow">Clean Energy for Tomorrow</div>
+          <h1 id="heroHeading">Powering a Cleaner<br>Future with Solar.</h1>
           <div class="hero-buttons" id="heroButtons">
-            <a href="#contact" class="btn btn-primary" id="heroBtnPrimary">
-              <i data-lucide="phone" style="width:18px;height:18px"></i>
-              Get a Free Consultation
+            <a href="#contact" class="btn-lux" id="heroBtnPrimary">
+              <span class="btn-lux-text">Get Free Consultation</span>
+              <span class="btn-lux-arrow">
+                <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+              </span>
             </a>
-            <a href="#services" class="btn btn-secondary" id="heroBtnSecondary">
-              <i data-lucide="arrow-down-circle" style="width:18px;height:18px"></i>
-              Explore Our Services
-            </a>
-          </div>
         </div>
       </div>
 
@@ -1002,7 +999,7 @@
         <div class="why-carousel-container" id="whyCarouselContainer">
           <div class="why-carousel-track" id="whyCarouselTrack">
             <!-- Card 1: Specialists -->
-            <div class="why-card" data-index="0">
+            <div class="why-card active" data-index="0">
               <div class="why-card-img-container">
                 <img src="images/why-specialists.png" alt="Wind Turbines field representing renewable energy specialists" loading="lazy">
                 <div class="why-card-icon-badge">
@@ -1032,7 +1029,7 @@
             </div>
 
             <!-- Card 3: On-grid & Hybrid Solutions -->
-            <div class="why-card active" data-index="2">
+            <div class="why-card" data-index="2">
               <div class="why-card-img-container">
                 <img src="images/why-hybrid-sys.png" alt="Commercial solar panel grid network installation" loading="lazy">
                 <div class="why-card-icon-badge">
@@ -1085,9 +1082,9 @@
 
       <!-- Pagination Indicators -->
       <div class="why-pagination" id="whyPagination">
-        <span class="why-dot" data-index="0"></span>
+        <span class="why-dot active" data-index="0"></span>
         <span class="why-dot" data-index="1"></span>
-        <span class="why-dot active" data-index="2"></span>
+        <span class="why-dot" data-index="2"></span>
         <span class="why-dot" data-index="3"></span>
         <span class="why-dot" data-index="4"></span>
       </div>

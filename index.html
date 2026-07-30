@@ -167,61 +167,111 @@
        ABOUT SECTION (Redesigned)
        ============================================ -->
   <section class="about-redesign-section" id="about">
-    <div class="about-bg-wrapper">
-      <img src="images/solar-commercial.png" alt="Commercial rooftop solar installation" class="about-bg-image">
-      <div class="about-bg-overlay"></div>
-    </div>
-    <div class="container about-container-flex">
-      <div class="about-glass-card">
-        <div class="about-eyebrow">ABOUT FLYBY POWER</div>
-        <h2 class="about-headline">Your Trusted Partner in <span class="highlight">Renewable Energy</span></h2>
-        <p class="about-paragraph">
-          We help homes, businesses, and institutions transition toward clean, reliable energy. From solar panel installation and preventive maintenance to EV charging infrastructure and technical training, our solutions are designed to reduce energy costs while improving efficiency and sustainability.
-        </p>
-        
-        <div class="about-redesign-features">
-          <div class="about-redesign-feature">
-            <div class="about-feature-icon-wrapper">
-              <i data-lucide="sun"></i>
-            </div>
-            <span class="about-feature-label">Solar Experts</span>
+    <!-- Dotted grid decoration overlay -->
+    <div class="about-grid-overlay"></div>
+    
+    <!-- Soft blurred background gradient blobs -->
+    <div class="about-glow-blob blob-1"></div>
+    <div class="about-glow-blob blob-2"></div>
+    
+    <div class="container">
+      <!-- SPLIT VIEWPORT GRID -->
+      <div class="about-split-grid">
+        <!-- LEFT SIDE: Content Block -->
+        <div class="about-hero-left">
+          <div class="about-badge-pill">
+            <span class="badge-emoji">🌿</span> ABOUT FLYBY POWER
           </div>
-          <div class="about-redesign-feature">
-            <div class="about-feature-icon-wrapper">
-              <i data-lucide="shield-check"></i>
-            </div>
-            <span class="about-feature-label">Certified Team</span>
+          <h2 class="about-hero-title">
+            Building Tomorrow's<br>
+            <span class="highlight-green">Clean Energy</span><br>
+            Infrastructure
+          </h2>
+          <div class="about-desc-block">
+            <p>
+              We are a forward-looking clean technology team dedicated to designing, building, and maintaining robust renewable energy systems. From residential rooftops to large-scale industrial arrays, our work fuels the transition toward local grid independence.
+            </p>
+            <p>
+              Our focus remains on delivering cutting-edge EV chargers, wind turbine configurations, system health audits, and preventive services that guarantee long-term efficiency and reduced carbon emissions.
+            </p>
           </div>
-          <div class="about-redesign-feature">
-            <div class="about-feature-icon-wrapper">
-              <i data-lucide="leaf"></i>
-            </div>
-            <span class="about-feature-label">Eco-Friendly</span>
-          </div>
-          <div class="about-redesign-feature">
-            <div class="about-feature-icon-wrapper">
-              <i data-lucide="zap"></i>
-            </div>
-            <span class="about-feature-label">EV Solutions</span>
-          </div>
-          <div class="about-redesign-feature">
-            <div class="about-feature-icon-wrapper">
-              <i data-lucide="trending-up"></i>
-            </div>
-            <span class="about-feature-label">Cost Savings</span>
+          <div class="about-hero-ctas">
+            <a href="#services" class="btn-about-primary">
+              <span>Discover Our Services</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-about-secondary">
+              <span>Watch Our Journey</span>
+            </a>
           </div>
         </div>
 
-        <div class="about-redesign-divider"></div>
-
-        <div class="about-redesign-stats">
-          <div class="about-redesign-stat">
-            <div class="about-redesign-stat-val" data-target="500" data-suffix="+">0</div>
-            <div class="about-redesign-stat-label">Installations</div>
+        <!-- RIGHT SIDE: Visual Composition with Floating Cards -->
+        <div class="about-hero-right">
+          <div class="about-image-wrapper">
+            <!-- Radial gradient backglow -->
+            <div class="about-image-bg-glow"></div>
+            
+            <!-- Asymmetrical organic blob image container -->
+            <div class="about-blob-container">
+              <img src="images/solar-res-lux.png" alt="Modern luxury smart home with solar panel installation during golden hour" class="about-blob-image">
+            </div>
+            
+            <!-- Floating Glassmorphic Badges -->
+            <div class="floating-badge" id="badgeRenewable">
+              <i data-lucide="zap"></i>
+              <span>⚡ Renewable Energy Experts</span>
+            </div>
+            
+            <div class="floating-badge" id="badgeSolutions">
+              <i data-lucide="home"></i>
+              <span>🏡 Residential & Commercial Solutions</span>
+            </div>
+            
+            <div class="floating-badge" id="badgeEV">
+              <i data-lucide="battery-charging"></i>
+              <span>🔋 EV Charging Infrastructure</span>
+            </div>
+            
+            <div class="floating-badge" id="badgeWind">
+              <i data-lucide="wind"></i>
+              <span>🌬 Wind Energy Integration</span>
+            </div>
+            
+            <div class="floating-badge" id="badgeFuture">
+              <i data-lucide="leaf"></i>
+              <span>🌱 Sustainable Future</span>
+            </div>
           </div>
-          <div class="about-redesign-stat">
-            <div class="about-redesign-stat-val" data-target="98" data-suffix="%">0</div>
-            <div class="about-redesign-stat-label">Customer Satisfaction</div>
+        </div>
+      </div>
+
+      <!-- PREMIUM STATISTICS SECTION -->
+      <div class="about-stats-section">
+        <div class="about-stats-grid">
+          <!-- Card 1 -->
+          <div class="about-stat-card">
+            <div class="about-stat-number" data-target="500" data-suffix="+">0</div>
+            <div class="about-stat-label">Successful Installations</div>
+            <div class="about-stat-line"></div>
+          </div>
+          <!-- Card 2 -->
+          <div class="about-stat-card">
+            <div class="about-stat-number" data-target="98" data-suffix="%">0</div>
+            <div class="about-stat-label">Customer Satisfaction</div>
+            <div class="about-stat-line"></div>
+          </div>
+          <!-- Card 3 -->
+          <div class="about-stat-card">
+            <div class="about-stat-number" data-target="15" data-suffix="+">0</div>
+            <div class="about-stat-label">Years of Experience</div>
+            <div class="about-stat-line"></div>
+          </div>
+          <!-- Card 4 -->
+          <div class="about-stat-card">
+            <div class="about-stat-number" data-target="24" data-suffix="/7">0</div>
+            <div class="about-stat-label">Technical Support</div>
+            <div class="about-stat-line"></div>
           </div>
         </div>
       </div>
@@ -850,60 +900,154 @@
   <!-- ============================================
        TRAINING SECTION
        ============================================ -->
-  <section class="section section-dark" id="training">
-    <div class="container">
-      <div class="training-layout">
-        <div class="training-content reveal-left">
-          <div class="section-label">Technical Training</div>
-          <h3>Practical Renewable Energy Training for <span style="color: var(--color-yellow-400);">Students</span></h3>
-          <p>We provide technical training programs for students who want to understand renewable energy systems, solar installation, EV charging, and wind energy basics through practical learning.
-          </p>
+  <section class="training-bento-section" id="training">
+    <!-- Blueprint line grid background overlay -->
+    <div class="training-grid-overlay"></div>
+    <!-- Radial green glow -->
+    <div class="training-radial-glow"></div>
+    
+    <!-- Animated light streaks -->
+    <div class="training-light-streak streak-1"></div>
+    <div class="training-light-streak streak-2"></div>
 
-          <div class="training-highlights">
-            <div class="training-highlight reveal stagger-1">
-              <span class="training-highlight-icon">
-                <i data-lucide="sun" style="width:18px;height:18px"></i>
-              </span>
-              <span>Solar Technology</span>
-            </div>
-            <div class="training-highlight reveal stagger-2">
-              <span class="training-highlight-icon">
-                <i data-lucide="wrench" style="width:18px;height:18px"></i>
-              </span>
-              <span>Installation Practices</span>
-            </div>
-            <div class="training-highlight reveal stagger-3">
-              <span class="training-highlight-icon">
-                <i data-lucide="settings" style="width:18px;height:18px"></i>
-              </span>
-              <span>Maintenance Basics</span>
-            </div>
-            <div class="training-highlight reveal stagger-4">
-              <span class="training-highlight-icon">
-                <i data-lucide="plug-zap" style="width:18px;height:18px"></i>
-              </span>
-              <span>EV Charging Systems</span>
-            </div>
-            <div class="training-highlight reveal stagger-5">
-              <span class="training-highlight-icon">
-                <i data-lucide="wind" style="width:18px;height:18px"></i>
-              </span>
-              <span>Wind Energy Basics</span>
-            </div>
-            <div class="training-highlight reveal stagger-6">
-              <span class="training-highlight-icon">
-                <i data-lucide="award" style="width:18px;height:18px"></i>
-              </span>
-              <span>Clean Energy Awareness</span>
-            </div>
+    <div class="container">
+      <!-- Section Header -->
+      <div class="training-header">
+        <div class="training-badge-pill">
+          <div class="training-badge-line"></div>
+          <span class="training-badge-text">Technical Training</span>
+          <div class="training-badge-line"></div>
+        </div>
+        <h2 class="training-hero-title">
+          Hands-on Renewable Energy<br>
+          Training for <span class="highlight-green">Future Engineers</span>
+        </h2>
+        <p class="training-hero-desc">
+          Practical learning programs focusing on solar technology, EV charging installation, wind energy conversions, preventive maintenance, and industrial site safety.
+        </p>
+        <div class="training-hero-ctas">
+          <a href="#services" class="btn-training-primary">
+            <span>Explore Curriculum</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn-training-secondary">
+            <span>Enroll Today</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bento Grid Wrapper -->
+      <div class="training-bento-wrapper">
+        <!-- Floating Glassmorphic Statistics -->
+        <div class="training-stats-container">
+          <div class="floating-stat-card" id="statTrained">
+            <div class="floating-stat-number" data-target="1200" data-suffix="+">0</div>
+            <div class="floating-stat-label">Students Trained</div>
+          </div>
+          <div class="floating-stat-card" id="statWorkshops">
+            <div class="floating-stat-number" data-target="50" data-suffix="+">0</div>
+            <div class="floating-stat-label">Industry Workshops</div>
+          </div>
+          <div class="floating-stat-card" id="statCompletion">
+            <div class="floating-stat-number" data-target="98" data-suffix="%">0</div>
+            <div class="floating-stat-label">Completion Rate</div>
+          </div>
+          <div class="floating-stat-card" id="statPartners">
+            <div class="floating-stat-number" data-target="15" data-suffix="+">0</div>
+            <div class="floating-stat-label">Partner Institutions</div>
           </div>
         </div>
 
-        <div class="training-visual reveal-right">
-          <div class="training-image-wrapper">
-            <img src="images/training.png" alt="Students in renewable energy technical training" loading="lazy"
-              decoding="async">
-            <div class="training-badge">Enroll Now</div>
+        <!-- 6-Card Bento Grid Layout -->
+        <div class="training-bento-grid">
+          <!-- Card 1: Large Workshop Image (2x2 Card) -->
+          <div class="bento-card bento-card-large">
+            <div class="bento-image-wrapper">
+              <img src="images/training.png" alt="Students receiving practical solar panel training with instructor" class="bento-blob-image">
+              <div class="bento-img-overlay"></div>
+              <span class="bento-badge-live">Live Workshop</span>
+              <span class="bento-badge-practical">
+                <span class="bento-practical-dot"></span> Practical Learning
+              </span>
+              <h3 class="bento-large-title">Immersive hands-on workshops with industry-grade equipment.</h3>
+            </div>
+          </div>
+
+          <!-- Card 2: Solar Technology -->
+          <div class="bento-card bento-card-solar">
+            <div class="bento-card-content">
+              <div class="bento-card-icon">
+                <i data-lucide="sun"></i>
+              </div>
+              <h4>Solar Technology</h4>
+              <p>Learn PV system design, hardware installation, grid integration, and performance optimization.</p>
+            </div>
+          </div>
+
+          <!-- Card 3: EV Charging -->
+          <div class="bento-card bento-card-ev">
+            <div class="bento-card-content">
+              <div class="bento-card-icon">
+                <i data-lucide="battery-charging"></i>
+              </div>
+              <h4>EV Charging Systems</h4>
+              <p>Installation, compliance testing, and maintenance of smart residential and commercial charging infrastructure.</p>
+            </div>
+          </div>
+
+          <!-- Card 4: Wind Energy -->
+          <div class="bento-card bento-card-wind">
+            <div class="wind-lines-overlay"></div>
+            <div class="bento-card-content">
+              <div class="bento-card-icon">
+                <i data-lucide="wind"></i>
+              </div>
+              <h4>Wind Energy</h4>
+              <p>Understand wind power fundamentals, turbine layout designs, aerogenerators, and kinetic energy conversion.</p>
+            </div>
+          </div>
+
+          <!-- Card 5: Maintenance -->
+          <div class="bento-card bento-card-maintenance">
+            <div class="bento-card-content">
+              <div class="bento-card-icon">
+                <i data-lucide="wrench"></i>
+              </div>
+              <h4>Maintenance & Troubleshooting</h4>
+              <p>Master preventative care, diagnostic routines, electrical fault finding, and site performance audits.</p>
+            </div>
+          </div>
+
+          <!-- Card 6: Certification -->
+          <div class="bento-card bento-card-cert">
+            <div class="bento-card-content">
+              <div class="bento-card-icon">
+                <i data-lucide="trophy"></i>
+              </div>
+              <h4>Industry Certification</h4>
+              <p>Earn an industry-recognized professional certificate after successful assessment of live projects.</p>
+              <div class="bento-cert-verification">
+                <i data-lucide="shield-check" style="width:14px;height:14px;"></i> Verified Engineer
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7: Bottom Wide Card (Industrial Exposure) -->
+          <div class="bento-card bento-card-wide">
+            <div class="bento-wide-bg"></div>
+            <div class="bento-wide-overlay"></div>
+            <div class="bento-wide-content">
+              <div class="bento-wide-text">
+                <h4>Industrial Exposure</h4>
+                <p>We connect our training candidates directly with live utility-scale solar farms and commercial installations to build real-world experience.</p>
+              </div>
+              <div class="bento-wide-chips">
+                <span class="bento-chip"><i data-lucide="building"></i> Live Workshops</span>
+                <span class="bento-chip"><i data-lucide="cpu"></i> Real Equipment</span>
+                <span class="bento-chip"><i data-lucide="users"></i> Expert Trainers</span>
+                <span class="bento-chip"><i data-lucide="map-pin"></i> Site Visits</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -913,53 +1057,193 @@
   <!-- ============================================
        WIND ENERGY SECTION
        ============================================ -->
-  <section class="section section-white" id="wind-energy">
+  <section class="wind-redesign-section" id="wind-energy">
+    <!-- Blueprint line grid background overlay -->
+    <div class="wind-grid-overlay"></div>
+    <!-- Soft blurred background gradient blobs -->
+    <div class="wind-glow-blob blob-1"></div>
+    <div class="wind-glow-blob blob-2"></div>
+
     <div class="container">
-      <div class="wind-layout">
-        <div class="wind-visual reveal-left">
+      <div class="wind-split-layout">
+        <!-- LEFT SIDE: Interactive Wind Farm visual -->
+        <div class="wind-hero-left">
           <div class="wind-image-wrapper">
-            <img src="images/wind-turbines.png" alt="Wind turbines in scenic landscape" loading="lazy" decoding="async">
+            <!-- Radial gradient backglow -->
+            <div class="wind-image-bg-glow"></div>
+            
+            <!-- Organic shape image container -->
+            <div class="wind-image-container">
+              <img src="images/wind-turbines.png" alt="Panoramic scenic wind farm landscape" class="wind-main-image">
+              <div class="wind-image-light-overlay"></div>
+              
+
+            </div>
+
+            <!-- Floating Dashboard Cards -->
+            <div class="wind-dash-card" id="windCardSpeed">
+              <div class="wind-dash-icon"><i data-lucide="wind"></i></div>
+              <div class="wind-dash-content">
+                <span class="wind-dash-lbl">Wind Speed</span>
+                <span class="wind-dash-val" data-target="8.4" data-decimals="1" data-suffix=" m/s">0.0 m/s</span>
+                <span class="wind-dash-sub">Optimal Conditions</span>
+              </div>
+            </div>
+            
+            <div class="wind-dash-card" id="windCardOutput">
+              <div class="wind-dash-icon"><i data-lucide="zap"></i></div>
+              <div class="wind-dash-content">
+                <span class="wind-dash-lbl">Estimated Output</span>
+                <span class="wind-dash-val" data-target="3.5" data-decimals="1" data-suffix=" MW">0.0 MW</span>
+                <span class="wind-dash-sub">High Efficiency</span>
+              </div>
+            </div>
+            
+            <div class="wind-dash-card" id="windCardCarbon">
+              <div class="wind-dash-icon"><i data-lucide="leaf"></i></div>
+              <div class="wind-dash-content">
+                <span class="wind-dash-lbl">Carbon Offset</span>
+                <span class="wind-dash-val" data-target="520" data-decimals="0" data-suffix=" Tons / Yr">0 Tons / Yr</span>
+                <span class="wind-dash-sub">Cleaner Future</span>
+              </div>
+            </div>
+            
+            <div class="wind-dash-card" id="windCardFeasibility">
+              <div class="wind-dash-icon"><i data-lucide="map-pin"></i></div>
+              <div class="wind-dash-content">
+                <span class="wind-dash-lbl">Site Feasibility</span>
+                <span class="wind-dash-val-text">Excellent</span>
+                <span class="wind-dash-sub">Suitable for Installation</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="wind-content reveal-right">
-          <div class="section-label">Wind Energy</div>
-          <h3>Wind Energy <span style="color: var(--color-green-500);">Solutions</span></h3>
-          <p>Along with solar power, we also support wind energy solutions for suitable locations. Our team helps assess
-            feasibility, system requirements, and renewable energy integration possibilities for diverse applications.
-          </p>
+        <!-- RIGHT SIDE: Content Column -->
+        <div class="wind-hero-right">
+          <div class="wind-badge-pill">
+            <div class="wind-badge-line"></div>
+            <span class="wind-badge-text">🌬 Wind Energy Solutions</span>
+            <div class="wind-badge-line"></div>
+          </div>
+          <h2 class="wind-hero-title">
+            Harness the<br>
+            Power of<br>
+            <span class="highlight-green">Natural Wind</span>
+          </h2>
+          <div class="wind-desc-block">
+            <p>
+              We conduct thorough anemometer wind speed audits, landscape layout surveys, and site safety feasibility diagnostics to capture kinetic currents efficiently.
+            </p>
+            <p>
+              Our custom aerogenerators and tower-height configurations integrate seamlessly with solar grids, ensuring long-term utility savings and reduced carbon footprint.
+            </p>
+          </div>
 
-          <div class="wind-applications">
-            <div class="wind-app reveal stagger-1">
-              <span class="wind-app-icon">
-                <i data-lucide="home" style="width:16px;height:16px"></i>
-              </span>
-              Residential
-            </div>
-            <div class="wind-app reveal stagger-2">
-              <span class="wind-app-icon">
-                <i data-lucide="building-2" style="width:16px;height:16px"></i>
-              </span>
-              Commercial
-            </div>
-            <div class="wind-app reveal stagger-3">
-              <span class="wind-app-icon">
-                <i data-lucide="trees" style="width:16px;height:16px"></i>
-              </span>
-              Agricultural
-            </div>
-            <div class="wind-app reveal stagger-4">
-              <span class="wind-app-icon">
-                <i data-lucide="landmark" style="width:16px;height:16px"></i>
-              </span>
-              Institutional
+          <!-- PROCESS TIMELINE -->
+          <div class="wind-timeline-container">
+            <div class="wind-timeline">
+              <!-- Flow line backdrop -->
+              <div class="wind-timeline-line">
+                <div class="wind-timeline-flow"></div>
+              </div>
+              
+              <!-- Node 1 -->
+              <div class="wind-timeline-node" data-index="0">
+                <div class="wind-node-circle">
+                  <i data-lucide="map-pin"></i>
+                </div>
+                <span class="wind-node-label">Site Survey</span>
+                <div class="wind-node-tooltip">
+                  <h5>Site Survey</h5>
+                  <p>Topography analysis to pinpoint optimal turbine coordinates.</p>
+                </div>
+              </div>
+              
+              <!-- Node 2 -->
+              <div class="wind-timeline-node" data-index="1">
+                <div class="wind-node-circle">
+                  <i data-lucide="wind"></i>
+                </div>
+                <span class="wind-node-label">Wind Analysis</span>
+                <div class="wind-node-tooltip">
+                  <h5>Wind Analysis</h5>
+                  <p>Extended speed audit checks to ensure optimal efficiency.</p>
+                </div>
+              </div>
+              
+              <!-- Node 3 -->
+              <div class="wind-timeline-node" data-index="2">
+                <div class="wind-node-circle">
+                  <i data-lucide="cpu"></i>
+                </div>
+                <span class="wind-node-label">Custom Design</span>
+                <div class="wind-node-tooltip">
+                  <h5>Custom Design</h5>
+                  <p>Engineering turbine scale and electronics parameters.</p>
+                </div>
+              </div>
+              
+              <!-- Node 4 -->
+              <div class="wind-timeline-node" data-index="3">
+                <div class="wind-node-circle">
+                  <i data-lucide="wrench"></i>
+                </div>
+                <span class="wind-node-label">Installation</span>
+                <div class="wind-node-tooltip">
+                  <h5>Installation</h5>
+                  <p>Rotor anchoring, grid coupling, and professional testing.</p>
+                </div>
+              </div>
+              
+              <!-- Node 5 -->
+              <div class="wind-timeline-node" data-index="4">
+                <div class="wind-node-circle">
+                  <i data-lucide="activity"></i>
+                </div>
+                <span class="wind-node-label">Monitoring</span>
+                <div class="wind-node-tooltip">
+                  <h5>Monitoring</h5>
+                  <p>24/7 remote performance telemetry and diagnostics.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <a href="#contact" class="btn btn-primary" style="margin-top: 28px;">
-            <i data-lucide="phone" style="width:18px;height:18px"></i>
-            Get Wind Energy Consultation
-          </a>
+          <!-- CTAs -->
+          <div class="wind-hero-ctas">
+            <a href="#contact" class="btn-wind-primary">
+              <span>Get Free Wind Assessment</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#projects" class="btn-wind-secondary">
+              <span>View Projects</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATISTICS ROW -->
+      <div class="wind-stats-row">
+        <!-- Stat 1 -->
+        <div class="wind-stat-card">
+          <div class="wind-stat-number" data-target="15" data-suffix=" MW+">0</div>
+          <div class="wind-stat-label">Installed Capacity</div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="wind-stat-card">
+          <div class="wind-stat-number" data-target="500" data-suffix="+">0</div>
+          <div class="wind-stat-label">Successful Projects</div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="wind-stat-card">
+          <div class="wind-stat-number" data-target="98" data-suffix="%">0</div>
+          <div class="wind-stat-label">System Uptime</div>
+        </div>
+        <!-- Stat 4 -->
+        <div class="wind-stat-card">
+          <div class="wind-stat-number" data-target="24" data-suffix="/7">0</div>
+          <div class="wind-stat-label">Monitoring Support</div>
         </div>
       </div>
     </div>

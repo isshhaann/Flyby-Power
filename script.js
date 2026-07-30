@@ -958,67 +958,306 @@ function initInteractive() {
       }
 
       // ============================================
-      // ABOUT SECTION REDESIGN ANIMATION
+      // ABOUT SECTION REDESIGN ANIMATION (White Background)
       // ============================================
       const aboutSection = document.getElementById('about');
       if (aboutSection) {
-        const aboutBgImage = aboutSection.querySelector('.about-bg-image');
-        const glassCard = aboutSection.querySelector('.about-glass-card');
-        const redesignFeatures = aboutSection.querySelectorAll('.about-redesign-feature');
-        const redesignStats = aboutSection.querySelectorAll('.about-redesign-stat-val');
+        const badge = aboutSection.querySelector('.about-badge-pill');
+        const title = aboutSection.querySelector('.about-hero-title');
+        const paragraphs = aboutSection.querySelectorAll('.about-desc-block p');
+        const ctas = aboutSection.querySelectorAll('.about-hero-ctas a');
+        const blobImage = aboutSection.querySelector('.about-blob-image');
+        const floatingBadges = aboutSection.querySelectorAll('.floating-badge');
+        const statCards = aboutSection.querySelectorAll('.about-stat-card');
+        const stats = aboutSection.querySelectorAll('.about-stat-number');
 
         // Set initial states
-        gsap.set(aboutSection, { opacity: 0 });
-        if (aboutBgImage) gsap.set(aboutBgImage, { scale: 1.05 });
-        if (glassCard) gsap.set(glassCard, { opacity: 0, y: 80 });
-        if (redesignFeatures.length > 0) gsap.set(redesignFeatures, { opacity: 0, y: 20 });
+        if (badge) gsap.set(badge, { opacity: 0, y: -20 });
+        if (title) gsap.set(title, { opacity: 0, y: 30 });
+        if (paragraphs.length > 0) gsap.set(paragraphs, { opacity: 0, y: 20 });
+        if (ctas.length > 0) gsap.set(ctas, { opacity: 0, y: 15 });
+        if (blobImage) gsap.set(blobImage, { scale: 0.95, opacity: 0 });
+        if (floatingBadges.length > 0) gsap.set(floatingBadges, { opacity: 0, scale: 0.8 });
+        if (statCards.length > 0) gsap.set(statCards, { opacity: 0, y: 40 });
 
         const aboutTl = gsap.timeline({
           scrollTrigger: {
             trigger: aboutSection,
-            start: 'top 75%',
+            start: 'top 70%',
             toggleActions: 'play none none none'
           }
         });
 
-        aboutTl.to(aboutSection, {
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power2.out'
-        })
-        .to(aboutBgImage, {
-          scale: 1.0,
-          duration: 1.5,
-          ease: 'power2.out'
-        }, 0)
-        .to(glassCard, {
-          opacity: 1,
-          y: 0,
-          duration: 1.0,
-          ease: 'power3.out'
-        }, 0.2)
-        .to(redesignFeatures, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power2.out'
-        }, 0.6);
+        // 1. Badge fades downward
+        if (badge) {
+          aboutTl.to(badge, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0);
+        }
+        // 2. Headline slides upward
+        if (title) {
+          aboutTl.to(title, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
+        }
+        // 3. Paragraphs fade in
+        if (paragraphs.length > 0) {
+          aboutTl.to(paragraphs, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 0.2);
+        }
+        // 4. Buttons fade in with a slight delay
+        if (ctas.length > 0) {
+          aboutTl.to(ctas, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, 0.4);
+        }
+        // 5. Image scales from 95% to 100%
+        if (blobImage) {
+          aboutTl.to(blobImage, { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out' }, 0.1);
+        }
+        // 6. Floating badges reveal
+        if (floatingBadges.length > 0) {
+          aboutTl.to(floatingBadges, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.1 }, 0.3);
+        }
+        // 7. Statistics cards staggered entrance
+        if (statCards.length > 0) {
+          aboutTl.to(statCards, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1 }, 0.5);
+        }
 
-        // Count up animation for stats
-        redesignStats.forEach(stat => {
-          const targetVal = parseInt(stat.getAttribute('data-target'), 10);
+        // 8. Statistics count up triggers when scrolled into view
+        stats.forEach(stat => {
+          const targetVal = parseFloat(stat.getAttribute('data-target'));
           const suffix = stat.getAttribute('data-suffix') || '';
           const countObj = { value: 0 };
           
-          aboutTl.to(countObj, {
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: stat,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }).to(countObj, {
             value: targetVal,
-            duration: 1.5,
+            duration: 2.0,
             ease: 'power2.out',
             onUpdate: () => {
               stat.textContent = Math.round(countObj.value) + suffix;
             }
-          }, 0.6);
+          });
+        });
+      }
+
+      // ============================================
+      // TECHNICAL TRAINING BENTO GRID ANIMATION
+      // ============================================
+      const trainingSection = document.getElementById('training');
+      if (trainingSection) {
+        const badge = trainingSection.querySelector('.training-badge-pill');
+        const title = trainingSection.querySelector('.training-hero-title');
+        const desc = trainingSection.querySelector('.training-hero-desc');
+        const ctas = trainingSection.querySelectorAll('.training-hero-ctas a');
+        const bentoCards = trainingSection.querySelectorAll('.bento-card');
+        const largeImage = trainingSection.querySelector('.bento-card-large img');
+        const stats = trainingSection.querySelectorAll('.floating-stat-card');
+        const statNumbers = trainingSection.querySelectorAll('.floating-stat-number');
+
+        // Set initial states
+        if (badge) gsap.set(badge, { opacity: 0, y: -20 });
+        if (title) gsap.set(title, { opacity: 0, y: 30 });
+        if (desc) gsap.set(desc, { opacity: 0, y: 20 });
+        if (ctas.length > 0) gsap.set(ctas, { opacity: 0, y: 15 });
+        if (bentoCards.length > 0) gsap.set(bentoCards, { opacity: 0, y: 40 });
+        if (largeImage) gsap.set(largeImage, { scale: 0.95, opacity: 0 });
+        if (stats.length > 0) gsap.set(stats, { opacity: 0, scale: 0.8 });
+
+        const trainingTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: trainingSection,
+            start: 'top 70%',
+            toggleActions: 'play none none none'
+          }
+        });
+
+        // 1. Badge fades down
+        if (badge) {
+          trainingTl.to(badge, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0);
+        }
+        // 2. Headline animates upward
+        if (title) {
+          trainingTl.to(title, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
+        }
+        // 3. Description fades in
+        if (desc) {
+          trainingTl.to(desc, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.2);
+        }
+        // 4. CTA buttons appear with delay
+        if (ctas.length > 0) {
+          trainingTl.to(ctas, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, 0.3);
+        }
+        // 5. Bento cards staggered reveal
+        if (bentoCards.length > 0) {
+          trainingTl.to(bentoCards, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, 0.4);
+        }
+        // 6. Large image scale 95% to 100%
+        if (largeImage) {
+          trainingTl.to(largeImage, { opacity: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, 0.5);
+        }
+        // 7. Floating stats badges slide/fade in
+        if (stats.length > 0) {
+          trainingTl.to(stats, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.12 }, 0.6);
+        }
+
+        // 8. Statistics count up
+        statNumbers.forEach(stat => {
+          const targetVal = parseInt(stat.getAttribute('data-target'), 10);
+          const suffix = stat.getAttribute('data-suffix') || '';
+          const countObj = { value: 0 };
+
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: stat,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }).to(countObj, {
+            value: targetVal,
+            duration: 2.0,
+            ease: 'power2.out',
+            onUpdate: () => {
+              stat.textContent = Math.round(countObj.value) + suffix;
+            }
+          });
+        });
+      }
+
+      // ============================================
+      // WIND ENERGY REDESIGN SECTION ANIMATION
+      // ============================================
+      const windSection = document.querySelector('.wind-redesign-section');
+      if (windSection) {
+        const badge = windSection.querySelector('.wind-badge-pill');
+        const title = windSection.querySelector('.wind-hero-title');
+        const descParagraphs = windSection.querySelectorAll('.wind-desc-block p');
+        const timelineContainer = windSection.querySelector('.wind-timeline-container');
+        const timelineNodes = windSection.querySelectorAll('.wind-timeline-node');
+        const ctas = windSection.querySelectorAll('.wind-hero-ctas a');
+        const imageWrapper = windSection.querySelector('.wind-image-wrapper');
+        const statCards = windSection.querySelectorAll('.wind-stat-card');
+        const statNumbers = windSection.querySelectorAll('.wind-stat-number');
+
+        // Set initial states
+        if (badge) gsap.set(badge, { opacity: 0, y: -20 });
+        if (title) gsap.set(title, { opacity: 0, y: 30 });
+        if (descParagraphs.length > 0) gsap.set(descParagraphs, { opacity: 0, y: 20 });
+        if (timelineContainer) gsap.set(timelineContainer, { opacity: 0, y: 20 });
+        if (ctas.length > 0) gsap.set(ctas, { opacity: 0, y: 15 });
+        if (imageWrapper) gsap.set(imageWrapper, { opacity: 0, scale: 0.95 });
+        if (statCards.length > 0) gsap.set(statCards, { opacity: 0, y: 30 });
+
+        const windTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: windSection,
+            start: 'top 70%',
+            toggleActions: 'play none none none',
+            onEnter: () => {
+              windSection.classList.add('active');
+            }
+          }
+        });
+
+        // 1. Badge fades down
+        if (badge) {
+          windTl.to(badge, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0);
+        }
+        // 2. Headline animates upward
+        if (title) {
+          windTl.to(title, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
+        }
+        // 3. Description paragraphs fade in
+        if (descParagraphs.length > 0) {
+          windTl.to(descParagraphs, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 0.2);
+        }
+        // 4. Image zooms in and fades in
+        if (imageWrapper) {
+          windTl.to(imageWrapper, { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out' }, 0.25);
+        }
+        // 5. Timeline container reveals
+        if (timelineContainer) {
+          windTl.to(timelineContainer, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.4);
+        }
+        // 6. Timeline nodes stagger slightly
+        if (timelineNodes.length > 0) {
+          gsap.set(timelineNodes, { opacity: 0, scale: 0.9 });
+          windTl.to(timelineNodes, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.2)', stagger: 0.08 }, 0.5);
+        }
+        // 7. CTAs appear
+        if (ctas.length > 0) {
+          windTl.to(ctas, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, 0.6);
+        }
+        // 8. Stats cards stagger reveal
+        if (statCards.length > 0) {
+          windTl.to(statCards, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1 }, 0.7);
+        }
+
+        // 9. Statistics count up
+        statNumbers.forEach(stat => {
+          const targetVal = parseInt(stat.getAttribute('data-target'), 10);
+          const suffix = stat.getAttribute('data-suffix') || '';
+          const countObj = { value: 0 };
+
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: stat,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }).to(countObj, {
+            value: targetVal,
+            duration: 2.0,
+            ease: 'power2.out',
+            onUpdate: () => {
+              stat.textContent = Math.round(countObj.value) + suffix;
+            }
+          });
+        });
+      }
+
+      // Wind Image Hover Interactions
+      const windImageWrapper = document.querySelector('.wind-image-wrapper');
+      if (windImageWrapper) {
+        const speedVal = windImageWrapper.querySelector('#windCardSpeed .wind-dash-val');
+        const outputVal = windImageWrapper.querySelector('#windCardOutput .wind-dash-val');
+        const carbonVal = windImageWrapper.querySelector('#windCardCarbon .wind-dash-val');
+        
+        let hoverTl = null;
+        
+        windImageWrapper.addEventListener('mouseenter', () => {
+          const speedObj = { val: 0.0 };
+          const outputObj = { val: 0.0 };
+          const carbonObj = { val: 0 };
+          
+          if (hoverTl) hoverTl.kill();
+          hoverTl = gsap.timeline();
+          
+          hoverTl.to(speedObj, {
+            val: 8.4,
+            duration: 1.5,
+            ease: 'power2.out',
+            onUpdate: () => {
+              if (speedVal) speedVal.textContent = speedObj.val.toFixed(1) + ' m/s';
+            }
+          }, 0);
+          
+          hoverTl.to(outputObj, {
+            val: 3.5,
+            duration: 1.5,
+            ease: 'power2.out',
+            onUpdate: () => {
+              if (outputVal) outputVal.textContent = outputObj.val.toFixed(1) + ' MW';
+            }
+          }, 0);
+          
+          hoverTl.to(carbonObj, {
+            val: 520,
+            duration: 1.5,
+            ease: 'power2.out',
+            onUpdate: () => {
+              if (carbonVal) carbonVal.textContent = Math.round(carbonObj.val) + ' Tons / Yr';
+            }
+          }, 0);
         });
       }
 

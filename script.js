@@ -3,6 +3,20 @@
    ============================================ */
 
 function initInteractive() {
+  // Mobile Marquee Loop Cloning (Must run before Lucide and Counter observations)
+  if (typeof document !== 'undefined') {
+    const tracks = document.querySelectorAll('.mobile-marquee-track');
+    tracks.forEach(track => {
+      if (track.querySelector('.marquee-clone')) return;
+      const children = Array.from(track.children);
+      children.forEach(child => {
+        const clone = child.cloneNode(true);
+        clone.classList.add('marquee-clone');
+        track.appendChild(clone);
+      });
+    });
+  }
+
   // Initialize Lucide icons
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();
@@ -748,215 +762,165 @@ function initInteractive() {
   // SERVICES CAROUSEL & REVEAL ANIMATIONS
   // ============================================
   (function () {
-    const carousel = document.getElementById('servicesCarousel');
-    const wrapper = document.getElementById('servicesCarouselWrapper');
-    const prevBtn = document.getElementById('servicesPrevBtn');
-    const nextBtn = document.getElementById('servicesNextBtn');
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
-    if (!carousel || !wrapper || !prevBtn || !nextBtn) return;
+    gsap.registerPlugin(ScrollTrigger);
 
-    let isDragging = false;
-    let startX = 0;
-    let currentTranslate = 0;
-    let prevTranslate = 0;
-    let animationID = 0;
+    const servicesSection = document.querySelector('.services-section');
+    if (!servicesSection) return;
 
-    // Calculate card width and gaps
-    const getCardWidth = () => {
-      const card = carousel.querySelector('.service-carousel-card');
-      return card ? card.offsetWidth : 320;
-    };
+    const badge = servicesSection.querySelector('.services-editorial-badge');
+    const titleLines = servicesSection.querySelectorAll('.services-editorial-title .title-line');
+    const desc = servicesSection.querySelector('.services-editorial-desc');
+    const cta = servicesSection.querySelector('.btn-services-cta');
+    const cards = servicesSection.querySelectorAll('.floating-service-card');
+    const featureCards = servicesSection.querySelectorAll('.feature-glass-card');
+    const particles = servicesSection.querySelectorAll('.bg-floating-particles .particle');
+    const leaf1 = servicesSection.querySelector('.floating-deco.leaf-1');
+    const leaf2 = servicesSection.querySelector('.floating-deco.leaf-2');
 
-    const getGap = () => 24;
+    // 1. Set initial states for entrance animations
+    if (badge) gsap.set(badge, { opacity: 0, y: -20 });
+    
+    // Mask reveal text line by line
+    if (titleLines.length > 0) {
+      titleLines.forEach(line => {
+        // Create an inner wrapper for the actual text content to slide it up
+        const text = line.innerHTML;
+        line.innerHTML = `<span class="title-line-inner" style="display:inline-block;transform:translate3d(0,105%,0);">${text}</span>`;
+      });
+    }
 
-    const getMaxScroll = () => {
-      const wrapperWidth = wrapper.offsetWidth;
-      const totalWidth = carousel.scrollWidth;
-      return Math.max(0, totalWidth - wrapperWidth);
-    };
+    if (desc) gsap.set(desc, { opacity: 0, y: 30 });
+    if (cta) gsap.set(cta, { opacity: 0, y: 15 });
+    
+    if (cards.length > 0) {
+      gsap.set(cards, { opacity: 0 });
+    }
 
-    const updateButtons = () => {
-      const maxScroll = getMaxScroll();
-      
-      // Update prev button state
-      if (currentTranslate >= 0) {
-        prevBtn.style.opacity = '0.4';
-        prevBtn.style.pointerEvents = 'none';
-      } else {
-        prevBtn.style.opacity = '1';
-        prevBtn.style.pointerEvents = 'auto';
+    if (featureCards.length > 0) {
+      featureCards.forEach(card => {
+        gsap.set(card, { opacity: 0, y: 30 });
+      });
+    }
+
+    // 2. Main entrance timeline
+    const servicesEntranceTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: servicesSection,
+        start: 'top 75%',
+        toggleActions: 'play none none none'
       }
-
-      // Update next button state
-      if (Math.abs(currentTranslate) >= maxScroll) {
-        nextBtn.style.opacity = '0.4';
-        nextBtn.style.pointerEvents = 'none';
-      } else {
-        nextBtn.style.opacity = '1';
-        nextBtn.style.pointerEvents = 'auto';
-      }
-    };
-
-    const setCarouselPosition = () => {
-      carousel.style.transform = `translate3d(${currentTranslate}px, 0, 0)`;
-    };
-
-    const smoothScrollTo = (targetTranslate) => {
-      const start = currentTranslate;
-      const change = targetTranslate - start;
-      const duration = 400; // ms
-      let startTime = null;
-
-      const animate = (currentTime) => {
-        if (!startTime) startTime = currentTime;
-        const timeElapsed = currentTime - startTime;
-        const progress = Math.min(timeElapsed / duration, 1);
-        
-        // Cubic ease-out curve
-        const ease = 1 - Math.pow(1 - progress, 3);
-        currentTranslate = start + change * ease;
-        setCarouselPosition();
-
-        if (timeElapsed < duration) {
-          animationID = requestAnimationFrame(animate);
-        } else {
-          currentTranslate = targetTranslate;
-          prevTranslate = currentTranslate;
-          updateButtons();
-        }
-      };
-
-      cancelAnimationFrame(animationID);
-      animationID = requestAnimationFrame(animate);
-    };
-
-    // Nav click events
-    prevBtn.addEventListener('click', () => {
-      const step = getCardWidth() + getGap();
-      let target = prevTranslate + step;
-      if (target > 0) target = 0;
-      smoothScrollTo(target);
     });
 
-    nextBtn.addEventListener('click', () => {
-      const step = getCardWidth() + getGap();
-      const maxScroll = getMaxScroll();
-      let target = prevTranslate - step;
-      if (Math.abs(target) > maxScroll) target = -maxScroll;
-      smoothScrollTo(target);
-    });
+    // Badge fades downward
+    if (badge) {
+      servicesEntranceTl.to(badge, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' });
+    }
 
-    // Touch and Drag implementation
-    const getPositionX = (e) => {
-      return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
-    };
+    // Heading line by line reveal
+    const innerLines = servicesSection.querySelectorAll('.title-line-inner');
+    if (innerLines.length > 0) {
+      servicesEntranceTl.to(innerLines, {
+        y: '0%',
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out'
+      }, '-=0.4');
+    }
 
-    const startDrag = (e) => {
-      isDragging = true;
-      startX = getPositionX(e);
-      cancelAnimationFrame(animationID);
-      carousel.style.transition = 'none';
-    };
+    // Description slides upward
+    if (desc) {
+      servicesEntranceTl.to(desc, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, '-=0.5');
+    }
 
-    const drag = (e) => {
-      if (!isDragging) return;
-      const currentX = getPositionX(e);
-      const diff = currentX - startX;
-      let target = prevTranslate + diff;
+    // CTA button fades in
+    if (cta) {
+      servicesEntranceTl.to(cta, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.4');
+    }
 
-      // Elastic resistance at bounds
-      const maxScroll = getMaxScroll();
-      if (target > 0) {
-        target = target * 0.35;
-      } else if (Math.abs(target) > maxScroll) {
-        const overscroll = Math.abs(target) - maxScroll;
-        target = -maxScroll - overscroll * 0.35;
-      }
+    // Floating cards staggered entry
+    if (cards.length > 0) {
+      servicesEntranceTl.from(cards, {
+        opacity: 0,
+        scale: 0.9,
+        y: 40,
+        duration: 1.0,
+        stagger: 0.15,
+        ease: 'power4.out',
+        clearProps: 'all'
+      }, '-=0.6');
+    }
 
-      currentTranslate = target;
-      setCarouselPosition();
-    };
+    // Bottom features glass cards staggered reveal
+    if (featureCards.length > 0) {
+      servicesEntranceTl.to(featureCards, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'power3.out'
+      }, '-=0.7');
+    }
 
-    const endDrag = () => {
-      if (!isDragging) return;
-      isDragging = false;
+    // 3. Lightweight slow loop animations
+    // Rotate leaves slowly
+    if (leaf1) {
+      gsap.to(leaf1, {
+        rotation: 360,
+        duration: 40,
+        repeat: -1,
+        ease: 'none'
+      });
+    }
+    if (leaf2) {
+      gsap.to(leaf2, {
+        rotation: -360,
+        duration: 35,
+        repeat: -1,
+        ease: 'none'
+      });
+    }
 
-      const maxScroll = getMaxScroll();
-      let target = currentTranslate;
+    // Floating particle drift triggers
+    if (particles.length > 0) {
+      particles.forEach((part, i) => {
+        gsap.to(part, {
+          y: `-=${50 + i * 20}`,
+          x: `+=${20 + i * 10}`,
+          opacity: 0.8,
+          duration: 15 + i * 3,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      });
+    }
 
-      if (target > 0) {
-        target = 0;
-      } else if (Math.abs(target) > maxScroll) {
-        target = -maxScroll;
-      } else {
-        // Snap to nearest card item
-        const step = getCardWidth() + getGap();
-        const index = Math.round(Math.abs(target) / step);
-        target = -index * step;
-        if (Math.abs(target) > maxScroll) target = -maxScroll;
-      }
-
-      carousel.style.transition = 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1)';
-      smoothScrollTo(target);
-    };
-
-    // Event listeners for dragging
-    wrapper.addEventListener('mousedown', startDrag);
-    window.addEventListener('mousemove', drag);
-    window.addEventListener('mouseup', endDrag);
-
-    wrapper.addEventListener('touchstart', startDrag, { passive: true });
-    window.addEventListener('touchmove', drag, { passive: true });
-    window.addEventListener('touchend', endDrag);
-
-    // Prevent click on drag
-    carousel.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', (e) => {
-        if (Math.abs(currentTranslate - prevTranslate) > 8) {
-          e.preventDefault();
+    // 4. Gentle continuous card floating loops
+    // Commented out to eliminate continuous floating movements
+    /*
+    if (cards.length > 0) {
+      cards.forEach((card, i) => {
+        const wrapper = card.querySelector('.card-image-wrapper');
+        if (wrapper) {
+          gsap.to(wrapper, {
+            y: '+=8',
+            duration: 3 + i * 0.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: i * 0.15
+          });
         }
       });
-    });
+    }
+    */
 
-    // Handle resize window
-    window.addEventListener('resize', () => {
-      currentTranslate = 0;
-      prevTranslate = 0;
-      setCarouselPosition();
-      updateButtons();
-    });
+  })();
 
-    updateButtons();
-
-    // GSAP ScrollTrigger Reveal Motion
+  (function () {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(ScrollTrigger);
-
-      const section = document.getElementById('services');
-      const badge = section.querySelector('.services-badge');
-      const title = section.querySelector('h2');
-      const desc = section.querySelector('p');
-      const navButtons = section.querySelectorAll('.carousel-nav-btn');
-      const cards = section.querySelectorAll('.service-carousel-card');
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 80%',
-          toggleActions: 'play none none none'
-        }
-      });
-
-      if (badge) tl.fromTo(badge, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 0);
-      if (title) tl.fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
-      if (desc) tl.fromTo(desc, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.3);
-      if (navButtons.length > 0) {
-        tl.fromTo(navButtons, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.7)', stagger: 0.1 }, 0.4);
-      }
-      if (cards.length > 0) {
-        tl.fromTo(cards, { opacity: 0, y: 50, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, 0.3);
-      }
-
       // ============================================
       // ABOUT SECTION REDESIGN ANIMATION (White Background)
       // ============================================
@@ -1560,7 +1524,6 @@ function initInteractive() {
 
     updateCarousel();
   })();
-
 }
 
 if (document.readyState === 'loading') {
@@ -2215,6 +2178,14 @@ if (document.readyState === 'loading') {
   
   // Update carousel positioning based on index
   function updateCarousel() {
+    if (window.innerWidth <= 768) {
+      // Clear inline override styles to let native CSS snap scroll function cleanly
+      track.style.transform = '';
+      cards.forEach(card => {
+        card.style.transform = '';
+      });
+      return;
+    }
     const containerWidth = container.offsetWidth;
     // Calculate the translateX needed to center the active card
     const targetTranslate = (containerWidth / 2) - (cardWidth / 2) - (activeIndex * (cardWidth + gap));
@@ -2289,6 +2260,7 @@ if (document.readyState === 'loading') {
   let baseTranslate = 0;
 
   container.addEventListener('mousedown', (e) => {
+    if (window.innerWidth <= 768) return; // skip mouse drag on mobile
     if (e.target.closest('button')) return;
     isDragging = true;
     startX = e.clientX;
@@ -2299,6 +2271,7 @@ if (document.readyState === 'loading') {
   });
 
   window.addEventListener('mousemove', (e) => {
+    if (window.innerWidth <= 768) return;
     if (!isDragging) return;
     const currentX = e.clientX;
     const diff = currentX - startX;
@@ -2307,6 +2280,7 @@ if (document.readyState === 'loading') {
   });
 
   window.addEventListener('mouseup', (e) => {
+    if (window.innerWidth <= 768) return;
     if (!isDragging) return;
     isDragging = false;
     container.style.cursor = 'grab';
@@ -2324,6 +2298,7 @@ if (document.readyState === 'loading') {
 
   // Touch support for mobile
   container.addEventListener('touchstart', (e) => {
+    if (window.innerWidth <= 768) return; // use native scroll-snap swipe on mobile
     isDragging = true;
     startX = e.touches[0].clientX;
     const containerWidth = container.offsetWidth;
@@ -2332,6 +2307,7 @@ if (document.readyState === 'loading') {
   });
 
   container.addEventListener('touchmove', (e) => {
+    if (window.innerWidth <= 768) return;
     if (!isDragging) return;
     const currentX = e.touches[0].clientX;
     const diff = currentX - startX;
@@ -2340,6 +2316,7 @@ if (document.readyState === 'loading') {
   });
 
   container.addEventListener('touchend', (e) => {
+    if (window.innerWidth <= 768) return;
     if (!isDragging) return;
     isDragging = false;
     track.style.transition = 'transform 600ms cubic-bezier(0.25, 1, 0.5, 1)';
@@ -2410,5 +2387,7 @@ if (document.readyState === 'loading') {
     });
   }
 })();
+
+
 
 

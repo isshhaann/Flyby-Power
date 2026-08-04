@@ -922,66 +922,79 @@ function initInteractive() {
   (function () {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       // ============================================
-      // ABOUT SECTION REDESIGN ANIMATION (White Background)
+      // ABOUT SECTION REDESIGN ANIMATION (Premium Sunset Background)
       // ============================================
       const aboutSection = document.getElementById('about');
       if (aboutSection) {
-        const badge = aboutSection.querySelector('.about-badge-pill');
-        const title = aboutSection.querySelector('.about-hero-title');
-        const paragraphs = aboutSection.querySelectorAll('.about-desc-block p');
-        const ctas = aboutSection.querySelectorAll('.about-hero-ctas a');
-        const blobImage = aboutSection.querySelector('.about-blob-image');
-        const floatingBadges = aboutSection.querySelectorAll('.floating-badge');
-        const statCards = aboutSection.querySelectorAll('.about-stat-card');
-        const stats = aboutSection.querySelectorAll('.about-stat-number');
+        const bgImage = aboutSection.querySelector('.about-bg-image');
+        const glassCard = aboutSection.querySelector('.about-glass-card');
+        const eyebrow = aboutSection.querySelector('.about-eyebrow');
+        const title = aboutSection.querySelector('.about-title');
+        const paragraph = aboutSection.querySelector('.about-paragraph');
+        const icons = aboutSection.querySelectorAll('.reveal-icon');
+        const divider = aboutSection.querySelector('.about-divider');
+        const stats = aboutSection.querySelectorAll('.about-stat-val');
 
         // Set initial states
-        if (badge) gsap.set(badge, { opacity: 0, y: -20 });
-        if (title) gsap.set(title, { opacity: 0, y: 30 });
-        if (paragraphs.length > 0) gsap.set(paragraphs, { opacity: 0, y: 20 });
-        if (ctas.length > 0) gsap.set(ctas, { opacity: 0, y: 15 });
-        if (blobImage) gsap.set(blobImage, { scale: 0.95, opacity: 0 });
-        if (floatingBadges.length > 0) gsap.set(floatingBadges, { opacity: 0, scale: 0.8 });
-        if (statCards.length > 0) gsap.set(statCards, { opacity: 0, y: 40 });
+        if (aboutSection) gsap.set(aboutSection, { opacity: 0 });
+        if (glassCard) gsap.set(glassCard, { opacity: 0, y: 60 });
+        if (eyebrow) gsap.set(eyebrow, { opacity: 0, y: 15 });
+        if (title) gsap.set(title, { opacity: 0, y: 25 });
+        if (paragraph) gsap.set(paragraph, { opacity: 0, y: 20 });
+        if (icons.length > 0) gsap.set(icons, { opacity: 0, y: 20 });
+        if (divider) gsap.set(divider, { scaleX: 0 });
+        if (bgImage) gsap.set(bgImage, { scale: 1.05 });
 
-        const aboutTl = gsap.timeline({
+        // ScrollTrigger timeline for entrance animation
+        const aboutEntranceTl = gsap.timeline({
           scrollTrigger: {
             trigger: aboutSection,
-            start: 'top 70%',
+            start: 'top 75%',
             toggleActions: 'play none none none'
           }
         });
 
-        // 1. Badge fades downward
-        if (badge) {
-          aboutTl.to(badge, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0);
-        }
-        // 2. Headline slides upward
-        if (title) {
-          aboutTl.to(title, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
-        }
-        // 3. Paragraphs fade in
-        if (paragraphs.length > 0) {
-          aboutTl.to(paragraphs, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 0.2);
-        }
-        // 4. Buttons fade in with a slight delay
-        if (ctas.length > 0) {
-          aboutTl.to(ctas, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, 0.4);
-        }
-        // 5. Image scales from 95% to 100%
-        if (blobImage) {
-          aboutTl.to(blobImage, { opacity: 1, scale: 1, duration: 1.0, ease: 'power2.out' }, 0.1);
-        }
-        // 6. Floating badges reveal
-        if (floatingBadges.length > 0) {
-          aboutTl.to(floatingBadges, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.1 }, 0.3);
-        }
-        // 7. Statistics cards staggered entrance
-        if (statCards.length > 0) {
-          aboutTl.to(statCards, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1 }, 0.5);
+        // 1. Entire section fades upward
+        aboutEntranceTl.to(aboutSection, { opacity: 1, duration: 1.0, ease: 'power2.out' });
+
+        // 2. Parallax zoom background image from 105% -> 100%
+        if (bgImage) {
+          aboutEntranceTl.to(bgImage, { scale: 1.0, duration: 1.8, ease: 'power2.out' }, 0);
         }
 
-        // 8. Statistics count up triggers when scrolled into view
+        // 3. Glass card fades and slides upward
+        if (glassCard) {
+          aboutEntranceTl.to(glassCard, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' }, 0.2);
+        }
+
+        // 4. Content elements stagger inside
+        if (eyebrow) {
+          aboutEntranceTl.to(eyebrow, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.4);
+        }
+        if (title) {
+          aboutEntranceTl.to(title, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.5);
+        }
+        if (paragraph) {
+          aboutEntranceTl.to(paragraph, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.6);
+        }
+
+        // 5. Icons animate sequentially with 100ms delay
+        if (icons.length > 0) {
+          aboutEntranceTl.to(icons, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.1, // 100ms stagger between icons
+            ease: 'back.out(1.4)'
+          }, 0.7);
+        }
+
+        // 6. Divider expands horizontally
+        if (divider) {
+          aboutEntranceTl.to(divider, { scaleX: 1, duration: 1.0, ease: 'power2.inOut' }, 0.9);
+        }
+
+        // 7. Statistics count up from 0 when scrolled into view
         stats.forEach(stat => {
           const targetVal = parseFloat(stat.getAttribute('data-target'));
           const suffix = stat.getAttribute('data-suffix') || '';

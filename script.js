@@ -1438,105 +1438,15 @@ function initInteractive() {
   ];
 
   imagePaths.forEach(path => {
-    const img = new Image();
+        const img = new Image();
     img.src = path;
   });
 
 
   // ============================================
-  // PRODUCT CAROUSEL — clean rewrite
+  // END OF PRODUCT CAROUSEL REMOVED
   // ============================================
-  (function () {
-    const cards = document.querySelectorAll('.carousel-card');
 
-    const products = [
-      {
-        title: "Product 1",
-        text: "Description for Product 1."
-      },
-      {
-        title: "Product 2",
-        text: "Description for Product 2."
-      },
-      {
-        title: "Product 3",
-        text: "Description for Product 3."
-      },
-      {
-        title: "Product 4",
-        text: "Description for Product 4."
-      }
-    ];
-
-    let active = 0;
-
-    function updateCarousel() {
-      const isMobileCarousel = window.innerWidth < 768;
-      const sideOffset = isMobileCarousel ? 160 : 320;
-      const sideScale = isMobileCarousel ? 0.78 : 0.85;
-
-      cards.forEach((card, index) => {
-
-        let offset = index - active;
-
-        if (offset < -2) offset += cards.length;
-        if (offset > 2) offset -= cards.length;
-
-        let transform = '';
-        let opacity = 0;
-
-        switch (offset) {
-
-          case 0:
-            transform =
-              `translate(-50%,-50%) translateZ(${isMobileCarousel ? 80 : 150}px) scale(1)`;
-            opacity = 1;
-            break;
-
-          case -1:
-            transform =
-              `translate(-50%,-50%) translateX(-${sideOffset}px) rotateY(35deg) scale(${sideScale})`;
-            opacity = isMobileCarousel ? 0.4 : 0.6;
-            break;
-
-          case 1:
-            transform =
-              `translate(-50%,-50%) translateX(${sideOffset}px) rotateY(-35deg) scale(${sideScale})`;
-            opacity = isMobileCarousel ? 0.4 : 0.6;
-            break;
-
-          default:
-            transform =
-              `translate(-50%,-50%) translateZ(-300px) scale(.7)`;
-            opacity = 0;
-        }
-
-        card.style.transform = transform;
-        card.style.opacity = opacity;
-        card.style.zIndex = 100 - Math.abs(offset);
-
-      });
-
-      const titleEl = document.getElementById('cDetailTitle');
-      const textEl = document.getElementById('cDetailText');
-      if (titleEl) titleEl.textContent = products[active].title;
-      if (textEl) textEl.textContent = products[active].text;
-    }
-
-    document.getElementById('cNext').onclick = () => {
-      active = (active + 1) % cards.length;
-      updateCarousel();
-    };
-
-    document.getElementById('cPrev').onclick = () => {
-      active = (active - 1 + cards.length) % cards.length;
-      updateCarousel();
-    };
-
-    window.addEventListener('resize', updateCarousel, { passive: true });
-
-    updateCarousel();
-  })();
 }
 
 if (document.readyState === 'loading') {
@@ -2401,6 +2311,105 @@ if (document.readyState === 'loading') {
   }
 })();
 
+// ============================================
+// PANELS & INVERTERS GLOWING STARS BACKGROUND
+// ============================================
+(function () {
+  if (typeof window !== 'undefined') {
+    const initStars = () => {
+      const cards = document.querySelectorAll('.brands-card');
+      cards.forEach(card => {
+        // Prevent double initialization
+        if (card.querySelector('.bs-stars-grid')) return;
 
+        const brandColor = card.getAttribute('data-color') || 'rgba(34, 197, 94, 0.6)';
+        card.style.setProperty('--glow-color', brandColor);
 
+        const grid = document.createElement('div');
+        grid.className = 'bs-stars-grid';
 
+        const numStars = 108;
+        const stars = [];
+
+        for (let i = 0; i < numStars; i++) {
+          const container = document.createElement('div');
+          container.className = 'bs-star-container';
+
+          const star = document.createElement('div');
+          star.className = 'bs-star';
+
+          const glow = document.createElement('div');
+          glow.className = 'bs-glow';
+
+          container.appendChild(star);
+          container.appendChild(glow);
+          grid.appendChild(container);
+          stars.push(star);
+        }
+
+        card.appendChild(grid);
+
+        // Hover Effect Stagger Ripple
+        card.addEventListener('mouseenter', () => {
+          card.classList.add('is-hovered');
+          stars.forEach((star, idx) => {
+            const delay = (idx * 0.005).toFixed(3);
+            star.style.transitionDelay = `${delay}s`;
+            const glow = star.nextElementSibling;
+            if (glow) glow.style.transitionDelay = `${delay}s`;
+            star.classList.add('is-glowing');
+          });
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-hovered');
+          stars.forEach(star => {
+            star.style.transitionDelay = '';
+            const glow = star.nextElementSibling;
+            if (glow) glow.style.transitionDelay = '';
+            star.classList.remove('is-glowing');
+          });
+        });
+
+        // Periodic random stars glowing (Idle animation)
+        setInterval(() => {
+          if (card.classList.contains('is-hovered')) return;
+
+          // Select 5 random stars
+          const selectedIdxs = [];
+          while (selectedIdxs.length < 5) {
+            const r = Math.floor(Math.random() * numStars);
+            if (!selectedIdxs.includes(r)) {
+              selectedIdxs.push(r);
+            }
+          }
+
+          selectedIdxs.forEach(idx => {
+            const star = stars[idx];
+            if (!star) return;
+            const delay = (idx % 10) * 0.08;
+            star.style.transitionDelay = `${delay}s`;
+            const glow = star.nextElementSibling;
+            if (glow) glow.style.transitionDelay = `${delay}s`;
+
+            star.classList.add('is-glowing');
+
+            setTimeout(() => {
+              if (!card.classList.contains('is-hovered')) {
+                star.classList.remove('is-glowing');
+                star.style.transitionDelay = '';
+                if (glow) glow.style.transitionDelay = '';
+              }
+            }, 2000);
+          });
+        }, 3000);
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initStars);
+    } else {
+      initStars();
+    }
+  }
+})();

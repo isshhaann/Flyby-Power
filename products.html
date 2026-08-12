@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flyby Power Shop — Browse premium solar panels, inverters, batteries, EV chargers, and accessories for your home or business.">
+  <meta name="keywords" content="solar panels, inverters, batteries, EV charger, Flyby Power shop, buy solar equipment">
+  <title>Shop — Flyby Power | Solar Products &amp; Accessories</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="products.css">
+  <script src="js/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="shop-body">
+
+  <!-- NAVBAR — identical floating glass capsule as homepage -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo" id="navLogo">
+        <img src="images/logo.png" class="nav-logo-img" alt="Flyby Power Logo">
+        <span class="nav-brand-name">Flyby Power</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#solar">Solar Solutions</a>
+        <a href="index.html#ev-chargers">EV Chargers</a>
+        <a href="index.html#training">Training</a>
+        <a href="products.html" class="active">Shop</a>
+        <a href="index.html#contact" class="nav-cta">Contact Us</a>
+      </div>
+      <div class="nav-hamburger" id="navHamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- HERO BANNER -->
+  <section class="shop-hero" id="shopHero">
+    <div class="shop-hero-bg">
+      <img src="images/products-hero-21-9.jpg" alt="Rooftop solar installation at golden hour" class="shop-hero-img">
+      <div class="shop-hero-overlay"></div>
+    </div>
+    <div class="shop-hero-pill">Aerial &middot; Residential Array</div>
+    <div class="shop-hero-word" aria-hidden="true">PRODUCTS</div>
+  </section>
+
+  <!-- MAIN CONTENT: TOOLBAR + GRID -->
+  <main class="shop-main" id="shopMain">
+
+    <div class="shop-grid-area">
+      <!-- Toolbar with Filter button -->
+      <div class="shop-toolbar" id="shopToolbar">
+        <button class="shop-filter-trigger-btn" id="openFilterModal" aria-label="Open Filters">
+          <i data-lucide="sliders-horizontal" style="width:16px;height:16px"></i>
+          <span>Filter &amp; Sort</span>
+          <span class="shop-filter-active-indicator" id="activeFilterBadge">All</span>
+        </button>
+        <span class="shop-results-count" id="resultsCount">Showing 9 Products</span>
+      </div>
+
+      <div class="shop-grid" id="shopGrid">
+
+        <article class="shop-card" data-cat="panel" data-sort="best">
+          <span class="shop-card-tag">Panel</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/emmvee-panels.jpg" alt="Monocrystalline Solar Panel 450W" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Monocrystalline Solar Panel 450W</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(128)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Efficiency</span><span class="shop-spec-value">21.6%</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Warranty</span><span class="shop-spec-value">25 yrs</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;18,500</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="inverter" data-sort="best">
+          <span class="shop-card-tag">Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/solaire-inverters.png" alt="Hybrid Solar Inverter 5kW" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Hybrid Solar Inverter 5kW</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(94)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">5000 W</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Warranty</span><span class="shop-spec-value">10 yrs</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;42,000</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="battery" data-sort="new">
+          <span class="shop-card-tag">Battery</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/why-hybrid-sys.png" alt="Lithium Battery Storage 10kWh" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Lithium Battery Storage 10kWh</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="shop-review-count">(57)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Capacity</span><span class="shop-spec-value">10 kWh</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Cycle Life</span><span class="shop-spec-value">6,000+</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;1,10,000</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="ev" data-sort="new">
+          <span class="shop-card-tag">EV Charger</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/ev-charger-new.png" alt="EV Home Charger 7.4kW" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">EV Home Charger 7.4kW</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(211)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">7.4 kW</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Connector</span><span class="shop-spec-value">Type 2</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;28,000</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="mounting" data-sort="new">
+          <span class="shop-card-tag">Mounting</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/solar-installation.png" alt="Solar Mounting Kit" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Solar Mounting Kit</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="shop-review-count">(43)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Material</span><span class="shop-spec-value">Anodised Al</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Roof Type</span><span class="shop-spec-value">Tile / Metal</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;6,200</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="accessory" data-sort="new">
+          <span class="shop-card-tag">Accessory</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/energy-audit.png" alt="Smart Energy Monitor" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Smart Energy Monitor</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(76)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Connectivity</span><span class="shop-spec-value">Wi-Fi</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">App</span><span class="shop-spec-value">iOS / Android</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;4,800</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="accessory" data-sort="discount">
+          <span class="shop-card-tag">Accessory</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/preventive-maintenance.png" alt="Solar Panel Cleaning Kit" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Solar Panel Cleaning Kit</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="shop-review-count">(31)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Pole Length</span><span class="shop-spec-value">4 m</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Includes</span><span class="shop-spec-value">Brush + Squeegee</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;1,950</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="accessory" data-sort="discount">
+          <span class="shop-card-tag">Accessory</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/solar-res-lux.png" alt="Portable Solar Charger 21W" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Portable Solar Charger 21W</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="shop-review-count">(88)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">21 W</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Ports</span><span class="shop-spec-value">USB-A / USB-C</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;3,400</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="inverter" data-sort="new">
+          <span class="shop-card-tag">Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/enphase.png" alt="Microinverter Unit 350W" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Microinverter Unit 350W</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(62)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">350 W</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Warranty</span><span class="shop-spec-value">20 yrs</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-price">&#8377;9,600</span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="shop-pagination" aria-label="Product pages">
+        <button class="shop-page-btn" id="prevPage" disabled>&larr; Prev</button>
+        <button class="shop-page-num active">1</button>
+        <button class="shop-page-num">2</button>
+        <button class="shop-page-num">3</button>
+        <span class="shop-page-ellipsis">&hellip;</span>
+        <button class="shop-page-num">8</button>
+        <button class="shop-page-num">9</button>
+        <button class="shop-page-num">10</button>
+        <button class="shop-page-btn" id="nextPage">Next &rarr;</button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- CTA BANNER -->
+  <section class="shop-cta-banner" id="shopCta">
+    <div class="shop-cta-glow" aria-hidden="true"></div>
+    <div class="shop-cta-inner">
+      <div class="shop-cta-left">
+        <h2 class="shop-cta-heading">Ready to Go Solar?</h2>
+        <p class="shop-cta-sub">Get a free site consultation and a custom quote within 24 hours.</p>
+        <div class="shop-cta-form">
+          <input type="email" class="shop-cta-input" id="ctaEmail" placeholder="your@email.com" aria-label="Email address">
+          <button class="shop-cta-submit" id="ctaSubmit">Get a Quote</button>
+        </div>
+      </div>
+      <div class="shop-cta-right">
+        <p class="shop-cta-copy">Our solar experts visit your site, assess your energy consumption, and design a tailored system &mdash; completely free, with zero obligation.</p>
+        <ul class="shop-cta-perks">
+          <li><i data-lucide="check-circle-2" style="width:16px;height:16px"></i> Free site survey</li>
+          <li><i data-lucide="check-circle-2" style="width:16px;height:16px"></i> Custom system design</li>
+          <li><i data-lucide="check-circle-2" style="width:16px;height:16px"></i> ROI analysis included</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="shop-footer" id="shopFooter">
+    <div class="shop-footer-inner">
+      <div class="shop-footer-brand">
+        <div class="shop-footer-logo-wrap">
+          <img src="images/logo.png" alt="Flyby Power" class="shop-footer-logo">
+          <span class="shop-footer-brand-name">Flyby Power</span>
+        </div>
+        <p class="shop-footer-tagline">Powering a cleaner future with premium solar solutions.</p>
+      </div>
+      <div class="shop-footer-col">
+        <h4 class="shop-footer-col-heading">About</h4>
+        <ul class="shop-footer-links">
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Meet the Team</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="shop-footer-col">
+        <h4 class="shop-footer-col-heading">Support</h4>
+        <ul class="shop-footer-links">
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="shop-footer-col">
+        <h4 class="shop-footer-col-heading">Social Media</h4>
+        <ul class="shop-footer-links shop-footer-social">
+          <li><a href="#"><i data-lucide="twitter" style="width:15px;height:15px"></i> X (Twitter)</a></li>
+          <li><a href="#"><i data-lucide="facebook" style="width:15px;height:15px"></i> Facebook</a></li>
+          <li><a href="#"><i data-lucide="linkedin" style="width:15px;height:15px"></i> LinkedIn</a></li>
+          <li><a href="#"><i data-lucide="instagram" style="width:15px;height:15px"></i> Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="shop-footer-bar">
+      <span>&copy; 2025 Flyby Power. All rights reserved.</span>
+      <div class="shop-footer-bar-links">
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  <!-- FILTER MODAL / DRAWER -->
+  <div class="shop-filter-modal" id="shopFilterModal" aria-hidden="true">
+    <div class="shop-filter-modal-backdrop" id="closeFilterModalBackdrop"></div>
+    <div class="shop-filter-modal-content">
+      <div class="shop-filter-modal-header">
+        <h3 class="shop-filter-modal-title">Filter &amp; Sort Products</h3>
+        <button class="shop-filter-modal-close" id="closeFilterModal" aria-label="Close filters">
+          <i data-lucide="x" style="width:20px;height:20px"></i>
+        </button>
+      </div>
+      <div class="shop-filter-modal-body">
+        <div class="shop-filter-section">
+          <h4 class="shop-filter-subtitle">Category</h4>
+          <div class="shop-modal-chips">
+            <button class="shop-modal-chip active" data-cat="all">All Products (9)</button>
+            <button class="shop-modal-chip" data-cat="panel">Solar Panels (1)</button>
+            <button class="shop-modal-chip" data-cat="inverter">Inverters (2)</button>
+            <button class="shop-modal-chip" data-cat="battery">Batteries (1)</button>
+            <button class="shop-modal-chip" data-cat="ev">EV Chargers (1)</button>
+            <button class="shop-modal-chip" data-cat="mounting">Mounting Kits (1)</button>
+            <button class="shop-modal-chip" data-cat="accessory">Accessories (3)</button>
+          </div>
+        </div>
+        <div class="shop-filter-section">
+          <h4 class="shop-filter-subtitle">Sort By</h4>
+          <div class="shop-modal-chips">
+            <button class="shop-modal-sort-chip active" data-sort="new">New Arrival</button>
+            <button class="shop-modal-sort-chip" data-sort="best">Best Seller</button>
+            <button class="shop-modal-sort-chip" data-sort="discount">On Discount</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-filter-modal-footer">
+        <button class="shop-filter-reset-btn" id="resetModalFilters">Reset All</button>
+        <button class="shop-filter-apply-btn" id="applyModalFilters">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+</body>
+</html>

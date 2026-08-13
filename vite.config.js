@@ -6,6 +6,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         diagnosis: 'ai-diagnosis.html',
+        products: 'products.html',
       },
     },
   },

@@ -2621,3 +2621,347 @@ if (document.readyState === 'loading') {
     initPanelCleaning();
   }
 })();
+
+// ============================================
+// SOLINTEG — SCROLL-DRIVEN EXPLODED VIEW
+// 240 frames (24 fps) extracted from
+// public/images/gemini_generated_video_01d401fc.mp4
+// ============================================
+(function () {
+  const section = document.getElementById('solinteg');
+  const track = document.getElementById('inverterTrack');
+  const stage = document.getElementById('inverterStage');
+  const canvas = document.getElementById('inverterCanvas');
+  if (!section || !track || !stage || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const FRAME_COUNT = 240;
+  const LAST = FRAME_COUNT - 1;
+  const frames = new Array(FRAME_COUNT).fill(null);
+  const framePath = (i) => `images/solinteg-sequence/frame-${String(i + 1).padStart(4, '0')}.webp`;
+
+  const chapterEls = {
+    intro: section.querySelector('[data-chapter="intro"]'),
+    exploded: section.querySelector('[data-chapter="exploded"]'),
+    engineering: section.querySelector('[data-chapter="engineering"]'),
+    ready: section.querySelector('[data-chapter="ready"]')
+  };
+  const partEls = Array.from(section.querySelectorAll('.inverter-parts li'));
+  const metricEls = Array.from(section.querySelectorAll('.inverter-metric'));
+  const railEls = Array.from(section.querySelectorAll('[data-rail]'));
+
+  const hudBar = document.getElementById('inverterBar');
+  const hudPercent = document.getElementById('inverterPercent');
+  const hudPhase = document.getElementById('inverterPhase');
+  const navbar = document.getElementById('navbar');
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motionQuery.matches) {
+    section.classList.add('is-static');
+    if (navbar) {
+      const syncStaticNav = () => {
+        const r = section.getBoundingClientRect();
+        navbar.classList.toggle('on-dark', r.top <= 96 && r.bottom > 96);
+      };
+      syncStaticNav();
+      window.addEventListener('scroll', syncStaticNav, { passive: true });
+    }
+    return;
+  }
+
+  let stageW = 0;
+  let stageH = 0;
+  let trackHeight = 0;
+  let pinnedHeight = 0;
+  let splitLayout = true;
+  let displayProgress = 0;
+  let targetProgress = 0;
+  let initialized = false;
+  let lastFrame = -1;
+  let lastPhase = '';
+  let lastPercent = -1;
+  let lastRail = -1;
+  let pointerX = 0;
+  let pointerY = 0;
+  let smoothX = 0;
+  let smoothY = 0;
+  let dirty = true;
+  let lastTime = performance.now();
+  let lastUIProgress = -1;
+  let wasOnDark = false;
+
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const seg = (p, a, b) => clamp01((p - a) / (b - a));
+  const smooth = (t) => t * t * (3 - 2 * t);
+
+  function resize() {
+    const w = canvas.clientWidth || section.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    stageW = w;
+    stageH = h;
+    trackHeight = track.offsetHeight;
+    pinnedHeight = stage.clientHeight || h;
+    splitLayout = window.matchMedia('(min-width: 1024px)').matches;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dirty = true;
+  }
+
+  function frameForProgress(p) {
+    if (p <= 0.15) return LAST;
+    if (p < 0.45) {
+      const t = smooth(seg(p, 0.15, 0.45));
+      return LAST * (1 - t);
+    }
+    if (p < 0.62) return 0;
+    if (p < 0.9) {
+      const t = smooth(seg(p, 0.62, 0.9));
+      return LAST * t;
+    }
+    return LAST;
+  }
+
+  function nearestLoaded(index) {
+    for (let d = 0; d < FRAME_COUNT; d++) {
+      const a = index - d;
+      if (a >= 0 && frames[a] && frames[a].complete && frames[a].naturalWidth) return frames[a];
+      const b = index + d;
+      if (b < FRAME_COUNT && frames[b] && frames[b].complete && frames[b].naturalWidth) return frames[b];
+    }
+    return null;
+  }
+
+  function draw() {
+    const img = nearestLoaded(Math.round(frameForProgress(displayProgress)));
+    if (!img) return;
+
+    const w = stageW;
+    const h = stageH;
+    const f = Math.max(0, Math.min(LAST, frameForProgress(displayProgress)));
+    const assembled = f / LAST;
+
+    let zoom;
+    let cx;
+    let cy;
+
+    if (splitLayout) {
+      zoom = 1 + assembled * 0.06;
+      cx = w * 0.665 + smoothX;
+      cy = h * 0.475 + smoothY;
+    } else {
+      zoom = 1.45 + 0.75 * Math.pow(assembled, 3);
+      const maxHeightZoom = (h * 0.58) / (w * 9 / 16);
+      zoom = Math.min(zoom, Math.max(0.5, maxHeightZoom));
+      cx = w / 2 + smoothX * 0.4;
+      cy = h * 0.34 + smoothY * 0.4;
+    }
+
+    // Scroll-linked camera life: a slow push-in on the intro and a drift
+    // across the fully exploded hold. Never runs on its own.
+    const introPush = 1 + 0.055 * smooth(seg(displayProgress, 0, 0.15));
+    const holdDrift = 1 + 0.025 * smooth(seg(displayProgress, 0.45, 0.62));
+    zoom *= introPush * holdDrift;
+
+    let scale = Math.min((h * 0.88) / 720, (w * 0.76) / 1280) * zoom;
+    if (!splitLayout) scale = (w / 1280) * zoom;
+
+    const drawW = 1280 * scale;
+    const drawH = 720 * scale;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+
+    if (!canvas.classList.contains('is-ready')) canvas.classList.add('is-ready');
+    lastFrame = Math.round(f);
+  }
+
+  function setChapter(el, opacity) {
+    if (!el) return;
+    el.style.opacity = opacity.toFixed(3);
+    el.style.setProperty('--chapter-y', `${((1 - opacity) * 18).toFixed(1)}px`);
+    const active = opacity > 0.5;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-hidden', active ? 'false' : 'true');
+  }
+
+  function renderUI(p) {
+    const introOp = 1 - seg(p, 0.1, 0.16);
+    const explodedOp = Math.min(seg(p, 0.17, 0.23), 1 - seg(p, 0.42, 0.47));
+    const engineeringOp = Math.min(seg(p, 0.47, 0.52), 1 - seg(p, 0.6, 0.65));
+    const readyOp = seg(p, 0.76, 0.82);
+
+    setChapter(chapterEls.intro, introOp);
+    setChapter(chapterEls.exploded, explodedOp);
+    setChapter(chapterEls.engineering, engineeringOp);
+    setChapter(chapterEls.ready, readyOp);
+
+    partEls.forEach((el, i) => {
+      const op = seg(p, 0.2 + i * 0.028, 0.25 + i * 0.028);
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = `translate3d(0, ${(8 * (1 - op)).toFixed(1)}px, 0)`;
+    });
+
+    metricEls.forEach((el, i) => {
+      const op = seg(p, 0.47 + i * 0.01, 0.5 + i * 0.01);
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = `translate3d(0, ${(10 * (1 - op)).toFixed(1)}px, 0)`;
+    });
+
+    let railIndex = 0;
+    if (p >= 0.72) railIndex = 3;
+    else if (p >= 0.46) railIndex = 2;
+    else if (p >= 0.17) railIndex = 1;
+    if (railIndex !== lastRail) {
+      railEls.forEach((el, i) => el.classList.toggle('is-active', i === railIndex));
+      lastRail = railIndex;
+    }
+
+    const percent = Math.round(p * 100);
+    if (percent !== lastPercent && hudPercent) {
+      hudPercent.textContent = String(percent).padStart(3, '0');
+      lastPercent = percent;
+    }
+
+    if (hudBar) hudBar.style.transform = `scaleX(${p.toFixed(4)})`;
+
+    let phase = 'Assembled';
+    if (p >= 0.9) phase = 'System ready';
+    else if (p >= 0.62) phase = 'Reassembling';
+    else if (p >= 0.45) phase = 'Exploded view';
+    else if (p >= 0.15) phase = 'Disassembling';
+    if (phase !== lastPhase && hudPhase) {
+      hudPhase.textContent = phase;
+      lastPhase = phase;
+    }
+  }
+
+  function tick(now) {
+    const dt = Math.min(64, now - lastTime) || 16;
+    lastTime = now;
+
+    const rect = track.getBoundingClientRect();
+    const distance = Math.max(1, trackHeight - pinnedHeight);
+    targetProgress = clamp01(-rect.top / distance);
+
+    // Keep the fixed nav readable while this dark section sits beneath it.
+    const onDark = rect.top <= 96 && rect.bottom > 96;
+    if (onDark !== wasOnDark) {
+      wasOnDark = onDark;
+      if (navbar) navbar.classList.toggle('on-dark', onDark);
+    }
+
+    const nearViewport = rect.bottom > -160 && rect.top < window.innerHeight + 160;
+    if (!nearViewport) {
+      if (!initialized || displayProgress !== targetProgress) {
+        initialized = true;
+        displayProgress = targetProgress;
+        if (Math.abs(displayProgress - lastUIProgress) > 0.0001) {
+          draw();
+          renderUI(displayProgress);
+          lastUIProgress = displayProgress;
+          dirty = false;
+        }
+      }
+      requestAnimationFrame(tick);
+      return;
+    }
+
+    if (!initialized) {
+      displayProgress = targetProgress;
+      initialized = true;
+    }
+
+    const factor = 1 - Math.exp((-dt / 1000) * 9);
+    displayProgress += (targetProgress - displayProgress) * factor;
+    if (Math.abs(targetProgress - displayProgress) < 0.0004) displayProgress = targetProgress;
+
+    smoothX += (pointerX - smoothX) * 0.06;
+    smoothY += (pointerY - smoothY) * 0.06;
+
+    if (Math.abs(pointerX - smoothX) > 0.05 || Math.abs(pointerY - smoothY) > 0.05) {
+      dirty = true;
+    }
+
+    const frameNow = Math.round(frameForProgress(displayProgress));
+    if (frameNow !== lastFrame || dirty) {
+      draw();
+      dirty = false;
+    }
+
+    if (Math.abs(displayProgress - lastUIProgress) > 0.0002) {
+      renderUI(displayProgress);
+      lastUIProgress = displayProgress;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // --- Progressive frame preloading ---
+  const order = [];
+  const seen = new Set();
+  const push = (i) => {
+    if (i >= 0 && i < FRAME_COUNT && !seen.has(i)) {
+      seen.add(i);
+      order.push(i);
+    }
+  };
+  push(LAST);
+  push(0);
+  [16, 8, 4, 2, 1].forEach((step) => {
+    for (let i = LAST; i >= 0; i -= step) push(i);
+  });
+
+  let cursor = 0;
+  let loading = false;
+
+  function loadBatch() {
+    if (cursor >= order.length) return;
+    loading = true;
+    const batch = order.slice(cursor, cursor + 8);
+    cursor += 8;
+    let pending = batch.length;
+    const done = () => {
+      pending -= 1;
+      dirty = true;
+      if (pending === 0) loadBatch();
+    };
+    batch.forEach((i) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = done;
+      img.onerror = done;
+      img.src = framePath(i);
+      frames[i] = img;
+    });
+  }
+
+  function startLoading() {
+    if (loading) return;
+    loadBatch();
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        startLoading();
+      }
+    }, { rootMargin: '2400px 0px' });
+    observer.observe(section);
+  } else {
+    startLoading();
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('pointermove', (e) => {
+    if (!splitLayout) return;
+    pointerX = ((e.clientX / window.innerWidth) - 0.5) * 18;
+    pointerY = ((e.clientY / window.innerHeight) - 0.5) * 12;
+  }, { passive: true });
+
+  resize();
+  window.requestAnimationFrame(tick);
+})();

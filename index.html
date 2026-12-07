@@ -11,6 +11,17 @@
   <title>Flyby Power | Powering a Cleaner Future with Renewable Energy Solutions</title>
   <link rel="preload" href="images/hero-bg.png" as="image">
   <link rel="stylesheet" href="styles.css">
+  <noscript>
+    <style>
+      .inverter-track { height: auto; }
+      .inverter-stage { position: relative; height: 100vh; min-height: 640px; }
+      .inverter-canvas { display: none; }
+      .inverter-poster { z-index: 2; opacity: 1; filter: none; }
+      .inverter-chapter:not(.inverter-chapter--intro) { display: none; }
+      .inverter-chapter--intro { opacity: 1; transform: none; }
+      .inverter-hud, .inverter-rail { display: none; }
+    </style>
+  </noscript>
   <!-- Lucide Icons CDN -->
   <script src="js/lucide.min.js"></script>
 </head>
@@ -630,6 +641,119 @@
     </div>
   </section>
 
+
+  <!-- ============================================
+       SOLINTEG — SCROLL-DRIVEN EXPLODED VIEW
+       ============================================ -->
+  <section class="inverter-section" id="solinteg" aria-labelledby="inverterTitle">
+    <div class="inverter-track" id="inverterTrack">
+      <div class="inverter-stage" id="inverterStage">
+
+        <!-- Ambient light field -->
+        <div class="inverter-ambient" aria-hidden="true">
+          <span class="inverter-glow inverter-glow--green"></span>
+          <span class="inverter-glow inverter-glow--blue"></span>
+          <span class="inverter-grain"></span>
+        </div>
+
+        <!-- Scroll-scrubbed assembly frame sequence -->
+        <canvas class="inverter-canvas" id="inverterCanvas" aria-hidden="true"></canvas>
+        <img class="inverter-poster" id="inverterPoster" src="images/solinteg-sequence/frame-0240.webp"
+          alt="SOLINTEG solar inverter with its white front casing fully assembled" />
+        <div class="inverter-vignette" aria-hidden="true"></div>
+        <div class="inverter-scrim" aria-hidden="true"></div>
+
+        <!-- Brand lockup -->
+        <div class="inverter-brand">
+          <span class="inverter-brand-mark">SOLINTEG</span>
+          <span class="inverter-brand-sub">Supplied by Flyby Power</span>
+        </div>
+
+        <!-- Instrumentation -->
+        <div class="inverter-hud" aria-hidden="true">
+          <div class="inverter-hud-head">
+            <span>Assembly x-ray</span>
+            <span class="inverter-hud-percent" id="inverterPercent">000</span>
+          </div>
+          <div class="inverter-hud-bar"><span id="inverterBar"></span></div>
+          <div class="inverter-hud-phase" id="inverterPhase">Assembled</div>
+        </div>
+
+        <!-- Chapter rail -->
+        <nav class="inverter-rail" aria-hidden="true">
+          <span class="is-active" data-rail="0"><i></i>Intro</span>
+          <span data-rail="1"><i></i>Exploded</span>
+          <span data-rail="2"><i></i>Engineering</span>
+          <span data-rail="3"><i></i>Ready</span>
+        </nav>
+
+        <!-- Chapter copy -->
+        <div class="inverter-copy">
+
+          <div class="inverter-chapter inverter-chapter--intro" data-chapter="intro">
+            <p class="inverter-eyebrow">
+              <span class="inverter-eyebrow-dot"></span>
+              SOLINTEG &middot; Grid-tied solar inverter
+            </p>
+            <h2 class="inverter-headline" id="inverterTitle">Engineered for a<br>
+              <span class="inverter-accent">better tomorrow</span>
+            </h2>
+            <p class="inverter-lead">Precision engineering. Intelligent power. Reliable performance.</p>
+            <span class="inverter-cue">Scroll to disassemble
+              <span class="inverter-cue-line"><span></span></span>
+            </span>
+          </div>
+
+          <div class="inverter-chapter inverter-chapter--exploded" data-chapter="exploded" aria-hidden="true">
+            <p class="inverter-eyebrow"><span class="inverter-index">01</span> Inside the architecture</p>
+            <h3 class="inverter-title">Every layer,<br><em>deliberate.</em></h3>
+            <ul class="inverter-parts">
+              <li><span class="inverter-part-num">01</span><span>Die-cast aluminium enclosure</span></li>
+              <li><span class="inverter-part-num">02</span><span>Power stage &amp; control boards</span></li>
+              <li><span class="inverter-part-num">03</span><span>Capacitor bank &amp; magnetics</span></li>
+              <li><span class="inverter-part-num">04</span><span>Thermal management &amp; cooling</span></li>
+            </ul>
+          </div>
+
+          <div class="inverter-chapter inverter-chapter--engineering" data-chapter="engineering" aria-hidden="true">
+            <p class="inverter-eyebrow"><span class="inverter-index">02</span> Verified at every stage</p>
+            <h3 class="inverter-title">Built to run<br><em>for decades.</em></h3>
+            <div class="inverter-metrics">
+              <div class="inverter-metric">
+                <strong>98.6<small>%</small></strong>
+                <span>Max. efficiency</span>
+              </div>
+              <div class="inverter-metric">
+                <strong>IP66</strong>
+                <span>Weather-sealed</span>
+              </div>
+              <div class="inverter-metric">
+                <strong>10<small>yr</small></strong>
+                <span>Warranty</span>
+              </div>
+            </div>
+            <p class="inverter-note">Every unit is stress-tested for thermal cycling, surge resilience and grid
+              stability before it ever leaves the line.</p>
+          </div>
+
+          <div class="inverter-chapter inverter-chapter--ready" data-chapter="ready" aria-hidden="true">
+            <p class="inverter-eyebrow"><span class="inverter-index">03</span> System complete</p>
+            <h3 class="inverter-title">Sealed. Tested.<br><em>Ready.</em></h3>
+            <p class="inverter-lead">One inverter, engineered as a complete power system &mdash; from DC input to
+              grid-ready output.</p>
+            <a class="inverter-btn" href="#contact">
+              <span>Enquire about SOLINTEG</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================
        SOLAR BRIDGE SECTION — "Ready to Go Solar?"

@@ -1836,8 +1836,8 @@ if (document.readyState === 'loading') {
         brandsExtraWrap.classList.add('expanded');
         btnToggleBrands.classList.add('expanded');
         
-        // Restore lazy loaded images when expanding
-        brandsGridExtra.querySelectorAll('.brands-card').forEach(function (card) {
+        // Restore lazy loaded images when expanding (skip cards filtered out)
+        brandsGridExtra.querySelectorAll('.brands-card:not(.hidden)').forEach(function (card) {
           const img = card.querySelector('img');
           if (img && card.dataset.src) {
             img.src = card.dataset.src;
@@ -2411,5 +2411,213 @@ if (document.readyState === 'loading') {
     } else {
       initStars();
     }
+  }
+})();
+
+
+// ============================================
+// EV CHARGER GALLERY SHOWCASE
+// ============================================
+(() => {
+  function initEvGallery() {
+    const wrapper = document.getElementById('evShowcaseWrapper');
+    const mainImg = document.getElementById('evShowcaseMainImg');
+    const titleEl = document.getElementById('evIndicatorTitle');
+    const subEl = document.getElementById('evIndicatorSub');
+    const prevBtn = document.getElementById('evGalleryPrev');
+    const nextBtn = document.getElementById('evGalleryNext');
+    const thumbs = Array.from(document.querySelectorAll('#evGalleryThumbs .ev-thumb-btn'));
+
+    if (!wrapper || !mainImg || thumbs.length === 0) return;
+
+    let activeIndex = 0;
+    let autoTimer = null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function selectSlide(idx) {
+      activeIndex = (idx + thumbs.length) % thumbs.length;
+      const btn = thumbs[activeIndex];
+      const nextSrc = btn.dataset.src;
+      const nextAlt = btn.dataset.alt || '';
+      const nextFit = btn.dataset.fit || 'cover';
+
+      thumbs.forEach((t, i) => {
+        const isActive = i === activeIndex;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      mainImg.style.opacity = '0.35';
+      setTimeout(() => {
+        mainImg.src = nextSrc;
+        mainImg.alt = nextAlt;
+        mainImg.classList.toggle('is-contain', nextFit === 'contain');
+        mainImg.style.opacity = '1';
+      }, 120);
+
+      if (titleEl && btn.dataset.title) titleEl.textContent = btn.dataset.title;
+      if (subEl && btn.dataset.sub) subEl.textContent = btn.dataset.sub;
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function startAuto() {
+      if (prefersReducedMotion) return;
+      stopAuto();
+      autoTimer = setInterval(() => {
+        selectSlide(activeIndex + 1);
+      }, 5000);
+    }
+
+    thumbs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        stopAuto();
+        selectSlide(idx);
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        stopAuto();
+        selectSlide(activeIndex - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        stopAuto();
+        selectSlide(activeIndex + 1);
+      });
+    }
+
+    wrapper.addEventListener('mouseenter', stopAuto);
+    wrapper.addEventListener('mouseleave', startAuto);
+
+    startAuto();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEvGallery);
+  } else {
+    initEvGallery();
+  }
+})();
+
+
+// ============================================
+// SOLAR PANEL CLEANING — FULL-BLEED COMPARISON
+// ============================================
+(() => {
+  function initPanelCleaning() {
+    const section = document.getElementById('panel-cleaning');
+    const handle = document.getElementById('panelCleaningHandle');
+    if (!section || !handle) return;
+
+    const percentEl = document.getElementById('panelCleaningPercent');
+    let divider = 55;
+    let dragging = false;
+
+    function clamp(value) {
+      return Math.max(0, Math.min(100, value));
+    }
+
+    function render(value) {
+      divider = clamp(value);
+      const clean = 100 - divider;
+      const roundedClean = Math.round(clean);
+      const roundedDivider = Math.round(divider);
+
+      section.style.setProperty('--divider', divider + '%');
+      if (percentEl) percentEl.textContent = roundedClean;
+      handle.setAttribute('aria-valuenow', roundedDivider);
+      handle.setAttribute('aria-valuetext', roundedClean + '% cleaned');
+    }
+
+    function dividerFromPointer(event) {
+      const rect = section.getBoundingClientRect();
+      if (!rect.width) return divider;
+      return ((event.clientX - rect.left) / rect.width) * 100;
+    }
+
+    section.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.target.closest('a, button, input, textarea, select, [role="button"]')) return;
+
+      dragging = true;
+      section.classList.add('is-dragging');
+      if (section.setPointerCapture) {
+        try {
+          section.setPointerCapture(event.pointerId);
+        } catch (error) {
+          /* Pointer capture can fail if the pointer is already released. */
+        }
+      }
+
+      render(dividerFromPointer(event));
+      if (event.pointerType === 'mouse') event.preventDefault();
+      if (event.pointerType !== 'touch') {
+        try {
+          handle.focus({ preventScroll: true });
+        } catch (error) {
+          /* Older browsers may not support focus options. */
+        }
+      }
+    });
+
+    section.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      render(dividerFromPointer(event));
+    });
+
+    function stopDragging(event) {
+      if (!dragging) return;
+
+      dragging = false;
+      section.classList.remove('is-dragging');
+      if (section.hasPointerCapture && section.hasPointerCapture(event.pointerId)) {
+        section.releasePointerCapture(event.pointerId);
+      }
+    }
+
+    section.addEventListener('pointerup', stopDragging);
+    section.addEventListener('pointercancel', stopDragging);
+
+    handle.addEventListener('keydown', (event) => {
+      const step = event.shiftKey ? 10 : 2;
+
+      switch (event.key) {
+        case 'ArrowRight':
+        case 'ArrowUp':
+          render(divider + step);
+          break;
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          render(divider - step);
+          break;
+        case 'Home':
+          render(0);
+          break;
+        case 'End':
+          render(100);
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+    });
+
+    render(divider);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPanelCleaning);
+  } else {
+    initPanelCleaning();
   }
 })();

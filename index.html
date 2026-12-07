@@ -278,7 +278,7 @@
         <h2 class="services-editorial-title">
           <span class="title-line">Powering a</span>
           <span class="title-line">Cleaner, Smarter</span>
-          <span class="title-line highlight-green">Future</span>
+          <span class="title-line">Future</span>
         </h2>
         
         <p class="services-editorial-desc">
@@ -497,6 +497,65 @@
     </div>
   </section>
 
+  <!-- ============================================
+       SOLAR PANEL CLEANING — CINEMATIC BEFORE / AFTER
+       ============================================ -->
+  <section class="panel-cleaning-section" id="panel-cleaning" aria-labelledby="panelCleaningTitle"
+    style="--divider: 55%;">
+    <div class="panel-cleaning-media" aria-hidden="true">
+      <img class="panel-cleaning-img panel-cleaning-img--after" src="images/solar-cleaning-after.jpg" alt=""
+        draggable="false" loading="lazy" decoding="async">
+      <img class="panel-cleaning-img panel-cleaning-img--before" src="images/solar-cleaning-before.jpg" alt=""
+        draggable="false" loading="lazy" decoding="async">
+      <div class="panel-cleaning-scrim"></div>
+    </div>
+
+    <div class="panel-cleaning-divider" aria-hidden="true"></div>
+
+    <div class="panel-cleaning-handle" id="panelCleaningHandle" role="slider" tabindex="0"
+      aria-label="Solar panel cleaning before and after comparison" aria-valuemin="0" aria-valuemax="100"
+      aria-valuenow="55" aria-valuetext="45% cleaned" aria-orientation="horizontal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M15 6l-6 6 6 6"></path>
+      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M9 6l6 6-6 6"></path>
+      </svg>
+    </div>
+
+    <div class="panel-cleaning-progress" aria-hidden="true">
+      CLEANING PROGRESS: <span id="panelCleaningPercent">45</span>%
+    </div>
+
+    <div class="container panel-cleaning-inner">
+      <div class="panel-cleaning-copy">
+        <p class="panel-cleaning-eyebrow">
+          <span class="panel-cleaning-eyebrow-line" aria-hidden="true"></span>
+          PANEL CLEANING
+        </p>
+        <h2 class="panel-cleaning-title" id="panelCleaningTitle">
+          See the Difference.<br>
+          <span>Feel the Efficiency.</span>
+        </h2>
+        <p class="panel-cleaning-desc">Dust and dirt reduce your solar panels' ability to perform. See what
+          professional cleaning can reveal.</p>
+        <a class="panel-cleaning-cta" href="#contact">
+          <span>Schedule a Cleaning</span>
+          <span class="panel-cleaning-cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="panel-cleaning-hint">Drag to compare</p>
+  </section>
+
+  <!-- ============================================
+       FLYBY SAVINGS CALCULATOR SECTION
+       ============================================ -->
+  <section class="calculator-wrapper-section" id="calculator">
+    <div class="container">
       <!-- Flyby Savings Calculator -->
       <div class="reveal calculator-section">
         <div class="calculator-header">
@@ -620,7 +679,7 @@
             track record, and long-term reliability.</p>
         </div>
         <div class="brands-stats reveal stagger-1">
-          <span class="stat-num">11</span>
+          <span class="stat-num">12</span>
           <span class="stat-label">Trusted Brands</span>
         </div>
       </div>
@@ -788,8 +847,24 @@
             </div>
           </div>
 
+          <div class="brands-card reveal stagger-10" data-product="inverter" data-color="#E51923">
+            <div class="spot"></div>
+            <div class="card-img" style="padding: 0;">
+              <img src="images/havells-inverters.png" alt="Havells Enviro Pro Solar Inverter"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
+            </div>
+            <div class="card-body">
+              <div class="card-header">
+                <span class="brand-name">Havells</span>
+                <span class="brand-tag" style="background:rgba(229, 25, 35, 0.15);color:#E51923">Inverter</span>
+              </div>
+              <p class="card-desc">Havells Enviro Pro solar inverters — engineered with built-in Type II SPD,
+                anti-islanding, ground fault, and voltage protection for reliable, worry-free solar performance.</p>
+            </div>
+          </div>
+
           <!-- MICRO INVERTERS -->
-          <div class="brands-card reveal stagger-10" data-product="micro-inverter" data-color="#FF5A00">
+          <div class="brands-card reveal stagger-11" data-product="micro-inverter" data-color="#FF5A00">
             <div class="spot"></div>
             <div class="card-img" style="padding: 0;">
               <img src="images/enphase.png" alt="Enphase Micro Inverter"
@@ -805,7 +880,7 @@
             </div>
           </div>
 
-          <div class="brands-card reveal stagger-11" data-product="micro-inverter" data-color="#0091FF">
+          <div class="brands-card reveal stagger-12" data-product="micro-inverter" data-color="#0091FF">
             <div class="spot"></div>
             <div class="card-img" style="padding: 0;">
               <img src="images/hoymiles.png" alt="Hoymiles Micro Inverter"
@@ -828,7 +903,7 @@
       <!-- Toggle Button to Expand/Collapse Partner Brands -->
       <div class="brands-btn-wrap" style="text-align: center; margin-top: 40px; display: none;">
         <button id="btnToggleBrands" class="btn-toggle-brands" aria-label="Toggle all partner brands">
-          <span class="btn-text">View All 11 Brands</span>
+          <span class="btn-text">View All 12 Brands</span>
           <span class="btn-chevron">
             <i data-lucide="chevron-down" style="width:16px;height:16px;"></i>
           </span>
@@ -846,37 +921,83 @@
     <div class="container">
       <div class="ev-grid">
         <div class="ev-visual reveal-left">
-          <div class="ev-image-wrapper">
-            <img src="images/ev-charger-new.png" alt="Electric vehicle charging station" loading="lazy" decoding="async">
+          <div class="ev-image-wrapper ev-showcase-wrapper" id="evShowcaseWrapper">
+            <img id="evShowcaseMainImg" src="images/ev-flyby-lifestyle.jpg" alt="Flyby Power AC Fast Charger charging an electric vehicle at home" loading="lazy" decoding="async">
+            <button type="button" class="ev-gallery-nav ev-gallery-prev" id="evGalleryPrev" aria-label="Previous EV charger image">
+              <i data-lucide="chevron-left" style="width:18px;height:18px"></i>
+            </button>
+            <button type="button" class="ev-gallery-nav ev-gallery-next" id="evGalleryNext" aria-label="Next EV charger image">
+              <i data-lucide="chevron-right" style="width:18px;height:18px"></i>
+            </button>
             <div class="ev-charge-indicator">
               <div class="ev-charge-icon">
                 <i data-lucide="zap" style="width:20px;height:20px;color:white"></i>
               </div>
               <div class="ev-charge-text">
-                <strong>Charging Active</strong>
-                <span>Fast charging available</span>
+                <strong id="evIndicatorTitle">AC Fast Charger • 7.4–22 kW</strong>
+                <span id="evIndicatorSub">FLYBY Power Load Management</span>
               </div>
             </div>
+          </div>
+
+          <div class="ev-gallery-thumbs" id="evGalleryThumbs" role="tablist" aria-label="Flyby Power EV Charger Views">
+            <button type="button" class="ev-thumb-btn active" role="tab" aria-selected="true"
+              data-src="images/ev-flyby-lifestyle.jpg"
+              data-alt="Flyby Power AC Fast Charger charging an electric vehicle at home"
+              data-fit="cover"
+              data-title="AC Fast Charger • 7.4–22 kW"
+              data-sub="FLYBY Power Load Management">
+              <img src="images/ev-flyby-lifestyle.jpg" alt="Home EV charging in action" loading="lazy">
+              <span>In Use</span>
+            </button>
+            <button type="button" class="ev-thumb-btn" role="tab" aria-selected="false"
+              data-src="images/ev-flyby-load-management.jpg"
+              data-alt="AC Fast Charger 7.4 to 22kW with FLYBY POWER Load Management diagram"
+              data-fit="contain"
+              data-title="FLYBY Power Load Management"
+              data-sub="Smart multi-charger power balancing">
+              <img src="images/ev-flyby-load-management.jpg" alt="AC Fast Charger 7.4 to 22kW Load Management" loading="lazy">
+              <span>Load Mgmt</span>
+            </button>
+            <button type="button" class="ev-thumb-btn" role="tab" aria-selected="false"
+              data-src="images/ev-flyby-home-green.jpg"
+              data-alt="Flyby Power green wallbox AC Fast Charger mounted outside charging an SUV"
+              data-fit="cover"
+              data-title="7.4 – 22 kW AC Output"
+              data-sub="Single & three-phase outdoor installation">
+              <img src="images/ev-flyby-home-green.jpg" alt="Green Flyby Power outdoor charger" loading="lazy">
+              <span>Driveway</span>
+            </button>
+            <button type="button" class="ev-thumb-btn" role="tab" aria-selected="false"
+              data-src="images/ev-flyby-wallbox-white.jpg"
+              data-alt="Flyby Power white and black glass-front smart EV wallbox charger"
+              data-fit="cover"
+              data-title="Smart RFID & LED Status"
+              data-sub="Compact weather-sealed wallbox">
+              <img src="images/ev-flyby-wallbox-white.jpg" alt="White glass-front Flyby Power wallbox" loading="lazy">
+              <span>Wallbox</span>
+            </button>
           </div>
         </div>
 
         <div class="ev-content reveal-right">
           <div class="section-label">EV Charging</div>
-          <h3>EV Charging Solutions for <span style="color: var(--color-green-500);">Homes and Businesses</span></h3>
-          <p>We install safe and reliable EV charging systems for residential and commercial use. Whether it is a home
-            charger, apartment charging point, office parking charger, or commercial EV charging station, we provide
-            complete installation support.</p>
+          <h3>AC Fast Charger <span style="color: var(--color-green-500);">7.4 to 22 kW</span></h3>
+          <p>Delivering scalable 7.4 kW single-phase to 22 kW three-phase AC fast charging for homes, apartments, offices,
+            and commercial fleets. Built with intelligent <strong>FLYBY Power Load Management</strong>, our chargers
+            dynamically monitor your available electrical capacity and balance power across multiple vehicles in real
+            time—preventing breaker overloads, prioritizing faster top-ups, and eliminating expensive panel upgrades.</p>
 
           <div class="ev-cards">
             <div class="ev-solution-card reveal stagger-1">
-              <div class="ev-solution-card-icon"><i data-lucide="home"></i></div>
-              <h4>Home EV Chargers</h4>
-              <p>Convenient charging at your residence with smart energy management and scheduling.</p>
+              <div class="ev-solution-card-icon"><i data-lucide="zap"></i></div>
+              <h4>7.4 – 22 kW AC Fast Charging</h4>
+              <p>Flexible power output tailored for overnight home charging or rapid three-phase workplace refueling, complete with RFID access and live LED status.</p>
             </div>
             <div class="ev-solution-card reveal stagger-2">
-              <div class="ev-solution-card-icon"><i data-lucide="building-2"></i></div>
-              <h4>Commercial EV Chargers</h4>
-              <p>Charging solutions for offices, malls, parking areas, and businesses with multiple port options.</p>
+              <div class="ev-solution-card-icon"><i data-lucide="activity"></i></div>
+              <h4>FLYBY Power Load Management</h4>
+              <p>Smart dynamic power sharing across connected chargers and solar/grid supply to keep every bay charging safely without tripping main breakers.</p>
             </div>
           </div>
 

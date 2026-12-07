@@ -8321,10 +8321,9 @@ h6 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(2.1rem, 3.3vw, 3.2rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   color: #f4f9f6;
 }
 
@@ -8339,7 +8338,7 @@ h6 {
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(1.7rem, 2.6vw, 2.6rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.02em;
   color: #f2f8f4;

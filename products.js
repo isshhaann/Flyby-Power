@@ -16,14 +16,16 @@
   const navOverlay   = document.getElementById('navOverlay');
 
   if (navbar) {
+    let navTick = false;
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(() => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        navTick = false;
+      });
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
   }
 

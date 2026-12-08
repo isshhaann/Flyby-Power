@@ -6,6 +6,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
 /* ============================================
+   SMOOTH SCROLL BASE (Lenis)
+   ============================================ */
+html {
+  scroll-padding-top: 96px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ============================================
    CSS CUSTOM PROPERTIES (Design Tokens)
    ============================================ */
 :root {
@@ -407,7 +436,8 @@ h6 {
 }
 
 /* Dark cinematic sections (e.g. SOLINTEG) keep the nav legible */
-.navbar.on-dark {
+.navbar.on-dark,
+.navbar.nav-bg-dark.scrolled {
   background: rgba(8, 12, 18, 0.5) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
@@ -416,15 +446,19 @@ h6 {
 }
 
 .navbar.on-dark .nav-brand-name,
-.navbar.on-dark .nav-links a {
+.navbar.on-dark .nav-links a,
+.navbar.nav-bg-dark.scrolled .nav-brand-name,
+.navbar.nav-bg-dark.scrolled .nav-links a {
   color: #ffffff !important;
 }
 
-.navbar.on-dark .nav-links a:hover {
+.navbar.on-dark .nav-links a:hover,
+.navbar.nav-bg-dark.scrolled .nav-links a:hover {
   color: rgba(255, 255, 255, 0.72) !important;
 }
 
-.navbar.on-dark .nav-hamburger:not(.active) span {
+.navbar.on-dark .nav-hamburger:not(.active) span,
+.navbar.nav-bg-dark.scrolled .nav-hamburger:not(.active) span {
   background: #ffffff;
 }
 
@@ -7622,6 +7656,14 @@ h6 {
 
 /* Mobile responsive fixes */
 @media (max-width: 768px) {
+  /* Lighter frosted nav on phones: same look, far less repaint while scrolling */
+  .navbar.scrolled,
+  .navbar.on-dark,
+  .navbar.nav-bg-dark.scrolled {
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
   .hero-content {
     padding: 0 24px !important;
     max-width: 100% !important;

@@ -22,19 +22,44 @@ function initInteractive() {
     lucide.createIcons();
   }
 
+  // Hint the browser to decode images off the main thread without changing
+  // layout (native lazy loading is kept for below-the-fold artwork).
+  document.querySelectorAll('img').forEach((img) => {
+    if (!img.decoding) img.decoding = 'async';
+  });
+
+  // Warm lazy images shortly before they reach the viewport so their decode
+  // never lands on the same frame as a scroll/compositor update.
+  if ('IntersectionObserver' in window) {
+    const decodeObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        const img = entry.target;
+        if (img.decode) img.decode().catch(() => {});
+      });
+    }, { rootMargin: '1400px 0px' });
+
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      decodeObserver.observe(img);
+    });
+  }
+
   // Page loader (revealed only after frame preloading finishes)
   const pageLoader = document.getElementById('pageLoader');
 
-  // Initialize Lenis Smooth Scroll
+  // Initialize Lenis Smooth Scroll (skipped when reduced motion is requested)
+  const reduceMotionForScroll = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lenis = null;
-  if (typeof Lenis !== 'undefined') {
+  if (typeof Lenis !== 'undefined' && !reduceMotionForScroll) {
     lenis = new Lenis({
-      duration: 1.6, // Increased duration for a longer, more premium glide
+      duration: 1.15, // Responsive glide: smooth but never laggy
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.95, // Slightly dampened for ultra-smooth control
+      wheelMultiplier: 1,
+      touchMultiplier: 1.6
     });
 
     if (typeof gsap !== 'undefined') {
@@ -66,67 +91,145 @@ function initInteractive() {
   const allNavLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id]');
 
-  // Sticky navbar on scroll & dynamic color change based on background
-  let lastScrollY = 0;
-  const handleScroll = () => {
+  // ============================================
+  // SHARED SCROLL PIPELINE
+  // A single passive listener + one rAF pass per
+  // frame keeps nav, reveals and buttons in sync
+  // without layout thrash.
+  // ============================================
+  const scrollTasks = [];
+  let scrollFrameQueued = false;
+  let sectionData = [];
+
+  function runScrollTasks() {
+    scrollFrameQueued = false;
+    for (let i = 0; i < scrollTasks.length; i++) {
+      scrollTasks[i]();
+    }
+  }
+
+  function onScrollTask(fn) {
+    scrollTasks.push(fn);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (scrollFrameQueued) return;
+    scrollFrameQueued = true;
+    window.requestAnimationFrame(runScrollTasks);
+  }, { passive: true });
+
+  // Sections whose dark backdrop lives on a child element (image/overlay)
+  const darkSectionIds = new Set(['home', 'about', 'solar-bridge', 'cta']);
+
+  function colorLuminance(parts) {
+    return (0.299 * parseFloat(parts[0]) + 0.587 * parseFloat(parts[1]) + 0.114 * parseFloat(parts[2])) / 255;
+  }
+
+  function readSectionDark(el) {
+    if (darkSectionIds.has(el.id)) return true;
+    if (el.classList.contains('section-light') ||
+        el.classList.contains('section-white') ||
+        el.classList.contains('section-grey') ||
+        el.classList.contains('ev-showcase')) {
+      return false;
+    }
+    if (el.classList.contains('section-dark') ||
+        el.classList.contains('why-choose-section') ||
+        el.classList.contains('dark-bg')) {
+      return true;
+    }
+
+    const styles = window.getComputedStyle(el);
+    const bg = styles.backgroundColor.match(/[\d.]+/g);
+
+    // Opaque background colour wins
+    if (bg && bg.length >= 3 && (bg.length < 4 || parseFloat(bg[3]) > 0.5)) {
+      return colorLuminance(bg) < 0.5;
+    }
+
+    // Otherwise fall back to the first colour of a background gradient
+    const gradient = styles.backgroundImage.match(/rgba?\([^)]+\)/);
+    if (gradient) {
+      const parts = gradient[0].match(/[\d.]+/g);
+      if (parts && parts.length >= 3) return colorLuminance(parts) < 0.5;
+    }
+
+    // Unknown/transparent sections sit on the light page background
+    return false;
+  }
+
+  function cacheSectionData() {
+    sectionData = Array.from(sections).map(section => ({
+      id: section.getAttribute('id'),
+      top: section.offsetTop,
+      height: section.offsetHeight,
+      dark: readSectionDark(section)
+    }));
+  }
+
+  let lastNavScrolled = null;
+  let lastNavDark = null;
+  let lastActiveHref = '';
+
+  function updateNavbarState() {
     const scrollY = window.scrollY;
-    const navbarHeight = navbar.offsetHeight;
 
-    // Toggle scrolled state helper class
-    if (scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    if ((scrollY > 50) !== lastNavScrolled) {
+      lastNavScrolled = scrollY > 50;
+      navbar.classList.toggle('scrolled', lastNavScrolled);
     }
 
-    // Find the section currently under the navbar
-    let activeSection = null;
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollY >= top - 80 && scrollY < top + height - 80) {
-        activeSection = section;
+    let active = null;
+    for (let i = 0; i < sectionData.length; i++) {
+      const data = sectionData[i];
+      if (scrollY >= data.top - 80 && scrollY < data.top + data.height - 80) {
+        active = data;
       }
-    });
-
-    if (activeSection) {
-      // Determine if active section is dark or light using computed background color
-      const computedBg = window.getComputedStyle(activeSection).backgroundColor;
-      let rgb = computedBg.match(/\d+/g);
-      let isDark = false;
-
-      if (rgb && rgb.length >= 3) {
-        const r = parseInt(rgb[0]);
-        const g = parseInt(rgb[1]);
-        const b = parseInt(rgb[2]);
-        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        if (luminance < 0.5) {
-          isDark = true;
-        }
-      } else {
-        // Fallback for dark backgrounds
-        if (activeSection.id === 'home' || activeSection.classList.contains('dark-bg')) {
-          isDark = true;
-        }
-      }
-
-      if (isDark) {
-        navbar.classList.add('nav-bg-dark');
-        navbar.classList.remove('nav-bg-light');
-      } else {
-        navbar.classList.add('nav-bg-light');
-        navbar.classList.remove('nav-bg-dark');
-      }
-    } else {
-      // Default state above first section (dark background on Hero)
-      navbar.classList.add('nav-bg-dark');
-      navbar.classList.remove('nav-bg-light');
     }
 
-    lastScrollY = scrollY;
-  };
-  window.addEventListener('scroll', handleScroll);
-  handleScroll();
+    const isDark = active ? active.dark : true;
+    if (isDark !== lastNavDark) {
+      lastNavDark = isDark;
+      navbar.classList.toggle('nav-bg-dark', isDark);
+      navbar.classList.toggle('nav-bg-light', !isDark);
+    }
+
+    const activeHref = active ? `#${active.id}` : '';
+    if (activeHref !== lastActiveHref) {
+      lastActiveHref = activeHref;
+      allNavLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === activeHref);
+      });
+    }
+  }
+
+  onScrollTask(updateNavbarState);
+  cacheSectionData();
+  updateNavbarState();
+
+  function refreshSectionData() {
+    cacheSectionData();
+    runScrollTasks();
+  }
+
+  window.addEventListener('resize', refreshSectionData, { passive: true });
+  window.addEventListener('load', refreshSectionData);
+  setTimeout(refreshSectionData, 500);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(refreshSectionData);
+  }
+
+  // Images and fonts settle after load; keep section offsets accurate so the
+  // nav never reads a stale (wrong-colour) section.
+  if ('ResizeObserver' in window) {
+    let lastDocHeight = document.documentElement.scrollHeight;
+    new ResizeObserver(() => {
+      const h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastDocHeight) < 4) return;
+      lastDocHeight = h;
+      refreshSectionData();
+    }).observe(document.body);
+  }
 
   // Mobile menu toggle
   navHamburger.addEventListener('click', () => {
@@ -151,45 +254,6 @@ function initInteractive() {
       navOverlay.classList.remove('active');
       document.body.style.overflow = '';
     });
-  });
-
-  // Active nav link on scroll
-  // sections are already queried at the top
-  let sectionData = [];
-
-  function cacheSectionData() {
-    sectionData = Array.from(sections).map(section => ({
-      id: section.getAttribute('id'),
-      top: section.offsetTop,
-      height: section.offsetHeight
-    }));
-  }
-
-  window.addEventListener('resize', cacheSectionData, { passive: true });
-  setTimeout(cacheSectionData, 500);
-
-  let tickingNav = false;
-  function updateActiveNav() {
-    const scrollY = window.scrollY + 200;
-
-    sectionData.forEach(data => {
-      if (scrollY >= data.top && scrollY < data.top + data.height) {
-        allNavLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${data.id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-    tickingNav = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!tickingNav) {
-      window.requestAnimationFrame(updateActiveNav);
-      tickingNav = true;
-    }
   });
 
   // ============================================
@@ -407,19 +471,20 @@ function initInteractive() {
   // ============================================
   const backToTop = document.getElementById('backToTop');
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 600) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
+  let backToTopVisible = false;
+  onScrollTask(() => {
+    const show = window.scrollY > 600;
+    if (show !== backToTopVisible) {
+      backToTopVisible = show;
+      backToTop.classList.toggle('visible', show);
     }
   });
 
   backToTop.addEventListener('click', () => {
     if (lenis) {
-      lenis.scrollTo(0);
+      lenis.scrollTo(0, { duration: 1.1 });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduceMotionForScroll ? 'auto' : 'smooth' });
     }
   });
 
@@ -432,12 +497,12 @@ function initInteractive() {
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
         if (lenis) {
-          lenis.scrollTo(target, { offset: -80 });
+          lenis.scrollTo(target, { offset: -80, duration: 1.1 });
         } else {
           const offsetTop = target.offsetTop - 80; // Account for fixed navbar
           window.scrollTo({
             top: offsetTop,
-            behavior: 'smooth'
+            behavior: reduceMotionForScroll ? 'auto' : 'smooth'
           });
         }
       }
@@ -539,39 +604,76 @@ function initInteractive() {
     return indices;
   }
 
-  // Load remaining frames in batches of 30 to prevent network/browser freeze
+  // Load remaining frames in small, idle-scheduled batches so decoding never
+  // competes with scrolling or entrance animations.
   function loadChunks() {
     const queue = getProgressiveIndices();
     let queueIndex = 0;
 
+    function scheduleBatch(fn) {
+      // Never burn CPU decoding the hero sequence while the visitor is
+      // reading the rest of the page (or the tab is hidden). Resume the
+      // queue as soon as they come back toward the hero.
+      if (document.hidden) {
+        setTimeout(fn, 500);
+      } else if (window.scrollY > heroRange + 400) {
+        setTimeout(fn, 1200);
+      } else if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(fn, { timeout: 300 });
+      } else {
+        setTimeout(fn, 60);
+      }
+    }
+
     function loadBatch() {
       if (queueIndex >= queue.length) return;
+      // While away from the hero only one lightweight probe runs, so the
+      // queue restarts quickly when the user returns.
+      const away = window.scrollY > heroRange + 400;
+      const batchSize = away ? 0 : 10;
       let batchPromises = [];
-      for (let i = 0; i < 30 && queueIndex < queue.length; i++) {
+      for (let i = 0; i < batchSize && queueIndex < queue.length; i++) {
         const frameIdx = queue[queueIndex];
         queueIndex++;
         batchPromises.push(new Promise((resolve) => {
           const img = new Image();
           frames[frameIdx] = img;
+          img.decoding = 'async';
           img.src = `${frameDir}/frame-${frameIdx.toString().padStart(4, '0')}.webp`;
           img.onload = () => {
-            if (isReady) renderFrame();
+            if (isReady && window.scrollY < heroRange) renderFrame();
             resolve();
           };
           img.onerror = resolve;
         }));
       }
+      if (away) {
+        scheduleBatch(loadBatch);
+        return;
+      }
       Promise.all(batchPromises).then(() => {
-        setTimeout(loadBatch, 5); // 5ms breather between batches
+        scheduleBatch(loadBatch);
       });
     }
     loadBatch();
   }
 
+  // Keep the canvas work scoped to the hero's scroll region.
+  let heroRange = window.innerHeight * 13;
+
+  function measureHeroRange() {
+    heroRange = heroScrollWrapper
+      ? heroScrollWrapper.offsetHeight + window.innerHeight
+      : window.innerHeight * 13;
+  }
+
+  measureHeroRange();
+
   function resizeCanvas() {
     if (!heroCanvas) return;
     heroCanvas.width = window.innerWidth;
     heroCanvas.height = window.innerHeight;
+    measureHeroRange();
     renderFrame();
   }
 
@@ -718,9 +820,8 @@ function initInteractive() {
     // Run tick loop at native refresh rate (60Hz / 120Hz / 144Hz)
     function tick() {
       if (isReady) {
-        // Only calculate and render if the user is actually near the hero section
-        const heroHeight = heroScrollWrapper ? heroScrollWrapper.offsetHeight : window.innerHeight * 12;
-        if (window.scrollY < heroHeight + window.innerHeight) {
+        // Only calculate and render while the user is near the hero section
+        if (window.scrollY < heroRange) {
           const lerpFactor = isMobile ? 0.15 : 0.04;
           smoothProgress += (targetProgress - smoothProgress) * lerpFactor;
 
@@ -748,7 +849,12 @@ function initInteractive() {
     });
 
   } else if (prefersReducedMotion) {
-    // Reduced motion: show everything immediately
+    // Reduced motion: show the hero copy and content immediately
+    const heroContentWrapper = document.getElementById('heroContent');
+    if (heroContentWrapper) {
+      heroContentWrapper.style.opacity = '1';
+      heroContentWrapper.style.transform = 'none';
+    }
     [heroEyebrow, heroHeading, heroSubtitle, heroBtnPrimary, heroBtnSecondary].forEach(el => {
       if (el) {
         el.style.opacity = '1';
@@ -1582,6 +1688,7 @@ if (document.readyState === 'loading') {
   let targetVelocity = baseSpeed;
   let isHovering = false;
   let isVisible = false;
+  const reelsReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let lastScrollY = window.scrollY;
   let tickingScroll = false;
 
@@ -1614,7 +1721,7 @@ if (document.readyState === 'loading') {
       });
       tickingScroll = true;
     }
-  });
+  }, { passive: true });
 
   // Calculate exact set width dynamically
   let setWidth = 1824; // fallback
@@ -1634,6 +1741,11 @@ if (document.readyState === 'loading') {
 
   // Render Loop
   function renderMarquee() {
+    if (reelsReduceMotion) {
+      requestAnimationFrame(renderMarquee);
+      return;
+    }
+
     if (isVisible) {
       // Lerp velocity back to base speed very softly
       targetVelocity += (baseSpeed - targetVelocity) * 0.03;
@@ -1953,9 +2065,22 @@ if (document.readyState === 'loading') {
   }, { passive: false });
 
   // Main animation loop
+  const marqueeReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let marqueeVisible = true;
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver((entries) => {
+      marqueeVisible = entries[0].isIntersecting;
+    }, { rootMargin: '240px 0px' }).observe(marqueeContainer);
+  }
+
   function updateMarquee() {
-    // If not hovered, auto-scroll left
-    if (!isHovered) {
+    if (!marqueeVisible) {
+      requestAnimationFrame(updateMarquee);
+      return;
+    }
+
+    // If not hovered, auto-scroll left (respect reduced motion)
+    if (!isHovered && !marqueeReduceMotion) {
       targetX -= autoScrollSpeed;
     }
 
@@ -2056,25 +2181,39 @@ if (document.readyState === 'loading') {
 // ============================================
 (function () {
   if (typeof window !== 'undefined') {
+    const reduceTilt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cards = document.querySelectorAll('.solar-redesign-card');
     cards.forEach(card => {
+      let tiltFrame = 0;
+      let lastX = 0;
+      let lastY = 0;
+
       card.addEventListener('mousemove', (e) => {
-        if (window.innerWidth > 768) {
+        if (window.innerWidth <= 768 || reduceTilt) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (tiltFrame) return;
+        tiltFrame = requestAnimationFrame(() => {
+          tiltFrame = 0;
           const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
+          const x = lastX - rect.left;
+          const y = lastY - rect.top;
           const centerX = rect.width / 2;
           const centerY = rect.height / 2;
-          
+
           const rotateX = ((centerY - y) / centerY) * 3; // Max 3 degrees
           const rotateY = ((x - centerX) / centerX) * 3; // Max 3 degrees
-          
+
           card.style.transition = 'none';
           card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
-        }
+        });
       });
-      
+
       card.addEventListener('mouseleave', () => {
+        if (tiltFrame) {
+          cancelAnimationFrame(tiltFrame);
+          tiltFrame = 0;
+        }
         card.style.transition = 'transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1)';
         card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
       });
@@ -2259,28 +2398,42 @@ if (document.readyState === 'loading') {
 // ============================================
 (function () {
   if (typeof window !== 'undefined') {
+    const reduceTilt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cards = document.querySelectorAll('.why-card');
     cards.forEach(card => {
+      let tiltFrame = 0;
+      let lastX = 0;
+      let lastY = 0;
+
       card.addEventListener('mousemove', (e) => {
-        if (window.innerWidth > 768) {
+        if (window.innerWidth <= 768 || reduceTilt) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (tiltFrame) return;
+        tiltFrame = requestAnimationFrame(() => {
+          tiltFrame = 0;
           const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
+          const x = lastX - rect.left;
+          const y = lastY - rect.top;
           const centerX = rect.width / 2;
           const centerY = rect.height / 2;
-          
+
           const rotateX = ((centerY - y) / centerY) * 3;
           const rotateY = ((x - centerX) / centerX) * 3;
-          
+
           card.style.transition = 'none';
           const isActive = card.classList.contains('active');
           const lift = isActive ? -16 : -6;
-          
+
           card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(${lift}px) scale(${isActive ? 1.08 : 0.9})`;
-        }
+        });
       });
-      
+
       card.addEventListener('mouseleave', () => {
+        if (tiltFrame) {
+          cancelAnimationFrame(tiltFrame);
+          tiltFrame = 0;
+        }
         card.style.transition = 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1), box-shadow 500ms cubic-bezier(0.25, 1, 0.5, 1)';
         const isActive = card.classList.contains('active');
         if (isActive) {
@@ -2298,14 +2451,24 @@ if (document.readyState === 'loading') {
 // ============================================
 (function () {
   if (typeof window !== 'undefined') {
+    const reduceGlow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cards = document.querySelectorAll('.solar-story-glass-card');
     cards.forEach(card => {
+      let glowFrame = 0;
+      let lastX = 0;
+      let lastY = 0;
+
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+        if (reduceGlow) return;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (glowFrame) return;
+        glowFrame = requestAnimationFrame(() => {
+          glowFrame = 0;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${lastX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${lastY - rect.top}px`);
+        });
       });
     });
   }
@@ -2316,6 +2479,18 @@ if (document.readyState === 'loading') {
 // ============================================
 (function () {
   if (typeof window !== 'undefined') {
+    // The star field is decorative. Only animate it while the brands
+    // section is on screen so it never costs frames elsewhere on the page.
+    let starsInView = false;
+    const brandsSection = document.getElementById('brands');
+    if (brandsSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        starsInView = entries[0].isIntersecting;
+      }, { rootMargin: '240px 0px' }).observe(brandsSection);
+    } else {
+      starsInView = true;
+    }
+
     const initStars = () => {
       const cards = document.querySelectorAll('.brands-card');
       cards.forEach(card => {
@@ -2373,6 +2548,7 @@ if (document.readyState === 'loading') {
 
         // Periodic random stars glowing (Idle animation)
         setInterval(() => {
+          if (!starsInView || document.hidden) return;
           if (card.classList.contains('is-hovered')) return;
 
           // Select 5 random stars
@@ -2432,7 +2608,30 @@ if (document.readyState === 'loading') {
 
     let activeIndex = 0;
     let autoTimer = null;
+    let galleryInView = true;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Only cycle (and preload) while the showroom is actually on screen.
+    const showcaseSection = document.getElementById('ev-showcase');
+    if (showcaseSection && 'IntersectionObserver' in window) {
+      galleryInView = false;
+      new IntersectionObserver((entries) => {
+        const visible = entries[0].isIntersecting;
+        galleryInView = visible;
+        if (!visible) return;
+        // Warm the gallery images once, off the scroll path.
+        const warm = () => {
+          thumbs.forEach((t) => {
+            if (!t.dataset.src) return;
+            const pre = new Image();
+            pre.decoding = 'async';
+            pre.src = t.dataset.src;
+          });
+        };
+        if ('requestIdleCallback' in window) window.requestIdleCallback(warm, { timeout: 800 });
+        else setTimeout(warm, 120);
+      }, { rootMargin: '400px 0px' }).observe(showcaseSection);
+    }
 
     function selectSlide(idx) {
       activeIndex = (idx + thumbs.length) % thumbs.length;
@@ -2470,6 +2669,7 @@ if (document.readyState === 'loading') {
       if (prefersReducedMotion) return;
       stopAuto();
       autoTimer = setInterval(() => {
+        if (!galleryInView || document.hidden) return;
         selectSlide(activeIndex + 1);
       }, 5000);
     }
@@ -2917,16 +3117,26 @@ if (document.readyState === 'loading') {
   let cursor = 0;
   let loading = false;
 
+  function scheduleNext(fn) {
+    if (document.hidden) {
+      setTimeout(fn, 500);
+    } else if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(fn, { timeout: 250 });
+    } else {
+      setTimeout(fn, 48);
+    }
+  }
+
   function loadBatch() {
     if (cursor >= order.length) return;
     loading = true;
-    const batch = order.slice(cursor, cursor + 8);
-    cursor += 8;
+    const batch = order.slice(cursor, cursor + 6);
+    cursor += 6;
     let pending = batch.length;
     const done = () => {
       pending -= 1;
       dirty = true;
-      if (pending === 0) loadBatch();
+      if (pending === 0) scheduleNext(loadBatch);
     };
     batch.forEach((i) => {
       const img = new Image();

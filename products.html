@@ -7,6 +7,7 @@
   <meta name="description" content="Flyby Power Shop — Browse premium solar panels, inverters, batteries, EV chargers, and accessories for your home or business.">
   <meta name="keywords" content="solar panels, inverters, batteries, EV charger, Flyby Power shop, buy solar equipment">
   <title>Shop — Flyby Power | Solar Products &amp; Accessories</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="products.css">
   <script src="js/lucide.min.js"></script>
@@ -31,7 +32,7 @@
         <a href="index.html#ev-chargers">EV Chargers</a>
         <a href="index.html#training">Training</a>
         <a href="products.html" class="active">Shop</a>
-        <a href="index.html#contact" class="nav-cta">Contact Us</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
       </div>
       <div class="nav-hamburger" id="navHamburger">
         <span></span>
@@ -63,28 +64,118 @@
           <span>Filter &amp; Sort</span>
           <span class="shop-filter-active-indicator" id="activeFilterBadge">All</span>
         </button>
-        <span class="shop-results-count" id="resultsCount">Showing 9 Products</span>
+        <span class="shop-results-count" id="resultsCount">Showing 13 Products</span>
       </div>
 
       <div class="shop-grid" id="shopGrid">
 
-        <article class="shop-card" data-cat="panel" data-sort="best">
+        <!-- ==================== SOLAR PANELS ==================== -->
+        <article class="shop-card" data-cat="panel" data-sort="warranty">
           <span class="shop-card-tag">Panel</span>
           <div class="shop-card-img-wrap">
-            <img src="images/emmvee-panels.jpg" alt="Monocrystalline Solar Panel 450W" class="shop-card-img">
+            <img src="images/emmvee-panels.jpg" alt="Emmvee Solar Panels" class="shop-card-img">
           </div>
           <div class="shop-card-body">
-            <h2 class="shop-card-name">Monocrystalline Solar Panel 450W</h2>
+            <h2 class="shop-card-name">Emmvee Solar Panels</h2>
             <div class="shop-card-rating">
               <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
               <span class="shop-review-count">(128)</span>
             </div>
             <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">450 W</span></div>
               <div class="shop-spec-row"><span class="shop-spec-label">Efficiency</span><span class="shop-spec-value">21.6%</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Warranty</span><span class="shop-spec-value">25 yrs</span></div>
             </div>
             <div class="shop-card-footer">
-              <span class="shop-price">&#8377;18,500</span>
+              <span class="shop-warranty">Warranty <strong>25 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="panel" data-sort="warranty">
+          <span class="shop-card-tag">Panel</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/renewsys-panels.jpg" alt="RenewSys Solar Panels" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">RenewSys Solar Panels</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(74)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Monocrystalline</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Use</span><span class="shop-spec-value">Rooftop / Commercial</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>25 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="panel" data-sort="warranty">
+          <span class="shop-card-tag">Panel</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/rayzon-panels.jpg" alt="Rayzon Solar Panels" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Rayzon Solar Panels</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(58)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">TOPCon</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Use</span><span class="shop-spec-value">Rooftop / Commercial</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>25 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="panel" data-sort="warranty">
+          <span class="shop-card-tag">Panel</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/waaree-panels.png" alt="Waaree Solar Panels" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Waaree Solar Panels</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(112)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Monocrystalline</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Rating</span><span class="shop-spec-value">Tier 1</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>25 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== INVERTERS ==================== -->
+        <article class="shop-card" data-cat="inverter" data-sort="best">
+          <span class="shop-card-tag">Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/solaire-inverters.png" alt="Solaire Hybrid Solar Inverter" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Solaire Hybrid Solar Inverter</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(94)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">5000 W</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Hybrid</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>10 yrs</strong></span>
               <a href="#" class="shop-details-link">Details &rarr;</a>
             </div>
           </div>
@@ -93,152 +184,64 @@
         <article class="shop-card" data-cat="inverter" data-sort="best">
           <span class="shop-card-tag">Inverter</span>
           <div class="shop-card-img-wrap">
-            <img src="images/solaire-inverters.png" alt="Hybrid Solar Inverter 5kW" class="shop-card-img">
+            <img src="images/polycab-inverters.png" alt="Polycab Solar Inverter" class="shop-card-img">
           </div>
           <div class="shop-card-body">
-            <h2 class="shop-card-name">Hybrid Solar Inverter 5kW</h2>
+            <h2 class="shop-card-name">Polycab Solar Inverter</h2>
             <div class="shop-card-rating">
               <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="shop-review-count">(94)</span>
+              <span class="shop-review-count">(86)</span>
             </div>
             <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">5000 W</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Warranty</span><span class="shop-spec-value">10 yrs</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Range</span><span class="shop-spec-value">2 &ndash; 125 kW</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Use</span><span class="shop-spec-value">Residential to Industrial</span></div>
             </div>
             <div class="shop-card-footer">
-              <span class="shop-price">&#8377;42,000</span>
+              <span class="shop-warranty">Warranty <strong>10 yrs</strong></span>
               <a href="#" class="shop-details-link">Details &rarr;</a>
             </div>
           </div>
         </article>
 
-        <article class="shop-card" data-cat="battery" data-sort="new">
-          <span class="shop-card-tag">Battery</span>
+        <article class="shop-card" data-cat="inverter" data-sort="best">
+          <span class="shop-card-tag">Inverter</span>
           <div class="shop-card-img-wrap">
-            <img src="images/why-hybrid-sys.png" alt="Lithium Battery Storage 10kWh" class="shop-card-img">
+            <img src="images/waaree-inverters.png" alt="Waaree Solar Inverter" class="shop-card-img">
           </div>
           <div class="shop-card-body">
-            <h2 class="shop-card-name">Lithium Battery Storage 10kWh</h2>
-            <div class="shop-card-rating">
-              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-              <span class="shop-review-count">(57)</span>
-            </div>
-            <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Capacity</span><span class="shop-spec-value">10 kWh</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Cycle Life</span><span class="shop-spec-value">6,000+</span></div>
-            </div>
-            <div class="shop-card-footer">
-              <span class="shop-price">&#8377;1,10,000</span>
-              <a href="#" class="shop-details-link">Details &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="shop-card" data-cat="ev" data-sort="new">
-          <span class="shop-card-tag">EV Charger</span>
-          <div class="shop-card-img-wrap">
-            <img src="images/ev-charger-new.png" alt="EV Home Charger 7.4kW" class="shop-card-img">
-          </div>
-          <div class="shop-card-body">
-            <h2 class="shop-card-name">EV Home Charger 7.4kW</h2>
+            <h2 class="shop-card-name">Waaree Solar Inverter</h2>
             <div class="shop-card-rating">
               <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="shop-review-count">(211)</span>
+              <span class="shop-review-count">(69)</span>
             </div>
             <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">7.4 kW</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Connector</span><span class="shop-spec-value">Type 2</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">String Inverter</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Segment</span><span class="shop-spec-value">Residential / Commercial</span></div>
             </div>
             <div class="shop-card-footer">
-              <span class="shop-price">&#8377;28,000</span>
+              <span class="shop-warranty">Warranty <strong>10 yrs</strong></span>
               <a href="#" class="shop-details-link">Details &rarr;</a>
             </div>
           </div>
         </article>
 
-        <article class="shop-card" data-cat="mounting" data-sort="new">
-          <span class="shop-card-tag">Mounting</span>
+        <article class="shop-card" data-cat="inverter" data-sort="best">
+          <span class="shop-card-tag">Inverter</span>
           <div class="shop-card-img-wrap">
-            <img src="images/solar-installation.png" alt="Solar Mounting Kit" class="shop-card-img">
+            <img src="images/solinteg-inverters.png" alt="Solinteg Hybrid Inverter" class="shop-card-img">
           </div>
           <div class="shop-card-body">
-            <h2 class="shop-card-name">Solar Mounting Kit</h2>
-            <div class="shop-card-rating">
-              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-              <span class="shop-review-count">(43)</span>
-            </div>
-            <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Material</span><span class="shop-spec-value">Anodised Al</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Roof Type</span><span class="shop-spec-value">Tile / Metal</span></div>
-            </div>
-            <div class="shop-card-footer">
-              <span class="shop-price">&#8377;6,200</span>
-              <a href="#" class="shop-details-link">Details &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="shop-card" data-cat="accessory" data-sort="new">
-          <span class="shop-card-tag">Accessory</span>
-          <div class="shop-card-img-wrap">
-            <img src="images/energy-audit.png" alt="Smart Energy Monitor" class="shop-card-img">
-          </div>
-          <div class="shop-card-body">
-            <h2 class="shop-card-name">Smart Energy Monitor</h2>
+            <h2 class="shop-card-name">Solinteg Hybrid Inverter</h2>
             <div class="shop-card-rating">
               <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="shop-review-count">(76)</span>
+              <span class="shop-review-count">(47)</span>
             </div>
             <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Connectivity</span><span class="shop-spec-value">Wi-Fi</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">App</span><span class="shop-spec-value">iOS / Android</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Hybrid</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Works With</span><span class="shop-spec-value">Battery / Heat Pump / DG</span></div>
             </div>
             <div class="shop-card-footer">
-              <span class="shop-price">&#8377;4,800</span>
-              <a href="#" class="shop-details-link">Details &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="shop-card" data-cat="accessory" data-sort="discount">
-          <span class="shop-card-tag">Accessory</span>
-          <div class="shop-card-img-wrap">
-            <img src="images/preventive-maintenance.png" alt="Solar Panel Cleaning Kit" class="shop-card-img">
-          </div>
-          <div class="shop-card-body">
-            <h2 class="shop-card-name">Solar Panel Cleaning Kit</h2>
-            <div class="shop-card-rating">
-              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-              <span class="shop-review-count">(31)</span>
-            </div>
-            <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Pole Length</span><span class="shop-spec-value">4 m</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Includes</span><span class="shop-spec-value">Brush + Squeegee</span></div>
-            </div>
-            <div class="shop-card-footer">
-              <span class="shop-price">&#8377;1,950</span>
-              <a href="#" class="shop-details-link">Details &rarr;</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="shop-card" data-cat="accessory" data-sort="discount">
-          <span class="shop-card-tag">Accessory</span>
-          <div class="shop-card-img-wrap">
-            <img src="images/solar-res-lux.png" alt="Portable Solar Charger 21W" class="shop-card-img">
-          </div>
-          <div class="shop-card-body">
-            <h2 class="shop-card-name">Portable Solar Charger 21W</h2>
-            <div class="shop-card-rating">
-              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-              <span class="shop-review-count">(88)</span>
-            </div>
-            <div class="shop-card-specs">
-              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">21 W</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Ports</span><span class="shop-spec-value">USB-A / USB-C</span></div>
-            </div>
-            <div class="shop-card-footer">
-              <span class="shop-price">&#8377;3,400</span>
+              <span class="shop-warranty">Warranty <strong>10 yrs</strong></span>
               <a href="#" class="shop-details-link">Details &rarr;</a>
             </div>
           </div>
@@ -247,20 +250,109 @@
         <article class="shop-card" data-cat="inverter" data-sort="new">
           <span class="shop-card-tag">Inverter</span>
           <div class="shop-card-img-wrap">
-            <img src="images/enphase.png" alt="Microinverter Unit 350W" class="shop-card-img">
+            <img src="images/solis-inverters.png" alt="Solis S5-GR3P5K 5kW Three-Phase On-Grid Solar Inverter" class="shop-card-img">
           </div>
           <div class="shop-card-body">
-            <h2 class="shop-card-name">Microinverter Unit 350W</h2>
+            <h2 class="shop-card-name">Solis 5kW Three-Phase On-Grid Inverter</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(78)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Model</span><span class="shop-spec-value">S5-GR3P5K</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">5 kW &middot; 98.3%</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>5 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="inverter" data-sort="new">
+          <span class="shop-card-tag">Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/luminous.png" alt="Luminous Home Inverter" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Luminous Home Inverter</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+              <span class="shop-review-count">(53)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Home Inverter</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Feature</span><span class="shop-spec-value">Silent Operation</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>5 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="inverter" data-sort="new">
+          <span class="shop-card-tag">Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/havells-inverters.png" alt="Havells Enviro Pro Solar Inverter" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Havells Enviro Pro Solar Inverter</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(41)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Model</span><span class="shop-spec-value">Enviro Pro</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Safety</span><span class="shop-spec-value">Type II SPD / Anti-Islanding</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>10 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== MICRO INVERTERS ==================== -->
+        <article class="shop-card" data-cat="micro-inverter" data-sort="warranty">
+          <span class="shop-card-tag">Micro Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/enphase.png" alt="Enphase Microinverter" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Enphase Microinverter</h2>
             <div class="shop-card-rating">
               <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
               <span class="shop-review-count">(62)</span>
             </div>
             <div class="shop-card-specs">
               <div class="shop-spec-row"><span class="shop-spec-label">Output</span><span class="shop-spec-value">350 W</span></div>
-              <div class="shop-spec-row"><span class="shop-spec-label">Warranty</span><span class="shop-spec-value">20 yrs</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Microinverter</span></div>
             </div>
             <div class="shop-card-footer">
-              <span class="shop-price">&#8377;9,600</span>
+              <span class="shop-warranty">Warranty <strong>25 yrs</strong></span>
+              <a href="#" class="shop-details-link">Details &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="shop-card" data-cat="micro-inverter" data-sort="warranty">
+          <span class="shop-card-tag">Micro Inverter</span>
+          <div class="shop-card-img-wrap">
+            <img src="images/hoymiles.png" alt="Hoymiles Microinverter" class="shop-card-img">
+          </div>
+          <div class="shop-card-body">
+            <h2 class="shop-card-name">Hoymiles Microinverter</h2>
+            <div class="shop-card-rating">
+              <span class="shop-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="shop-review-count">(66)</span>
+            </div>
+            <div class="shop-card-specs">
+              <div class="shop-spec-row"><span class="shop-spec-label">Type</span><span class="shop-spec-value">Microinverter</span></div>
+              <div class="shop-spec-row"><span class="shop-spec-label">Durability</span><span class="shop-spec-value">25-yr Replacement-Free</span></div>
+            </div>
+            <div class="shop-card-footer">
+              <span class="shop-warranty">Warranty <strong>25 yrs</strong></span>
               <a href="#" class="shop-details-link">Details &rarr;</a>
             </div>
           </div>
@@ -320,7 +412,7 @@
         <ul class="shop-footer-links">
           <li><a href="#">Blog</a></li>
           <li><a href="#">Meet the Team</a></li>
-          <li><a href="index.html#contact">Contact Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
       <div class="shop-footer-col">
@@ -348,6 +440,8 @@
         <a href="#">Privacy Policy</a>
       </div>
     </div>
+  </footer>
+
   <!-- FILTER MODAL / DRAWER -->
   <div class="shop-filter-modal" id="shopFilterModal" aria-hidden="true">
     <div class="shop-filter-modal-backdrop" id="closeFilterModalBackdrop"></div>
@@ -362,13 +456,10 @@
         <div class="shop-filter-section">
           <h4 class="shop-filter-subtitle">Category</h4>
           <div class="shop-modal-chips">
-            <button class="shop-modal-chip active" data-cat="all">All Products (9)</button>
-            <button class="shop-modal-chip" data-cat="panel">Solar Panels (1)</button>
-            <button class="shop-modal-chip" data-cat="inverter">Inverters (2)</button>
-            <button class="shop-modal-chip" data-cat="battery">Batteries (1)</button>
-            <button class="shop-modal-chip" data-cat="ev">EV Chargers (1)</button>
-            <button class="shop-modal-chip" data-cat="mounting">Mounting Kits (1)</button>
-            <button class="shop-modal-chip" data-cat="accessory">Accessories (3)</button>
+            <button class="shop-modal-chip active" data-cat="all">All Products (13)</button>
+            <button class="shop-modal-chip" data-cat="panel">Solar Panels (4)</button>
+            <button class="shop-modal-chip" data-cat="inverter">Inverters (7)</button>
+            <button class="shop-modal-chip" data-cat="micro-inverter">Micro Inverters (2)</button>
           </div>
         </div>
         <div class="shop-filter-section">
@@ -376,7 +467,7 @@
           <div class="shop-modal-chips">
             <button class="shop-modal-sort-chip active" data-sort="new">New Arrival</button>
             <button class="shop-modal-sort-chip" data-sort="best">Best Seller</button>
-            <button class="shop-modal-sort-chip" data-sort="discount">On Discount</button>
+            <button class="shop-modal-sort-chip" data-sort="warranty">Longest Warranty</button>
           </div>
         </div>
       </div>

@@ -9,6 +9,7 @@
   <meta name="keywords"
     content="solar panels, renewable energy, EV charger installation, wind energy, Flyby Power">
   <title>Flyby Power | Powering a Cleaner Future with Renewable Energy Solutions</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" href="images/hero-bg.png" as="image">
   <link rel="stylesheet" href="styles.css">
   <noscript>
@@ -56,7 +57,7 @@
         <a href="#ev-chargers">EV Chargers</a>
         <a href="#training">Training</a>
         <a href="products.html">Shop</a>
-        <a href="#contact" class="nav-cta">Contact Us</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
       </div>
       <div class="nav-hamburger" id="navHamburger">
         <span></span>
@@ -108,7 +109,7 @@
           <div class="hero-eyebrow" id="heroEyebrow">Clean Energy for Tomorrow</div>
           <h1 id="heroHeading">Powering a Cleaner<br>Future with Solar.</h1>
           <div class="hero-buttons" id="heroButtons">
-            <a href="#contact" class="btn-lux" id="heroBtnPrimary">
+            <a href="contact.html" class="btn-lux" id="heroBtnPrimary">
               <span class="btn-lux-text">Get Free Consultation</span>
               <span class="btn-lux-arrow">
                 <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
@@ -297,11 +298,11 @@
         </p>
         
         <div class="services-cta-wrapper">
-          <a href="#contact" class="btn-services-cta">
+          <a href="contact.html" class="btn-services-cta">
             <span>Explore Our Services</span>
             <i data-lucide="arrow-right" class="cta-arrow-icon"></i>
           </a>
-          <a href="#contact" class="btn-services-cta-outline">
+          <a href="contact.html" class="btn-services-cta-outline">
             <span>Contact Us</span>
             <i data-lucide="arrow-right" class="cta-arrow-icon"></i>
           </a>
@@ -394,6 +395,2249 @@
     <!-- Bottom Feature Row Removed -->
   </section>
 
+  <!-- ============================================================
+       SNX NEWS, UPDATES & OFFERS — START
+       Self-contained snippet: HTML + scoped CSS + vanilla JS (IIFE).
+       - Every class is prefixed with "snx-" and all CSS lives under .snx-news.
+       - Safe to paste into a WordPress / Elementor HTML widget.
+       - Supports multiple instances on one page (the script initialises any
+         .snx-news[data-snx-news] sections that are not ready yet).
+       - All slide, card, offer and background-image content is in the single
+         SNX_CONTENT array in the script below.
+       ============================================================ -->
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
+  
+  /* ============================================================
+     TOKENS & SHELL
+     ============================================================ */
+  .snx-news {
+    --snx-teal: #0B2A2E;
+    --snx-green: #2F7D32;
+    --snx-body: #4A5560;
+    --snx-amber: #F5A623;
+    --snx-white: #FFFFFF;
+    --snx-radius-slide: 18px;
+    --snx-radius-card: 14px;
+    --snx-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    padding: clamp(68px, 7.4vw, 104px) 0 clamp(72px, 7.2vw, 100px);
+    background: linear-gradient(180deg, #EAF3FB 0%, #F3F9FD 44%, #FFFFFF 100%);
+    color: var(--snx-body);
+    font-family: 'Figtree', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  .snx-news,
+  .snx-news *,
+  .snx-news *::before,
+  .snx-news *::after {
+    box-sizing: border-box;
+  }
+  
+  .snx-news [hidden] {
+    display: none !important;
+  }
+  
+  .snx-news h2,
+  .snx-news h3,
+  .snx-news h4,
+  .snx-news p,
+  .snx-news ul {
+    margin: 0;
+    padding: 0;
+  }
+  
+  .snx-news ul {
+    list-style: none;
+  }
+  
+  .snx-news img {
+    display: block;
+    max-width: 100%;
+  }
+  
+  .snx-news a {
+    color: inherit;
+    text-decoration: none;
+    transition: none;
+  }
+  
+  .snx-news button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  
+  .snx-news svg {
+    display: block;
+    flex: 0 0 auto;
+  }
+  
+  /* Faint solar-farm image behind the lower part of the section */
+  .snx-news .snx-bg-farm {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    height: clamp(260px, 30vw, 430px);
+    overflow: hidden;
+    opacity: 0.2;
+    filter: saturate(0.72) contrast(0.96);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 96%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 96%);
+  }
+  
+  .snx-news .snx-bg-farm::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.66) 100%);
+  }
+  
+  .snx-news .snx-bg-farm-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 64%;
+  }
+  
+  .snx-news .snx-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .snx-news .snx-head {
+    max-width: 780px;
+    margin: 0 auto clamp(30px, 3.2vw, 42px);
+    text-align: center;
+  }
+  
+  .snx-news .snx-eyebrow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 15px;
+  }
+  
+  .snx-news .snx-eyebrow-line {
+    display: block;
+    width: 44px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(47, 125, 50, 0) 0%, #2F7D32 100%);
+  }
+  
+  .snx-news .snx-eyebrow-line--flip {
+    transform: scaleX(-1);
+  }
+  
+  .snx-news .snx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px 8px 12px;
+    border: 1px solid rgba(47, 125, 50, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 6px 18px rgba(11, 42, 46, 0.05);
+    color: var(--snx-teal);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  
+  .snx-news .snx-leaf {
+    width: 16px;
+    height: 16px;
+    color: var(--snx-green);
+    transform-origin: 50% 85%;
+    animation: snx-leaf-sway 3.8s ease-in-out infinite;
+  }
+  
+  .snx-news .snx-title {
+    margin: 0 0 12px;
+    color: var(--snx-teal);
+    font-family: inherit;
+    font-size: clamp(34px, 4.6vw, 54px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  
+  .snx-news .snx-subtitle {
+    max-width: 660px;
+    margin: 0 auto;
+    color: var(--snx-body);
+    font-size: clamp(15px, 1.25vw, 17px);
+    font-weight: 400;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  
+  /* ============================================================
+     FEATURED SLIDER
+     ============================================================ */
+  .snx-news .snx-slider-block {
+    position: relative;
+  }
+  
+  .snx-news .snx-slider-shell {
+    position: relative;
+    max-width: 1390px;
+    margin: 0 auto;
+  }
+  
+  .snx-news .snx-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1390 / 405;
+    overflow: visible;
+    border-radius: var(--snx-radius-slide);
+    background: var(--snx-teal);
+    box-shadow: 0 26px 60px -28px rgba(11, 42, 46, 0.42), 0 8px 22px rgba(11, 42, 46, 0.08);
+    outline: none;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  .snx-news .snx-stage:focus-visible {
+    outline: 3px solid var(--snx-green);
+    outline-offset: 4px;
+  }
+  
+  .snx-news .snx-slides {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  
+  .snx-news .snx-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 700ms ease, visibility 0s linear 700ms;
+  }
+  
+  .snx-news .snx-slide.snx-is-active {
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 700ms ease, visibility 0s linear 0s;
+  }
+  
+  .snx-news .snx-slide-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  
+  .snx-news .snx-slide-img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: var(--snx-pos, 50% 50%);
+    transform: scale(1);
+    transform-origin: center center;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    will-change: transform;
+  }
+  
+  .snx-news .snx-slide-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(90deg, #0B2A2E 0%, rgba(11, 42, 46, 0.97) 22%, rgba(11, 42, 46, 0.88) 34%, rgba(11, 42, 46, 0.58) 47%, rgba(11, 42, 46, 0.18) 58%, rgba(11, 42, 46, 0) 68%),
+      linear-gradient(0deg, rgba(11, 42, 46, 0.24) 0%, rgba(11, 42, 46, 0) 38%);
+    pointer-events: none;
+  }
+  
+  /* Soft pulsing glow near the roof on slide 1 */
+  .snx-news .snx-sun-glow {
+    position: absolute;
+    z-index: 2;
+    top: 6%;
+    right: 8%;
+    width: clamp(190px, 23vw, 300px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 222, 150, 0.82) 0%, rgba(255, 190, 92, 0.38) 32%, rgba(255, 178, 70, 0) 68%);
+    mix-blend-mode: screen;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: snx-sun-pulse 6s ease-in-out infinite;
+  }
+  
+  .snx-news .snx-slide-content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 660px;
+    padding: 26px clamp(28px, 4.1vw, 58px);
+  }
+  
+  .snx-news .snx-slide-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  
+  .snx-news .snx-slide-title {
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: clamp(27px, 2.95vw, 42px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .snx-news .snx-slide-summary {
+    max-width: 460px;
+    margin: 0 0 18px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: clamp(14.5px, 1.08vw, 16px);
+    font-weight: 400;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .snx-news .snx-slide-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    color: var(--snx-teal);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    transition: transform 0.25s var(--snx-ease), box-shadow 0.25s ease;
+  }
+  
+  .snx-news .snx-slide-btn svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s var(--snx-ease);
+  }
+  
+  .snx-news .snx-slide-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+  }
+  
+  .snx-news .snx-slide-btn:hover svg {
+    transform: translateX(3px);
+  }
+  
+  .snx-news .snx-slide-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  
+  .snx-news .snx-slide-btn:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(47, 125, 50, 0.85), 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+  
+  /* Staggered text rise on the incoming slide */
+  .snx-news .snx-anim {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  
+  .snx-news .snx-slide-content > .snx-anim:nth-child(1) {
+    --snx-delay: 0ms;
+  }
+  
+  .snx-news .snx-slide-content > .snx-anim:nth-child(2) {
+    --snx-delay: 70ms;
+  }
+  
+  .snx-news .snx-slide-content > .snx-anim:nth-child(3) {
+    --snx-delay: 140ms;
+  }
+  
+  .snx-news .snx-slide-content > .snx-anim:nth-child(4) {
+    --snx-delay: 210ms;
+  }
+  
+  .snx-news.snx-ready .snx-slide.snx-is-active .snx-anim {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 560ms var(--snx-ease) var(--snx-delay, 0ms), transform 560ms var(--snx-ease) var(--snx-delay, 0ms);
+  }
+  
+  /* Hold the outgoing text visible while its slide crossfades away */
+  .snx-news.snx-ready .snx-slide.snx-is-leaving .snx-anim {
+    opacity: 1;
+    transform: translateY(0);
+    transition: none;
+  }
+  
+  /* ============================================================
+     SLIDER ARROWS & CONTROLS
+     ============================================================ */
+  .snx-news .snx-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(11, 42, 46, 0.22), 0 2px 6px rgba(11, 42, 46, 0.12);
+    color: var(--snx-teal);
+    transform: translateY(-50%);
+    transition: transform 0.22s var(--snx-ease), color 0.22s ease;
+  }
+  
+  .snx-news .snx-arrow svg {
+    width: 21px;
+    height: 21px;
+  }
+  
+  .snx-news .snx-arrow--prev {
+    left: -18px;
+  }
+  
+  .snx-news .snx-arrow--next {
+    right: -18px;
+  }
+  
+  .snx-news .snx-arrow:hover {
+    color: var(--snx-green);
+    transform: translateY(-50%) scale(1.07);
+  }
+  
+  .snx-news .snx-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+  
+  .snx-news .snx-arrow:focus-visible {
+    outline: 3px solid var(--snx-green);
+    outline-offset: 2px;
+  }
+  
+  .snx-news .snx-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1390px;
+    min-height: 44px;
+    margin: 10px auto 0;
+    padding: 0 4px;
+  }
+  
+  .snx-news .snx-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  
+  .snx-news .snx-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  
+  .snx-news .snx-dot:focus-visible {
+    outline: 3px solid var(--snx-green);
+    outline-offset: -4px;
+  }
+  
+  .snx-news .snx-dot-track {
+    position: relative;
+    display: block;
+    width: 34px;
+    height: 8px;
+  }
+  
+  .snx-news .snx-dot-base,
+  .snx-news .snx-dot-fill {
+    position: absolute;
+    top: 50%;
+    display: block;
+  }
+  
+  /* Inactive slide indicator: a dot */
+  .snx-news .snx-dot-base {
+    left: 13px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 999px;
+    background: rgba(11, 42, 46, 0.2);
+    transition: left 0.38s var(--snx-ease), width 0.38s var(--snx-ease), height 0.38s var(--snx-ease), margin-top 0.38s var(--snx-ease), border-radius 0.38s var(--snx-ease), background-color 0.3s ease;
+  }
+  
+  .snx-news .snx-dot:hover .snx-dot-base {
+    background: rgba(11, 42, 46, 0.34);
+  }
+  
+  /* Active slide indicator: a loading line */
+  .snx-news .snx-dot-fill {
+    left: 0;
+    width: 34px;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 2px;
+    background: var(--snx-green);
+    transform-origin: left center;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  
+  .snx-news .snx-dot.snx-is-active .snx-dot-base {
+    left: 0;
+    width: 34px;
+    height: 3px;
+    margin-top: -1.5px;
+    border-radius: 2px;
+    background: rgba(47, 125, 50, 0.22);
+  }
+  
+  .snx-news .snx-dot.snx-is-active:hover .snx-dot-base {
+    background: rgba(47, 125, 50, 0.3);
+  }
+  
+  .snx-news .snx-toggle {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(11, 42, 46, 0.12);
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(11, 42, 46, 0.08);
+    color: var(--snx-teal);
+    transform: translateY(-50%);
+    transition: transform 0.22s var(--snx-ease), color 0.22s ease, border-color 0.22s ease;
+  }
+  
+  .snx-news .snx-toggle:hover {
+    border-color: rgba(47, 125, 50, 0.36);
+    color: var(--snx-green);
+    transform: translateY(-50%) scale(1.07);
+  }
+  
+  .snx-news .snx-toggle:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+  
+  .snx-news .snx-toggle:focus-visible {
+    outline: 3px solid var(--snx-green);
+    outline-offset: 2px;
+  }
+  
+  .snx-news .snx-toggle svg {
+    width: 15px;
+    height: 15px;
+  }
+  
+  .snx-news .snx-icon-play {
+    display: none;
+    margin-left: 2px;
+  }
+  
+  .snx-news .snx-toggle[data-snx-state="paused"] .snx-icon-pause {
+    display: none;
+  }
+  
+  .snx-news .snx-toggle[data-snx-state="paused"] .snx-icon-play {
+    display: block;
+  }
+  
+  /* ============================================================
+     NEWS CARDS
+     ============================================================ */
+  .snx-news .snx-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.45vw, 20px);
+    max-width: 1390px;
+    margin: clamp(24px, 2.6vw, 34px) auto 0;
+    padding: 0;
+  }
+  
+  .snx-news .snx-card-item {
+    display: flex;
+    min-width: 0;
+  }
+  
+  .snx-news .snx-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(11, 42, 46, 0.08);
+    border-radius: var(--snx-radius-card);
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(11, 42, 46, 0.06);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.28s var(--snx-ease), box-shadow 0.28s ease, border-color 0.28s ease;
+    will-change: transform;
+  }
+  
+  .snx-news .snx-card:hover {
+    border-color: rgba(47, 125, 50, 0.34);
+    box-shadow: 0 16px 34px rgba(11, 42, 46, 0.11);
+    transform: translateY(-4px);
+  }
+  
+  .snx-news .snx-card:focus-visible {
+    outline: 3px solid var(--snx-green);
+    outline-offset: 3px;
+  }
+  
+  .snx-news .snx-card-thumb {
+    flex: 0 0 185px;
+    width: 185px;
+    aspect-ratio: 185 / 112;
+    overflow: hidden;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #DDEFE1 0%, #EEF7F1 100%);
+  }
+  
+  .snx-news .snx-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.55s var(--snx-ease);
+  }
+  
+  .snx-news .snx-card:hover .snx-card-img {
+    transform: scale(1.05);
+  }
+  
+  .snx-news .snx-card-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+  }
+  
+  .snx-news .snx-card-title {
+    margin: 0;
+    color: var(--snx-teal);
+    font-family: inherit;
+    font-size: clamp(15.5px, 1.28vw, 18.5px);
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .snx-news .snx-card-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--snx-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  
+  .snx-news .snx-card-date svg {
+    width: 15px;
+    height: 15px;
+    color: var(--snx-green);
+  }
+  
+  /* ============================================================
+     CURRENT OFFERS
+     ============================================================ */
+  .snx-news .snx-offers {
+    max-width: 1390px;
+    margin: clamp(52px, 5.8vw, 80px) auto 0;
+  }
+  
+  .snx-news .snx-offers-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(18px, 2vw, 26px);
+  }
+  
+  .snx-news .snx-offers-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(245, 166, 35, 0.34);
+    border-radius: 12px;
+    background: rgba(245, 166, 35, 0.14);
+    color: #9A5B00;
+  }
+  
+  .snx-news .snx-offers-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+  
+  .snx-news .snx-offers-title {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--snx-teal);
+    font-family: inherit;
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  
+  .snx-news .snx-offers-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245, 166, 35, 0.6) 0%, rgba(245, 166, 35, 0.2) 36%, rgba(245, 166, 35, 0) 100%);
+  }
+  
+  .snx-news .snx-offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(14px, 1.45vw, 20px);
+    margin: 0;
+    padding: 0;
+  }
+  
+  .snx-news .snx-offer-item {
+    display: flex;
+    min-width: 0;
+  }
+  
+  .snx-news .snx-offer-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(11, 42, 46, 0.08);
+    border-radius: var(--snx-radius-card);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
+    box-shadow: 0 10px 28px rgba(11, 42, 46, 0.06);
+    transition: transform 0.28s var(--snx-ease), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  
+  .snx-news .snx-offer-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #F5A623 0%, #FFD17A 52%, rgba(245, 166, 35, 0) 100%);
+  }
+  
+  .snx-news .snx-offer-card:focus-within {
+    border-color: rgba(245, 166, 35, 0.4);
+  }
+  
+  .snx-news .snx-offer-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #F5A623 0%, #FFC15A 100%);
+    color: #3A2500;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    isolation: isolate;
+  }
+  
+  /* Light shine sweeps the badge every 4 seconds */
+  .snx-news .snx-offer-badge::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    bottom: -35%;
+    left: 0;
+    width: 46%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-180%) skewX(-18deg);
+    animation: snx-badge-shine 4s ease-in-out infinite;
+  }
+  
+  .snx-news .snx-offer-title {
+    margin: 0 0 7px;
+    color: var(--snx-teal);
+    font-family: inherit;
+    font-size: clamp(20px, 1.55vw, 24px);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  
+  .snx-news .snx-offer-benefit {
+    max-width: 100%;
+    margin: 0 0 15px;
+    overflow: hidden;
+    color: var(--snx-body);
+    font-size: clamp(13.5px, 1.02vw, 15px);
+    font-weight: 400;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .snx-news .snx-offer-valid {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 13px;
+    color: var(--snx-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  
+  .snx-news .snx-offer-valid svg {
+    width: 15px;
+    height: 15px;
+    color: #A66300;
+  }
+  
+  .snx-news .snx-offer-valid time {
+    color: var(--snx-teal);
+    font-weight: 600;
+  }
+  
+  .snx-news .snx-countdown {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+  
+  .snx-news .snx-count-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    padding: 7px 8px 6px;
+    border: 1px solid rgba(11, 42, 46, 0.07);
+    border-radius: 10px;
+    background: #F5F9FB;
+  }
+  
+  .snx-news .snx-count-num {
+    color: var(--snx-teal);
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .snx-news .snx-count-lbl {
+    margin-top: 2px;
+    color: var(--snx-body);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  
+  .snx-news .snx-count-sep {
+    padding-top: 11px;
+    color: rgba(11, 42, 46, 0.34);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .snx-news .snx-offer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    margin-top: auto;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #F5A623;
+    box-shadow: 0 8px 18px rgba(245, 166, 35, 0.24);
+    color: var(--snx-teal);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    transition: transform 0.22s var(--snx-ease), background-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  
+  .snx-news .snx-offer-btn svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.22s var(--snx-ease);
+  }
+  
+  .snx-news .snx-offer-btn:hover {
+    background: #FFB53A;
+    box-shadow: 0 12px 24px rgba(245, 166, 35, 0.32);
+    transform: translateY(-2px);
+  }
+  
+  .snx-news .snx-offer-btn:hover svg {
+    transform: translateX(3px);
+  }
+  
+  .snx-news .snx-offer-btn:active {
+    transform: translateY(0) scale(0.985);
+  }
+  
+  .snx-news .snx-offer-btn:focus-visible {
+    outline: 3px solid var(--snx-teal);
+    outline-offset: 3px;
+  }
+  
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (min-width: 1024px) and (max-width: 1240px) {
+    .snx-news .snx-card {
+      gap: 12px;
+      padding: 10px;
+    }
+  
+    .snx-news .snx-card-thumb {
+      flex-basis: clamp(112px, 12.2vw, 150px);
+      width: clamp(112px, 12.2vw, 150px);
+    }
+  
+    .snx-news .snx-card-body {
+      gap: 7px;
+    }
+  
+    .snx-news .snx-card-title {
+      font-size: 15px;
+      line-height: 1.3;
+    }
+  
+    .snx-news .snx-card-date {
+      font-size: 12.5px;
+    }
+  }
+  
+  /* Tablet: the slider gets a comfortable fixed-height frame below desktop */
+  @media (max-width: 1023px) {
+    .snx-news .snx-stage {
+      aspect-ratio: auto;
+      height: clamp(340px, 44vw, 420px);
+    }
+  
+    .snx-news .snx-cards,
+    .snx-news .snx-offers-grid {
+      display: flex;
+      gap: 14px;
+      margin-left: -24px;
+      margin-right: -24px;
+      padding: 4px 24px 18px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 24px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+  
+    .snx-news .snx-cards::-webkit-scrollbar,
+    .snx-news .snx-offers-grid::-webkit-scrollbar {
+      display: none;
+    }
+  
+    .snx-news .snx-cards {
+      margin-top: clamp(14px, 2.6vw, 24px);
+    }
+  
+    .snx-news .snx-card-item {
+      flex: 0 0 min(360px, 82vw);
+      scroll-snap-align: start;
+    }
+  
+    .snx-news .snx-card {
+      gap: 14px;
+      padding: 11px;
+    }
+  
+    .snx-news .snx-card-thumb {
+      flex-basis: clamp(100px, 28vw, 132px);
+      width: clamp(100px, 28vw, 132px);
+    }
+  
+    .snx-news .snx-card-title {
+      font-size: clamp(15px, 2.2vw, 17px);
+    }
+  
+    .snx-news .snx-card-date {
+      font-size: 13px;
+    }
+  
+    .snx-news .snx-offer-item {
+      flex: 0 0 min(350px, 82vw);
+      scroll-snap-align: start;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .snx-news .snx-slide-content {
+      max-width: 580px;
+      padding: 24px clamp(24px, 4.6vw, 36px);
+    }
+  
+    .snx-news .snx-slide-summary {
+      max-width: 420px;
+    }
+  }
+  
+  /* Mobile: tall bottom-anchored slider, swipe + dots, no arrows */
+  @media (max-width: 640px) {
+    .snx-news {
+      padding-top: 68px;
+      padding-bottom: 72px;
+    }
+  
+    .snx-news .snx-container {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  
+    .snx-news .snx-eyebrow-row {
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+  
+    .snx-news .snx-eyebrow-line {
+      width: 26px;
+    }
+  
+    .snx-news .snx-eyebrow {
+      gap: 7px;
+      padding: 7px 13px 7px 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.075em;
+    }
+  
+    .snx-news .snx-leaf {
+      width: 15px;
+      height: 15px;
+    }
+  
+    .snx-news .snx-title {
+      margin-bottom: 10px;
+    }
+  
+    .snx-news .snx-subtitle {
+      max-width: 440px;
+      line-height: 1.6;
+    }
+  
+    .snx-news .snx-head {
+      margin-bottom: 26px;
+    }
+  
+    .snx-news .snx-stage {
+      aspect-ratio: auto;
+      height: clamp(460px, 125vw, 560px);
+      min-height: 460px;
+    }
+  
+    .snx-news .snx-slide-img {
+      object-position: var(--snx-pos-m, var(--snx-pos, 50% 50%));
+    }
+  
+    .snx-news .snx-slide-shade {
+      background:
+        linear-gradient(0deg, #0B2A2E 0%, rgba(11, 42, 46, 0.97) 20%, rgba(11, 42, 46, 0.86) 38%, rgba(11, 42, 46, 0.56) 54%, rgba(11, 42, 46, 0.16) 68%, rgba(11, 42, 46, 0) 82%),
+        linear-gradient(180deg, rgba(11, 42, 46, 0.28) 0%, rgba(11, 42, 46, 0) 24%);
+    }
+  
+    .snx-news .snx-sun-glow {
+      top: 12%;
+      right: 2%;
+      width: 190px;
+    }
+  
+    .snx-news .snx-slide-content {
+      align-items: flex-start;
+      justify-content: flex-end;
+      max-width: none;
+      padding: 28px 22px 30px;
+    }
+  
+    .snx-news .snx-slide-date {
+      margin-bottom: 10px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      letter-spacing: 0.035em;
+    }
+  
+    .snx-news .snx-slide-title {
+      width: 100%;
+      margin-bottom: 8px;
+      font-size: clamp(23px, 7vw, 31px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+  
+    .snx-news .snx-slide-summary {
+      width: 100%;
+      max-width: none;
+      margin-bottom: 16px;
+      font-size: clamp(13px, 3.6vw, 14.5px);
+      line-height: 1.5;
+    }
+  
+    .snx-news .snx-slide-btn {
+      min-height: 42px;
+      padding: 0 19px;
+      font-size: 14px;
+    }
+  
+    .snx-news .snx-arrow {
+      display: none;
+    }
+  
+    .snx-news .snx-controls {
+      margin-top: 8px;
+    }
+  
+    .snx-news .snx-toggle {
+      right: 0;
+    }
+  
+    .snx-news .snx-cards,
+    .snx-news .snx-offers-grid {
+      margin-left: -24px;
+      margin-right: -24px;
+      padding-left: 24px;
+      padding-right: 24px;
+      scroll-padding-inline: 24px;
+    }
+  
+    .snx-news .snx-card-item {
+      flex-basis: min(340px, 84vw);
+    }
+  
+    .snx-news .snx-card {
+      gap: 13px;
+      padding: 10px;
+    }
+  
+    .snx-news .snx-card-thumb {
+      flex-basis: clamp(96px, 29vw, 124px);
+      width: clamp(96px, 29vw, 124px);
+    }
+  
+    .snx-news .snx-offer-item {
+      flex-basis: min(330px, 84vw);
+    }
+  
+    .snx-news .snx-offer-card {
+      padding: 22px 20px;
+    }
+  
+    .snx-news .snx-offers-head {
+      gap: 11px;
+    }
+  
+    .snx-news .snx-offers-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+  
+    .snx-news .snx-offers-title {
+      font-size: 24px;
+    }
+  }
+  
+  @media (max-width: 360px) {
+    .snx-news .snx-eyebrow-line {
+      width: 16px;
+    }
+  
+    .snx-news .snx-slide-content {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  
+    .snx-news .snx-slide-title {
+      font-size: 21px;
+      letter-spacing: -0.028em;
+    }
+  
+    .snx-news .snx-cards,
+    .snx-news .snx-offers-grid {
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      scroll-padding-inline: 20px;
+    }
+  
+    .snx-news .snx-offer-card {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+  
+    .snx-news .snx-offer-benefit {
+      font-size: 13px;
+    }
+  }
+  
+  /* ============================================================
+     KEYFRAMES
+     ============================================================ */
+  @keyframes snx-leaf-sway {
+    0%,
+    100% {
+      transform: rotate(-7deg);
+    }
+  
+    50% {
+      transform: rotate(8deg);
+    }
+  }
+  
+  @keyframes snx-sun-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(0.92);
+    }
+  
+    50% {
+      opacity: 0.95;
+      transform: scale(1.08);
+    }
+  }
+  
+  @keyframes snx-badge-shine {
+    0%,
+    68% {
+      opacity: 0;
+      transform: translateX(-180%) skewX(-18deg);
+    }
+  
+    72% {
+      opacity: 1;
+    }
+  
+    100% {
+      opacity: 0;
+      transform: translateX(360%) skewX(-18deg);
+    }
+  }
+  
+  /* ============================================================
+     REDUCED MOTION
+     Autoplay is switched off in JS; zoom, sway, glow, shine,
+     crossfades and text movement are switched off here.
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    .snx-news,
+    .snx-news *,
+    .snx-news *::before,
+    .snx-news *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  
+    .snx-news .snx-anim {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  
+    .snx-news .snx-slide.snx-is-active .snx-sun-glow {
+      opacity: 0 !important;
+    }
+  
+    .snx-news .snx-offer-badge::after {
+      opacity: 0 !important;
+    }
+  }
+  </style>
+  <section class="snx-news" data-snx-news aria-label="News, updates and offers">
+    <div class="snx-bg-farm" data-snx-farm aria-hidden="true" hidden>
+      <img class="snx-bg-farm-img" data-snx-farm-img alt="" width="1400" height="932" loading="lazy" decoding="async">
+    </div>
+  
+    <div class="snx-container">
+      <header class="snx-head">
+        <div class="snx-eyebrow-row">
+          <span class="snx-eyebrow-line" aria-hidden="true"></span>
+          <span class="snx-eyebrow">
+            <svg class="snx-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            News &amp; Updates
+          </span>
+          <span class="snx-eyebrow-line snx-eyebrow-line--flip" aria-hidden="true"></span>
+        </div>
+        <h2 class="snx-title">Stay Informed</h2>
+        <p class="snx-subtitle">Get the latest news, updates and insights about solar energy, sustainability and our latest innovations.</p>
+      </header>
+  
+      <div class="snx-slider-block">
+        <div class="snx-slider-shell" data-snx-shell>
+          <div class="snx-stage" data-snx-stage role="region" aria-roledescription="carousel" aria-label="Featured news" tabindex="0">
+            <div class="snx-slides" data-snx-slides></div>
+            <button type="button" class="snx-arrow snx-arrow--prev" data-snx-prev aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="snx-arrow snx-arrow--next" data-snx-next aria-label="Next slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="snx-controls">
+          <div class="snx-dots" data-snx-dots role="group" aria-label="Choose a featured story"></div>
+          <button type="button" class="snx-toggle" data-snx-toggle data-snx-state="playing" aria-label="Pause automatic slideshow" title="Pause slideshow">
+            <svg class="snx-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
+            <svg class="snx-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.2-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2Z"/></svg>
+          </button>
+        </div>
+      </div>
+  
+      <ul class="snx-cards" data-snx-cards aria-label="Latest news"></ul>
+  
+      <div class="snx-offers" data-snx-offers aria-label="Current Offers" hidden>
+        <div class="snx-offers-head">
+          <span class="snx-offers-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
+              <circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <h3 class="snx-offers-title" data-snx-offers-title>Current Offers</h3>
+          <span class="snx-offers-rule" aria-hidden="true"></span>
+        </div>
+        <ul class="snx-offers-grid" data-snx-offers-grid></ul>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+  (function () {
+    'use strict';
+  
+    /* Change this single constant to set how long each slide stays on screen. */
+    var SNX_SLIDE_INTERVAL_MS = 5000;
+  
+    /* ============================================================
+       SNX_CONTENT — THE ONE EDITABLE CONTENT ARRAY
+       ------------------------------------------------------------
+       Everything shown in this section comes from this single array.
+  
+         type: 'background' → faint solar-farm image behind the section
+         type: 'slide'      → featured slider story (3 slides)
+         type: 'card'       → news card in the three-up row
+         type: 'offer'      → limited-time offer card
+  
+       Notes
+       - Swap every image path / URL below for your own assets. The paths are
+         site-root relative placeholders (public/ is served at / by the dev
+         server); use full https:// URLs when embedding in WordPress.
+       - Slide 1 is loaded eagerly; all other images are lazy-loaded.
+       - Dates are calendar dates (YYYY-MM-DD) shown as e.g. "Dec 15, 2026".
+       - Offer dates expire at the END OF THAT DAY in IST (UTC+05:30).
+       - 'position' / 'mobilePosition' are CSS object-position values for photos.
+       ============================================================ */
+    var SNX_CONTENT = [
+      /* Decorative solar-farm image (lazy-loaded <img>) */
+      { type: 'background', image: 'images/snx-news-solar-field.jpg' },
+  
+      /* -------------------- FEATURED SLIDER: 3 SLIDES -------------------- */
+      {
+        type: 'slide',
+        date: '2026-12-15',
+        title: 'Government Announces New Solar Incentives',
+        summary: 'Take advantage of increased solar subsidies and tax benefits in 2026.',
+        image: 'images/solar-hybrid-lux.png',
+        imageAlt: 'Modern white home with rooftop solar panels overlooking the sea at sunset',
+        position: '62% 36%',
+        mobilePosition: '66% 46%',
+        cta: 'Read More',
+        url: 'contact.html',
+        glow: true // shows the soft pulsing sun glow near the roof
+      },
+      {
+        type: 'slide',
+        date: '2026-12-08',
+        title: 'Solar Rooftops Power More Homes',
+        summary: 'Solar is powering more homes than ever, and 2026 is leading the way.',
+        image: 'images/snx-news-rooftop.jpg',
+        imageAlt: 'Aerial view of a large rooftop solar array glowing at sunset',
+        position: '50% 58%',
+        mobilePosition: '56% 55%',
+        cta: 'Read More',
+        url: 'contact.html'
+      },
+      {
+        type: 'slide',
+        date: '2026-11-24',
+        title: 'Inside a Modern Solar Installation',
+        summary: 'Quality craftsmanship is the key to decades of reliable solar savings.',
+        image: 'images/solar-installation.png',
+        imageAlt: 'Solar technicians installing panels on a commercial rooftop',
+        position: '58% 48%',
+        mobilePosition: '60% 48%',
+        cta: 'Read More',
+        url: 'contact.html'
+      },
+  
+      /* -------------------- NEWS CARDS: 3 STORIES -------------------- */
+      {
+        type: 'card',
+        date: '2026-12-10',
+        title: 'Top 5 Benefits of Solar Energy',
+        image: 'images/solar-cleaning-after.jpg',
+        imageAlt: 'Clean solar panels catching the morning sun',
+        url: 'contact.html'
+      },
+      {
+        type: 'card',
+        date: '2026-12-05',
+        title: 'A Greener Tomorrow with Solar Power',
+        image: 'images/snx-news-solar-field.jpg',
+        imageAlt: 'Solar panels standing in a green meadow under a bright sky',
+        url: 'contact.html'
+      },
+      {
+        type: 'card',
+        date: '2026-11-28',
+        title: 'Our Commitment to Sustainability',
+        image: 'images/why-res-comm.png',
+        imageAlt: 'Solar-powered homes and offices in a green city at dusk',
+        url: 'contact.html'
+      },
+  
+      /* -------------------- SAMPLE OFFERS: PLACEHOLDERS --------------------
+         These three offers are SAMPLE content. Replace the badge, title,
+         benefit, validTill date and URL with your real offers.
+         --------------------------------------------------------------------- */
+      // SAMPLE OFFER 1
+      {
+        type: 'offer',
+        badge: 'Limited Time',
+        title: 'Free Site Survey',
+        benefit: 'Complimentary rooftop solar assessment.',
+        validTill: '2027-01-31',
+        url: 'contact.html'
+      },
+      // SAMPLE OFFER 2
+      {
+        type: 'offer',
+        badge: 'New Year Special',
+        title: 'New Year Installation Discount',
+        benefit: 'Save 15% on your new solar installation.',
+        validTill: '2027-01-15',
+        url: 'contact.html'
+      },
+      // SAMPLE OFFER 3
+      {
+        type: 'offer',
+        badge: 'Service Perk',
+        title: 'Free First-Year Maintenance',
+        benefit: 'A full year of priority panel care, on us.',
+        validTill: '2027-02-28',
+        url: 'contact.html'
+      }
+    ];
+    /* ======================= END OF SNX_CONTENT ======================= */
+  
+    var IST_OFFSET_MS = 330 * 60 * 1000; // +05:30
+  
+    var ICON = {
+      arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+      calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    };
+  
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+  
+    function safeUrl(value) {
+      var url = String(value == null ? '#' : value).trim() || '#';
+      return /^\s*javascript:/i.test(url) ? '#' : url;
+    }
+  
+    function getItems(type) {
+      return SNX_CONTENT.filter(function (item) {
+        return item && item.type === type;
+      });
+    }
+  
+    function parseIsoDate(iso) {
+      var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+      if (!match) return null;
+      var year = Number(match[1]);
+      var month = Number(match[2]);
+      var day = Number(match[3]);
+      var check = new Date(Date.UTC(year, month - 1, day));
+      if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+      return { year: year, month: month, day: day };
+    }
+  
+    function formatDate(iso) {
+      var parts = parseIsoDate(iso);
+      if (!parts) return String(iso || '');
+      var date = new Date(Date.UTC(parts.year, parts.month - 1, parts.day, 12));
+      try {
+        return new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: '2-digit',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }).format(date);
+      } catch (error) {
+        var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return months[parts.month - 1] + ' ' + String(parts.day).padStart(2, '0') + ', ' + parts.year;
+      }
+    }
+  
+    /* End of day in IST (+05:30) = 23:59:59.999 local = 18:29:59.999 UTC. */
+    function expiryTimestamp(iso) {
+      var parts = parseIsoDate(iso);
+      if (!parts) return 0;
+      return Date.UTC(parts.year, parts.month - 1, parts.day, 23, 59, 59, 999) - IST_OFFSET_MS;
+    }
+  
+    function plural(count, word) {
+      return count + ' ' + word + (count === 1 ? '' : 's');
+    }
+  
+    function pad2(value) {
+      return String(value).padStart(2, '0');
+    }
+  
+    function renderBackground(root) {
+      var farm = root.querySelector('[data-snx-farm]');
+      var img = root.querySelector('[data-snx-farm-img]');
+      var bg = getItems('background')[0];
+      if (!farm || !img || !bg || !bg.image) return;
+      img.src = String(bg.image);
+      farm.hidden = false;
+    }
+  
+    function renderSlides(root) {
+      var slidesWrap = root.querySelector('[data-snx-slides]');
+      if (!slidesWrap) return [];
+      var slides = getItems('slide');
+      slidesWrap.innerHTML = slides.map(function (slide, index) {
+        var position = escapeHtml(slide.position || '50% 50%');
+        var mobilePosition = escapeHtml(slide.mobilePosition || slide.position || '50% 50%');
+        var loading = index === 0 ? 'eager' : 'lazy';
+        var fetchPriority = index === 0 ? ' fetchpriority="high"' : '';
+        var cta = escapeHtml(slide.cta || 'Read More');
+        return '' +
+          '<div class="snx-slide" data-snx-slide role="group" aria-roledescription="slide" aria-label="' + (index + 1) + ' of ' + slides.length + '" aria-hidden="true" inert>' +
+            '<div class="snx-slide-media">' +
+              '<img class="snx-slide-img" src="' + escapeHtml(slide.image || '') + '" alt="' + escapeHtml(slide.imageAlt || '') + '" width="1390" height="405" loading="' + loading + '"' + fetchPriority + ' decoding="async" draggable="false" style="--snx-pos:' + position + ';--snx-pos-m:' + mobilePosition + '">' +
+            '</div>' +
+            '<div class="snx-slide-shade" aria-hidden="true"></div>' +
+            (slide.glow ? '<span class="snx-sun-glow" aria-hidden="true"></span>' : '') +
+            '<div class="snx-slide-content">' +
+              '<div class="snx-slide-date snx-anim"><time datetime="' + escapeHtml(slide.date || '') + '">' + escapeHtml(formatDate(slide.date)) + '</time></div>' +
+              '<h3 class="snx-slide-title snx-anim">' + escapeHtml(slide.title || '') + '</h3>' +
+              '<p class="snx-slide-summary snx-anim">' + escapeHtml(slide.summary || '') + '</p>' +
+              '<a class="snx-slide-btn snx-anim" href="' + escapeHtml(safeUrl(slide.url)) + '">' + cta + ICON.arrowRight + '</a>' +
+            '</div>' +
+          '</div>';
+      }).join('');
+      return Array.prototype.slice.call(slidesWrap.querySelectorAll('[data-snx-slide]'));
+    }
+  
+    function renderDots(root, slides) {
+      var dotsWrap = root.querySelector('[data-snx-dots]');
+      if (!dotsWrap) return [];
+      var data = getItems('slide');
+      dotsWrap.innerHTML = slides.map(function (slide, index) {
+        var title = (data[index] && data[index].title) ? String(data[index].title) : '';
+        return '' +
+          '<button type="button" class="snx-dot" data-snx-dot aria-label="Show slide ' + (index + 1) + ' of ' + slides.length + (title ? ': ' + escapeHtml(title) : '') + '">' +
+            '<span class="snx-dot-track" aria-hidden="true">' +
+              '<span class="snx-dot-base"></span>' +
+              '<span class="snx-dot-fill"></span>' +
+            '</span>' +
+          '</button>';
+      }).join('');
+      return Array.prototype.slice.call(dotsWrap.querySelectorAll('[data-snx-dot]'));
+    }
+  
+    function renderCards(root) {
+      var list = root.querySelector('[data-snx-cards]');
+      if (!list) return;
+      var cards = getItems('card');
+      list.innerHTML = cards.map(function (card) {
+        return '' +
+          '<li class="snx-card-item">' +
+            '<a class="snx-card" href="' + escapeHtml(safeUrl(card.url)) + '">' +
+              '<span class="snx-card-thumb">' +
+                '<img class="snx-card-img" src="' + escapeHtml(card.image || '') + '" alt="' + escapeHtml(card.imageAlt || '') + '" width="185" height="112" loading="lazy" decoding="async">' +
+              '</span>' +
+              '<span class="snx-card-body">' +
+                '<h3 class="snx-card-title">' + escapeHtml(card.title || '') + '</h3>' +
+                '<span class="snx-card-date">' + ICON.calendar + '<time datetime="' + escapeHtml(card.date || '') + '">' + escapeHtml(formatDate(card.date)) + '</time></span>' +
+              '</span>' +
+            '</a>' +
+          '</li>';
+      }).join('');
+    }
+  
+    function initOffers(root, uid) {
+      var block = root.querySelector('[data-snx-offers]');
+      var grid = root.querySelector('[data-snx-offers-grid]');
+      var heading = root.querySelector('[data-snx-offers-title]');
+      if (!block || !grid) return;
+  
+      if (heading) {
+        heading.id = uid + '-offers-title';
+        block.removeAttribute('aria-label');
+        block.setAttribute('aria-labelledby', heading.id);
+      }
+  
+      var now = Date.now();
+      var offers = getItems('offer').filter(function (offer) {
+        return expiryTimestamp(offer.validTill) > now;
+      });
+  
+      if (!offers.length) {
+        block.hidden = true;
+        grid.innerHTML = '';
+        return;
+      }
+  
+      grid.innerHTML = offers.map(function (offer) {
+        var benefit = offer.benefit || '';
+        return '' +
+          '<li class="snx-offer-item">' +
+            '<article class="snx-offer-card">' +
+              '<span class="snx-offer-badge">' + escapeHtml(offer.badge || 'Special Offer') + '</span>' +
+              '<h4 class="snx-offer-title">' + escapeHtml(offer.title || '') + '</h4>' +
+              '<p class="snx-offer-benefit" title="' + escapeHtml(benefit) + '">' + escapeHtml(benefit) + '</p>' +
+              '<p class="snx-offer-valid">' + ICON.clock + '<span>Valid till <time datetime="' + escapeHtml(offer.validTill || '') + '">' + escapeHtml(formatDate(offer.validTill)) + '</time></span></p>' +
+              '<div class="snx-countdown" role="timer" aria-label="Offer expires soon">' +
+                '<span class="snx-count-unit"><span class="snx-count-num" data-snx-days>00</span><span class="snx-count-lbl">Days</span></span>' +
+                '<span class="snx-count-sep" aria-hidden="true">:</span>' +
+                '<span class="snx-count-unit"><span class="snx-count-num" data-snx-hours>00</span><span class="snx-count-lbl">Hours</span></span>' +
+                '<span class="snx-count-sep" aria-hidden="true">:</span>' +
+                '<span class="snx-count-unit"><span class="snx-count-num" data-snx-mins>00</span><span class="snx-count-lbl">Mins</span></span>' +
+              '</div>' +
+              '<a class="snx-offer-btn" href="' + escapeHtml(safeUrl(offer.url)) + '">Claim Offer' + ICON.arrowRight + '</a>' +
+            '</article>' +
+          '</li>';
+      }).join('');
+  
+      var refs = offers.map(function (offer, i) {
+        var item = grid.children[i];
+        return {
+          item: item,
+          expiry: expiryTimestamp(offer.validTill),
+          days: item.querySelector('[data-snx-days]'),
+          hours: item.querySelector('[data-snx-hours]'),
+          mins: item.querySelector('[data-snx-mins]'),
+          countdown: item.querySelector('.snx-countdown'),
+          label: '',
+          dead: false
+        };
+      });
+  
+      var timer = null;
+  
+      function setText(el, value) {
+        if (el && el.textContent !== value) el.textContent = value;
+      }
+  
+      function tick() {
+        var current = Date.now();
+        var activeCount = 0;
+  
+        refs.forEach(function (ref) {
+          if (ref.dead) return;
+  
+          var remaining = ref.expiry - current;
+          if (remaining <= 0) {
+            ref.dead = true;
+            ref.item.hidden = true;
+            ref.item.setAttribute('aria-hidden', 'true');
+            return;
+          }
+  
+          activeCount += 1;
+  
+          var totalMinutes = Math.max(0, Math.ceil(remaining / 60000));
+          var days = Math.floor(totalMinutes / 1440);
+          var hours = Math.floor((totalMinutes % 1440) / 60);
+          var mins = totalMinutes % 60;
+  
+          setText(ref.days, pad2(days));
+          setText(ref.hours, pad2(hours));
+          setText(ref.mins, pad2(mins));
+  
+          var label = 'Offer expires in ' + plural(days, 'day') + ', ' + plural(hours, 'hour') + ', ' + plural(mins, 'minute');
+          if (label !== ref.label) {
+            ref.label = label;
+            ref.countdown.setAttribute('aria-label', label);
+          }
+        });
+  
+        if (activeCount === 0) {
+          block.hidden = true;
+          if (timer) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        }
+      }
+  
+      block.hidden = false;
+      timer = window.setInterval(tick, 1000);
+      tick();
+    }
+  
+    function initSlider(root, slides, dots) {
+      var shell = root.querySelector('[data-snx-shell]');
+      var controlScope = root.querySelector('.snx-slider-block') || shell;
+      var stage = root.querySelector('[data-snx-stage]');
+      var prevBtn = root.querySelector('[data-snx-prev]');
+      var nextBtn = root.querySelector('[data-snx-next]');
+      var toggle = root.querySelector('[data-snx-toggle]');
+      if (!shell || !stage || !slides.length) return;
+  
+      var intervalMs = Math.max(100, Number(SNX_SLIDE_INTERVAL_MS) || 5000);
+      var slideImgs = slides.map(function (slide) {
+        return slide.querySelector('.snx-slide-img');
+      });
+      var dotFills = dots.map(function (dot) {
+        return dot.querySelector('.snx-dot-fill');
+      });
+  
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      var reduceMotion = !!(mq && mq.matches);
+      var userWantsPlay = !reduceMotion;
+  
+      var index = 0;
+      var elapsed = 0;
+      var hoverPaused = false;
+      var focusPaused = false;
+      var offscreenPaused = true; // released by IntersectionObserver (or below if unsupported)
+      var keyboardNav = false;
+  
+      var rafId = null;
+      var lastTs = 0;
+      var leaveTimers = new Map();
+  
+      var swipe = null;
+      var suppressClick = false;
+      var suppressTimer = 0;
+  
+      function updateToggle() {
+        if (!toggle) return;
+        toggle.hidden = slides.length < 2;
+        var playing = userWantsPlay && slides.length > 1;
+        toggle.setAttribute('data-snx-state', playing ? 'playing' : 'paused');
+        toggle.setAttribute('aria-label', playing ? 'Pause automatic slideshow' : 'Play automatic slideshow');
+        toggle.setAttribute('title', playing ? 'Pause slideshow' : 'Play slideshow');
+      }
+  
+      function setActive(nextIndex, startElapsed) {
+        var previous = index;
+        index = nextIndex;
+        elapsed = Math.max(0, Number(startElapsed) || 0);
+  
+        slides.forEach(function (slide, i) {
+          var active = i === nextIndex;
+          slide.classList.toggle('snx-is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+  
+          if (active) {
+            slide.removeAttribute('inert');
+            try { slide.inert = false; } catch (error) {}
+            slide.classList.remove('snx-is-leaving');
+            var pending = leaveTimers.get(slide);
+            if (pending) {
+              window.clearTimeout(pending);
+              leaveTimers.delete(slide);
+            }
+          } else {
+            slide.setAttribute('inert', '');
+            try { slide.inert = true; } catch (error) {}
+  
+            if (i === previous) {
+              // Keep the outgoing copy + image steady while the slide crossfades out.
+              slide.classList.add('snx-is-leaving');
+              var existing = leaveTimers.get(slide);
+              if (existing) window.clearTimeout(existing);
+              leaveTimers.set(slide, window.setTimeout(function () {
+                slide.classList.remove('snx-is-leaving');
+                leaveTimers.delete(slide);
+                if (!slide.classList.contains('snx-is-active') && slideImgs[i]) {
+                  slideImgs[i].style.transform = '';
+                }
+              }, 760));
+            } else if (!slide.classList.contains('snx-is-leaving') && slideImgs[i]) {
+              slideImgs[i].style.transform = '';
+            }
+          }
+        });
+  
+        dots.forEach(function (dot, i) {
+          var active = i === nextIndex;
+          dot.classList.toggle('snx-is-active', active);
+          if (active) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+          if (!active && dotFills[i]) dotFills[i].style.transform = 'scaleX(0)';
+        });
+      }
+  
+      function applyFrame() {
+        if (!slides.length) return;
+  
+        if (reduceMotion) {
+          dotFills.forEach(function (fill, i) {
+            if (fill) fill.style.transform = 'scaleX(' + (i === index ? 1 : 0) + ')';
+          });
+          if (slideImgs[index]) slideImgs[index].style.transform = 'scale(1)';
+          return;
+        }
+  
+        var progress = Math.min(1, Math.max(0, elapsed / intervalMs));
+  
+        dotFills.forEach(function (fill, i) {
+          if (fill) fill.style.transform = 'scaleX(' + (i === index ? progress.toFixed(4) : 0) + ')';
+        });
+  
+        slideImgs.forEach(function (img, i) {
+          if (i === index && img) {
+            img.style.transform = 'scale(' + (1 + 0.06 * progress).toFixed(5) + ')';
+          }
+        });
+      }
+  
+      function canRun() {
+        return slides.length > 1 &&
+          userWantsPlay &&
+          !hoverPaused &&
+          !focusPaused &&
+          !offscreenPaused &&
+          !document.hidden;
+      }
+  
+      function ensureFrame() {
+        if (canRun()) {
+          if (rafId === null) {
+            lastTs = 0;
+            rafId = window.requestAnimationFrame(frame);
+          }
+        } else if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+          lastTs = 0;
+        }
+      }
+  
+      function frame(ts) {
+        rafId = null;
+        if (!canRun()) {
+          lastTs = 0;
+          return;
+        }
+  
+        if (!lastTs) lastTs = ts;
+        var dt = ts - lastTs;
+        if (dt < 0) dt = 0;
+        lastTs = ts;
+        elapsed += dt;
+  
+        if (elapsed >= intervalMs) {
+          // Never carry a negative remainder, and never let one huge frame skip slides.
+          var carry = Math.min(Math.max(elapsed - intervalMs, 0), Math.max(0, intervalMs - 1));
+          setActive((index + 1) % slides.length, carry);
+        }
+  
+        applyFrame();
+        rafId = window.requestAnimationFrame(frame);
+      }
+  
+      function goTo(target) {
+        var count = slides.length;
+        if (!count) return;
+        var next = ((target % count) + count) % count;
+        setActive(next, 0); // every manual change resets the 5s timer + progress line
+        applyFrame();
+        lastTs = 0;
+        ensureFrame();
+      }
+  
+      function handleMotionPreference() {
+        reduceMotion = !!(mq && mq.matches);
+        userWantsPlay = !reduceMotion;
+        elapsed = 0;
+        updateToggle();
+        applyFrame();
+        lastTs = 0;
+        ensureFrame();
+      }
+  
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () { goTo(index - 1); });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () { goTo(index + 1); });
+      }
+  
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { goTo(i); });
+      });
+  
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          userWantsPlay = !userWantsPlay;
+          updateToggle();
+          lastTs = 0;
+          ensureFrame();
+        });
+      }
+  
+      // Keyboard left/right while focus is anywhere inside the slider (stage, dots or toggle).
+      controlScope.addEventListener('keydown', function (event) {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (slides.length < 2) return;
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goTo(index - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goTo(index + 1);
+        }
+      });
+  
+      // Pause while the mouse hovers the slider stage (arrows included).
+      stage.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse') {
+          hoverPaused = true;
+          ensureFrame();
+        }
+      });
+      stage.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' || !event.pointerType) {
+          hoverPaused = false;
+          ensureFrame();
+        }
+      });
+  
+      // Pause while keyboard focus is inside the slider (the Play/Pause button is exempt).
+      function markKeyboard(event) {
+        if (event.key === 'Tab' || event.key === 'ArrowLeft' || event.key === 'ArrowRight' ||
+            event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+          keyboardNav = true;
+        }
+      }
+      function markPointer() {
+        keyboardNav = false;
+      }
+      document.addEventListener('keydown', markKeyboard, true);
+      document.addEventListener('pointerdown', markPointer, true);
+  
+      controlScope.addEventListener('focusin', function (event) {
+        var target = event.target;
+        var inToggle = toggle && (target === toggle || (target.closest && target.closest('.snx-toggle')));
+        if (inToggle) {
+          if (focusPaused) {
+            focusPaused = false;
+            ensureFrame();
+          }
+          return;
+        }
+  
+        var focusVisible = keyboardNav;
+        if (!focusVisible) {
+          try {
+            focusVisible = !!(target.matches && target.matches(':focus-visible'));
+          } catch (error) {
+            focusVisible = false;
+          }
+        }
+        if (focusVisible && !focusPaused) {
+          focusPaused = true;
+          ensureFrame();
+        }
+      });
+  
+      controlScope.addEventListener('focusout', function (event) {
+        var next = event.relatedTarget;
+        if (!next || !controlScope.contains(next)) {
+          if (focusPaused) {
+            focusPaused = false;
+            ensureFrame();
+          }
+        }
+      });
+  
+      // Touch / pen swipe on the stage.
+      stage.addEventListener('pointerdown', function (event) {
+        if (event.pointerType === 'mouse' || slides.length < 2) return;
+        swipe = {
+          id: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+          time: Date.now()
+        };
+      });
+  
+      stage.addEventListener('pointerup', function (event) {
+        if (!swipe || event.pointerId !== swipe.id) return;
+        var dx = event.clientX - swipe.x;
+        var dy = event.clientY - swipe.y;
+        var duration = Date.now() - swipe.time;
+        swipe = null;
+  
+        if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.25 && duration < 900) {
+          suppressClick = true;
+          if (suppressTimer) window.clearTimeout(suppressTimer);
+          suppressTimer = window.setTimeout(function () {
+            suppressClick = false;
+            suppressTimer = 0;
+          }, 450);
+          goTo(index + (dx < 0 ? 1 : -1));
+        }
+      });
+  
+      stage.addEventListener('pointercancel', function () {
+        swipe = null;
+      });
+  
+      stage.addEventListener('click', function (event) {
+        if (!suppressClick) return;
+        suppressClick = false;
+        if (suppressTimer) {
+          window.clearTimeout(suppressTimer);
+          suppressTimer = 0;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+  
+      // Pause when the section is off screen.
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          var entry = entries[entries.length - 1];
+          offscreenPaused = !entry.isIntersecting || entry.intersectionRatio < 0.05;
+          ensureFrame();
+        }, { threshold: [0, 0.05, 0.2] });
+        observer.observe(root);
+      } else {
+        offscreenPaused = false;
+      }
+  
+      // Pause when the tab is hidden (also prevents a time jump on return).
+      document.addEventListener('visibilitychange', function () {
+        lastTs = 0;
+        ensureFrame();
+      });
+  
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', handleMotionPreference);
+        else if (mq.addListener) mq.addListener(handleMotionPreference);
+      }
+  
+      updateToggle();
+      setActive(0, 0);
+      applyFrame();
+      ensureFrame();
+  
+      window.requestAnimationFrame(function () {
+        root.classList.add('snx-ready');
+      });
+    }
+  
+    function initInstance(root) {
+      if (!root || root.getAttribute('data-snx-ready') === 'true') return;
+  
+      var nextUid = (window.__snxNewsUid = (window.__snxNewsUid || 0) + 1);
+      var uid = 'snx-news-' + nextUid;
+      var title = root.querySelector('.snx-title');
+      if (title) {
+        title.id = uid + '-title';
+        root.removeAttribute('aria-label');
+        root.setAttribute('aria-labelledby', title.id);
+      }
+  
+      renderBackground(root);
+      renderCards(root);
+  
+      var slides = renderSlides(root);
+      var dots = renderDots(root, slides);
+  
+      initSlider(root, slides, dots);
+      initOffers(root, uid);
+  
+      root.setAttribute('data-snx-ready', 'true');
+    }
+  
+    // Keep vertical page scrolling smooth over the news rails.
+    // On tablet/mobile the card and offer lists become horizontal scrollers.
+    // Lenis listens for wheel gestures at the window level, so we intercept only
+    // horizontal-dominant gestures for the rail and let vertical wheel events
+    // bubble to Lenis for the usual smooth page scroll.
+    function handleRailWheel(event) {
+      var rail = event.currentTarget;
+      if (!rail || rail.scrollWidth <= rail.clientWidth + 1) return;
+      var dx = event.deltaX || 0;
+      var dy = event.deltaY || 0;
+      var horizontal = Math.abs(dx) > Math.abs(dy) || (event.shiftKey && !dx && !!dy);
+      if (!horizontal) return;
+      var delta = dx || dy;
+      if (event.deltaMode === 1) delta *= 24;
+      else if (event.deltaMode === 2) delta *= rail.clientWidth;
+      var max = rail.scrollWidth - rail.clientWidth;
+      var next = Math.max(0, Math.min(max, rail.scrollLeft + delta));
+      event.preventDefault();
+      event.stopPropagation();
+      rail.scrollLeft = next;
+    }
+    function bindRailWheels() {
+      var lists = document.querySelectorAll('.snx-news [data-snx-cards], .snx-news [data-snx-offers-grid]');
+      Array.prototype.forEach.call(lists, function (list) {
+        list.removeAttribute('data-lenis-prevent');
+        if (list.getAttribute('data-snx-rail-wheel') === 'true') return;
+        list.setAttribute('data-snx-rail-wheel', 'true');
+        list.addEventListener('wheel', handleRailWheel, { passive: false });
+      });
+    }
+  
+    function initAll() {
+      var roots = document.querySelectorAll('.snx-news[data-snx-news]:not([data-snx-ready])');
+      Array.prototype.forEach.call(roots, initInstance);
+      bindRailWheels();
+    }
+  
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+  })();
+  </script>
+  <!-- SNX NEWS, UPDATES & OFFERS — END -->
+
   <!-- ============================================
        SOLAR SOLUTIONS SECTION (Redesigned)
        ============================================ -->
@@ -437,7 +2681,7 @@
             <span class="feature-chip"><i data-lucide="check"></i> Annual Maintenance</span>
           </div>
 
-          <button class="solar-story-btn" onclick="window.location.href='#contact'">
+          <button class="solar-story-btn" onclick="window.location.href='contact.html'">
             Explore Residential
           </button>
           
@@ -468,7 +2712,7 @@
             <span class="feature-chip"><i data-lucide="check"></i> Preventive Maintenance</span>
           </div>
 
-          <button class="solar-story-btn" onclick="window.location.href='#contact'">
+          <button class="solar-story-btn" onclick="window.location.href='contact.html'">
             Explore Commercial
           </button>
           
@@ -499,7 +2743,7 @@
             <span class="feature-chip"><i data-lucide="check"></i> Hybrid Ready</span>
           </div>
 
-          <button class="solar-story-btn" onclick="window.location.href='#contact'">
+          <button class="solar-story-btn" onclick="window.location.href='contact.html'">
             Explore Hybrid
           </button>
         </div>
@@ -552,7 +2796,7 @@
         </h2>
         <p class="panel-cleaning-desc">Dust and dirt reduce your solar panels' ability to perform. See what
           professional cleaning can reveal.</p>
-        <a class="panel-cleaning-cta" href="#contact">
+        <a class="panel-cleaning-cta" href="booking.html">
           <span>Schedule a Cleaning</span>
           <span class="panel-cleaning-cta-arrow" aria-hidden="true">&rarr;</span>
         </a>
@@ -741,7 +2985,7 @@
             <h3 class="inverter-title">Sealed. Tested.<br><em>Ready.</em></h3>
             <p class="inverter-lead">One inverter, engineered as a complete power system &mdash; from DC input to
               grid-ready output.</p>
-            <a class="inverter-btn" href="#contact">
+            <a class="inverter-btn" href="contact.html">
               <span>Enquire about SOLINTEG</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -803,7 +3047,7 @@
             track record, and long-term reliability.</p>
         </div>
         <div class="brands-stats reveal stagger-1">
-          <span class="stat-num">12</span>
+          <span class="stat-num">13</span>
           <span class="stat-label">Trusted Brands</span>
         </div>
       </div>
@@ -987,6 +3231,22 @@
             </div>
           </div>
 
+          <div class="brands-card reveal stagger-11" data-product="inverter" data-color="#FF7A00">
+            <div class="spot"></div>
+            <div class="card-img" style="padding: 0;">
+              <img src="images/solis-inverters.png" alt="Solis S5-GR3P5K 5kW Three-Phase On-Grid Inverter"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
+            </div>
+            <div class="card-body">
+              <div class="card-header">
+                <span class="brand-name">Solis</span>
+                <span class="brand-tag" style="background:rgba(255, 122, 0, 0.15);color:#FF9A2E">Inverter</span>
+              </div>
+              <p class="card-desc">Solis S5-GR3P5K 5kW three-phase on-grid inverter — up to 98.3% efficiency, smart
+                Wi-Fi/RS485 monitoring, and a 5-year official warranty for dependable solar performance.</p>
+            </div>
+          </div>
+
           <!-- MICRO INVERTERS -->
           <div class="brands-card reveal stagger-11" data-product="micro-inverter" data-color="#FF5A00">
             <div class="spot"></div>
@@ -1027,7 +3287,7 @@
       <!-- Toggle Button to Expand/Collapse Partner Brands -->
       <div class="brands-btn-wrap" style="text-align: center; margin-top: 40px; display: none;">
         <button id="btnToggleBrands" class="btn-toggle-brands" aria-label="Toggle all partner brands">
-          <span class="btn-text">View All 12 Brands</span>
+          <span class="btn-text">View All 13 Brands</span>
           <span class="btn-chevron">
             <i data-lucide="chevron-down" style="width:16px;height:16px;"></i>
           </span>
@@ -1125,7 +3385,7 @@
             </div>
           </div>
 
-          <a href="#contact" class="btn btn-outline" style="margin-top: 28px;">
+          <a href="contact.html" class="btn btn-outline" style="margin-top: 28px;">
             <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
             Learn More
           </a>
@@ -1167,7 +3427,7 @@
             <span>Explore Curriculum</span>
             <i data-lucide="arrow-right"></i>
           </a>
-          <a href="#contact" class="btn-training-secondary">
+          <a href="contact.html" class="btn-training-secondary">
             <span>Enroll Today</span>
           </a>
         </div>
@@ -1321,7 +3581,7 @@
             </div>
           </div>
 
-          <a href="#contact" class="btn btn-outline" style="margin-top: 28px;">
+          <a href="contact.html" class="btn btn-outline" style="margin-top: 28px;">
             <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
             Learn More
           </a>
@@ -1696,7 +3956,7 @@
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
             </div>
-            <a href="#contact" class="btn-explore">Explore Charging Solutions →</a>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
           </div>
         </div>
 
@@ -1716,7 +3976,7 @@
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
             </div>
-            <a href="#contact" class="btn-explore">Explore Charging Solutions →</a>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
           </div>
         </div>
 
@@ -1736,7 +3996,7 @@
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
             </div>
-            <a href="#contact" class="btn-explore">Explore Charging Solutions →</a>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
           </div>
         </div>
 
@@ -1756,7 +4016,7 @@
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
             </div>
-            <a href="#contact" class="btn-explore">Explore Charging Solutions →</a>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
           </div>
         </div>
 
@@ -1775,25 +4035,105 @@
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Commercial Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
             </div>
-            <a href="#contact" class="btn-explore">Explore Charging Solutions →</a>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
           </div>
         </div>
 
-        <!-- BharatBenz -->
-        <div class="accordion-card" data-brand="bharatbenz">
-          <div class="card-bg-image" style="background-image: url('images/ev-bharatbenz.png');"></div>
+        <!-- Mercedes-Benz -->
+        <div class="accordion-card" data-brand="mercedes">
+          <div class="card-bg-image" style="background-image: url('images/ev-mercedes.png');"></div>
           <div class="card-gradient"></div>
           <div class="card-collapsed-logo">
-            <span class="collapsed-brand-name">BharatBenz</span>
+            <span class="collapsed-brand-name">Mercedes-Benz</span>
           </div>
           <div class="card-expanded-content">
-            <h3 class="brand-name">BharatBenz</h3>
-            <p class="brand-description">BharatBenz sets the standard for high-performance electric commercial trucks. We install heavy-duty DC fast chargers designed to support fleet operations and massive commercial battery systems.</p>
+            <h3 class="brand-name">Mercedes-Benz</h3>
+            <p class="brand-description">Mercedes-Benz sets the benchmark for luxury electric mobility with the EQS, EQE, and EQB. Our chargers deliver smooth, intelligent home and commercial charging tailored to Mercedes-Benz electric vehicles.</p>
             <div class="compatibility-badges">
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Home Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Commercial Charging</span>
               <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
             </div>
-            <a href="#contact" class="btn-explore">Explore Charging Solutions →</a>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
+          </div>
+        </div>
+
+        <!-- BMW -->
+        <div class="accordion-card" data-brand="bmw">
+          <div class="card-bg-image" style="background-image: url('images/ev-bmw.png');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-collapsed-logo">
+            <span class="collapsed-brand-name">BMW</span>
+          </div>
+          <div class="card-expanded-content">
+            <h3 class="brand-name">BMW</h3>
+            <p class="brand-description">BMW's electric lineup, from the i4 and iX to the iX1, blends driving dynamics with premium efficiency. Our charging solutions are engineered to match BMW's high-voltage battery systems.</p>
+            <div class="compatibility-badges">
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Home Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Commercial Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
+            </div>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
+          </div>
+        </div>
+
+        <!-- MINI Cooper EV -->
+        <div class="accordion-card" data-brand="mini">
+          <div class="card-bg-image" style="background-image: url('images/ev-mini.png');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-collapsed-logo">
+            <span class="collapsed-brand-name">MINI Cooper EV</span>
+          </div>
+          <div class="card-expanded-content">
+            <h3 class="brand-name">MINI Cooper EV</h3>
+            <p class="brand-description">The MINI Cooper SE Electric brings legendary go-kart handling into the electric era. Compact, efficient home chargers keep your MINI Cooper EV ready for every city drive.</p>
+            <div class="compatibility-badges">
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Home Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
+            </div>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
+          </div>
+        </div>
+
+        <!-- VinFast -->
+        <div class="accordion-card" data-brand="vinfast">
+          <div class="card-bg-image" style="background-image: url('images/ev-vinfast.png');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-collapsed-logo">
+            <span class="collapsed-brand-name">VinFast</span>
+          </div>
+          <div class="card-expanded-content">
+            <h3 class="brand-name">VinFast</h3>
+            <p class="brand-description">VinFast is reshaping electric mobility with the VF 6, VF 7, and VF 8 electric SUVs. Our chargers deliver reliable home and commercial charging for every VinFast model.</p>
+            <div class="compatibility-badges">
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Home Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Commercial Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
+            </div>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
+          </div>
+        </div>
+
+        <!-- Honda -->
+        <div class="accordion-card" data-brand="honda">
+          <div class="card-bg-image" style="background-image: url('images/ev-honda.png');"></div>
+          <div class="card-gradient"></div>
+          <div class="card-collapsed-logo">
+            <span class="collapsed-brand-name">Honda</span>
+          </div>
+          <div class="card-expanded-content">
+            <h3 class="brand-name">Honda</h3>
+            <p class="brand-description">Honda's all-electric Honda e and future e:N models combine compact design with advanced connectivity. Our charging solutions support efficient, smart charging for Honda EVs.</p>
+            <div class="compatibility-badges">
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Home Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Smart Charging</span>
+              <span class="badge"><i data-lucide="check" style="width: 14px; height: 14px;"></i> Solar Integration</span>
+            </div>
+            <a href="contact.html" class="btn-explore">Explore Charging Solutions →</a>
           </div>
         </div>
       </div>
@@ -2080,132 +4420,14 @@
         <p>Book a consultation and discover the best renewable energy solution for your home, business, or institution.
           Our experts are ready to help you save energy and reduce costs.</p>
         <div class="cta-buttons">
-          <a href="#contact" class="btn btn-white">
+          <a href="contact.html" class="btn btn-white">
             <i data-lucide="mail" style="width:18px;height:18px"></i>
             Contact Us
           </a>
-          <a href="#contact" class="btn btn-glass">
+          <a href="contact.html" class="btn btn-glass">
             <i data-lucide="map-pin" style="width:18px;height:18px"></i>
             Book a Site Visit
           </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================
-       CONTACT SECTION
-       ============================================ -->
-  <section class="section section-white" id="contact">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label reveal">Get in Touch</div>
-        <h2 class="section-title reveal">Contact <span class="text-gradient">Flyby Power</span></h2>
-        <p class="section-desc reveal">Ready to start your renewable energy journey? Reach out to us for a free
-          consultation.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info reveal-left">
-          <h3>Let's Build a Cleaner Future Together</h3>
-          <p>Whether you're looking for solar installation, maintenance, energy auditing, EV charger installation, or
-            technical training — our team is here to help.</p>
-
-          <div class="contact-details">
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <i data-lucide="map-pin" style="width:20px;height:20px"></i>
-              </div>
-              <div class="contact-detail-text">
-                <h4>Address</h4>
-                <p>Flyby Power Office, Renewable Energy Park</p>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <i data-lucide="phone" style="width:20px;height:20px"></i>
-              </div>
-              <div class="contact-detail-text">
-                <h4>Phone</h4>
-                <p>+91 XXXXX XXXXX</p>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <i data-lucide="mail" style="width:20px;height:20px"></i>
-              </div>
-              <div class="contact-detail-text">
-                <h4>Email</h4>
-                <p>info@flybypower.com</p>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon">
-                <i data-lucide="clock" style="width:20px;height:20px"></i>
-              </div>
-              <div class="contact-detail-text">
-                <h4>Working Hours</h4>
-                <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-socials">
-            <a href="#" class="contact-social" aria-label="Facebook">
-              <i data-lucide="facebook" style="width:18px;height:18px"></i>
-            </a>
-            <a href="#" class="contact-social" aria-label="Instagram">
-              <i data-lucide="instagram" style="width:18px;height:18px"></i>
-            </a>
-            <a href="#" class="contact-social" aria-label="LinkedIn">
-              <i data-lucide="linkedin" style="width:18px;height:18px"></i>
-            </a>
-            <a href="#" class="contact-social" aria-label="Twitter">
-              <i data-lucide="twitter" style="width:18px;height:18px"></i>
-            </a>
-            <a href="#" class="contact-social" aria-label="YouTube">
-              <i data-lucide="youtube" style="width:18px;height:18px"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-form-wrapper reveal-right">
-          <form id="contactForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="contactName">Full Name</label>
-                <input type="text" id="contactName" name="name" placeholder="Your full name" required>
-              </div>
-              <div class="form-group">
-                <label for="contactPhone">Phone Number</label>
-                <input type="tel" id="contactPhone" name="phone" placeholder="Your phone number" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="contactEmail">Email Address</label>
-              <input type="email" id="contactEmail" name="email" placeholder="Your email address" required>
-            </div>
-            <div class="form-group">
-              <label for="contactService">Service Required</label>
-              <select id="contactService" name="service" required>
-                <option value="" disabled selected>Select a service</option>
-                <option value="solar-installation">Solar Panel Installation</option>
-
-                <option value="ev-charger">EV Charger Installation</option>
-                <option value="training">Technical Training</option>
-                <option value="wind-energy">Wind Energy Solutions</option>
-                <option value="consultation">General Consultation</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" name="message" placeholder="Tell us about your project or requirements..."
-                required></textarea>
-            </div>
-            <button type="submit" class="form-submit">
-              Send Message
-            </button>
-          </form>
         </div>
       </div>
     </div>
@@ -2255,7 +4477,7 @@
             <li><a href="#gallery">Projects</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
             <li><a href="#faq">FAQ</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
 

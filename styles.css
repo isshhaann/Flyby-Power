@@ -3,7 +3,7 @@
    ============================================ */
 
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap');
 
 /* ============================================
    SMOOTH SCROLL BASE (Lenis)
@@ -248,6 +248,15 @@ h6 {
   transition-delay: 0.6s;
 }
 
+@keyframes mobileHeaderFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ============================================
    NAVIGATION
    ============================================ */
@@ -314,7 +323,7 @@ h6 {
 }
 
 .nav-logo-img {
-  height: 46px; /* 44-50px */
+  height: 58px;
   width: auto;
   display: block;
 }
@@ -5315,16 +5324,20 @@ h6 {
 
   .navbar {
     top: 16px !important;
-    left: 50% !important;
-    transform: translateX(-50%) translateY(0) !important;
+    left: 3% !important;
+    transform: none !important;
     width: 94% !important;
     height: 64px !important;
+    /* No persistent transform on mobile: transformed ancestors become the
+       containing block for the position:fixed slide-in menu, which would
+       otherwise stop the menu from reaching the viewport edges. */
+    animation: mobileHeaderFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards !important;
   }
   .navbar .container {
     padding: 0 20px !important;
   }
   .nav-logo-img {
-    height: 38px !important;
+    height: 46px !important;
   }
   .nav-brand-name {
     font-size: 1.1rem !important;
@@ -5367,6 +5380,7 @@ h6 {
   .nav-links .nav-cta {
     width: 100% !important;
     margin-top: 20px !important;
+    color: #ffffff !important;
   }
   
   .nav-hamburger {

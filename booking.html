@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Book professional solar panel cleaning with Flyby Power. Choose your system size, pick a cleaning plan and schedule a visit — no advance payment required.">
+  <meta name="keywords" content="solar panel cleaning booking, Flyby Power, solar cleaning, panel wash, solar maintenance">
+  <meta name="theme-color" content="#10243A">
+  <title>Book Solar Panel Cleaning | Flyby Power</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="booking.css">
+</head>
+
+<body>
+  <a class="bk-skip-link" href="#booking">Skip to booking</a>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="bk-header" id="bkHeader">
+    <div class="bk-container bk-header-inner">
+      <a href="index.html" class="bk-brand" aria-label="Flyby Power — home">
+        <span class="bk-brand-badge">
+          <img src="images/logo.png" alt="" width="321" height="286">
+        </span>
+        <span class="bk-brand-name">FLYBY <em>POWER</em></span>
+      </a>
+
+      <nav class="bk-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#about">About</a>
+        <a href="#booking" class="bk-nav-cta">
+          Book Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </nav>
+
+      <button class="bk-menu-btn" id="bkMenuBtn" type="button" aria-label="Open menu" aria-controls="bkMobileNav"
+        aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="bk-mobile-nav" id="bkMobileNav" aria-label="Mobile" aria-hidden="true">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="#booking" class="bk-mobile-cta">
+        Book Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="bk-hero" aria-labelledby="bkHeroTitle">
+      <div class="bk-container bk-hero-grid">
+        <div class="bk-hero-copy">
+          <p class="bk-eyebrow"><span aria-hidden="true"></span> Solar Panel Care</p>
+          <h1 id="bkHeroTitle">Book Your<br><span>Solar Panel Cleaning</span></h1>
+          <p class="bk-hero-text">Keep your solar panels performing at their best with professional cleaning and
+            scheduled maintenance.</p>
+
+          <ul class="bk-trust" aria-label="Booking benefits">
+            <li>
+              <span class="bk-trust-num">01</span>
+              <span class="bk-trust-label">No Advance Payment</span>
+            </li>
+            <li>
+              <span class="bk-trust-num">02</span>
+              <span class="bk-trust-label">Before &amp; After Photo Proof</span>
+            </li>
+            <li>
+              <span class="bk-trust-num">03</span>
+              <span class="bk-trust-label">Professional Solar Care</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bk-hero-visual">
+          <figure class="bk-hero-media">
+            <img src="images/solar-cleaning-after.jpg"
+              alt="Clean solar panels on a rooftop under a clear blue sky" width="1680" height="944"
+              fetchpriority="high" decoding="async">
+          </figure>
+          <div class="bk-hero-proof">
+            <span class="bk-proof-dot" aria-hidden="true"></span>
+            Before &amp; after photos with every visit
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         BOOKING INTERFACE
+         ============================================ -->
+    <section class="bk-booking-section" id="booking" aria-labelledby="bkBookingTitle">
+      <div class="bk-container">
+        <div class="bk-booking-card" id="bookingCard">
+          <h2 id="bkBookingTitle" class="bk-sr-only">Book your solar panel cleaning</h2>
+
+          <div class="bk-booking-layout" id="bookingLayout">
+            <div class="bk-main">
+              <!-- Step progress -->
+              <nav class="bk-stepper" aria-label="Booking progress">
+                <div class="bk-stepper-track" aria-hidden="true">
+                  <span class="bk-stepper-fill" id="bkStepFill"></span>
+                </div>
+                <button type="button" class="bk-step is-active" data-step="1" aria-current="step"
+                  aria-label="Step 1 of 3: Plan">
+                  <span class="bk-step-num">01</span>
+                  <span class="bk-step-label">Plan</span>
+                </button>
+                <button type="button" class="bk-step" data-step="2" aria-label="Step 2 of 3: Schedule">
+                  <span class="bk-step-num">02</span>
+                  <span class="bk-step-label">Schedule</span>
+                </button>
+                <button type="button" class="bk-step" data-step="3" aria-label="Step 3 of 3: Details">
+                  <span class="bk-step-num">03</span>
+                  <span class="bk-step-label">Details</span>
+                </button>
+              </nav>
+
+              <div class="bk-panels">
+                <!-- ============ STEP 01 — PLAN ============ -->
+                <section class="bk-panel is-active" data-panel="1" aria-labelledby="bkStep1Title">
+                  <div class="bk-panel-head">
+                    <p class="bk-overline">Step 01 · System</p>
+                    <h3 class="bk-panel-title" id="bkStep1Title" tabindex="-1">How big is your system?</h3>
+                    <p class="bk-panel-sub">Count the panels on your roof if you're not sure.</p>
+                  </div>
+
+                  <fieldset class="bk-fieldset">
+                    <legend class="bk-sr-only">Select your solar system size</legend>
+                    <div class="bk-size-grid">
+                      <!-- Up to 3 kW -->
+                      <label class="bk-size-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="systemSize" value="3">
+                        <span class="bk-card-tick" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.5l4.4 4.4L19 7.2" />
+                          </svg>
+                        </span>
+                        <span class="bk-size-art" aria-hidden="true">
+                          <svg viewBox="0 0 120 58" fill="none">
+                            <circle cx="101" cy="13" r="5.5" fill="#F0F6EC" stroke="#A8C99A" stroke-width="1.6" />
+                            <g stroke="#6F9F70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="28" y="10" width="56" height="32" rx="3" fill="#FFFFFF" />
+                              <path d="M42 10v32M56 10v32M70 10v32M28 21h56M28 32h56" stroke-opacity=".52" />
+                              <path d="M42 42v6h28v-6" />
+                              <path d="M36 48h40" stroke-opacity=".5" />
+                            </g>
+                          </svg>
+                        </span>
+                        <span class="bk-size-name">Up to 3 kW</span>
+                        <span class="bk-size-meta">5–6 panels</span>
+                      </label>
+
+                      <!-- 5 kW -->
+                      <label class="bk-size-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="systemSize" value="5">
+                        <span class="bk-card-tick" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.5l4.4 4.4L19 7.2" />
+                          </svg>
+                        </span>
+                        <span class="bk-size-art" aria-hidden="true">
+                          <svg viewBox="0 0 120 58" fill="none">
+                            <g stroke="#6F9F70" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="10" y="16" width="43" height="27" rx="3" fill="#FFFFFF" />
+                              <path d="M24 16v27M38 16v27M10 25h43M10 34h43" stroke-opacity=".5" />
+                              <rect x="64" y="9" width="46" height="29" rx="3" fill="#DCEBD5" />
+                              <path d="M79 9v29M94 9v29M64 18.5h46M64 28.5h46" stroke-opacity=".6" />
+                              <path d="M22 43v6M43 43v6M84 38v6h14" stroke-opacity=".65" />
+                            </g>
+                          </svg>
+                        </span>
+                        <span class="bk-size-name">5 kW</span>
+                        <span class="bk-size-meta">8–9 panels</span>
+                      </label>
+
+                      <!-- 8 kW -->
+                      <label class="bk-size-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="systemSize" value="8">
+                        <span class="bk-card-tick" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.5l4.4 4.4L19 7.2" />
+                          </svg>
+                        </span>
+                        <span class="bk-size-art" aria-hidden="true">
+                          <svg viewBox="0 0 120 58" fill="none">
+                            <circle cx="105" cy="12" r="5" fill="#F0F6EC" stroke="#A8C99A" stroke-width="1.6" />
+                            <g stroke="#6F9F70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="5" y="19" width="31" height="25" rx="2.5" fill="#FFFFFF" />
+                              <path d="M14 19v25M24 19v25M5 27h31M5 35h31" stroke-opacity=".5" />
+                              <rect x="42" y="10" width="35" height="27" rx="2.5" fill="#DCEBD5" />
+                              <path d="M52 10v27M63 10v27M42 19h35M42 28h35" stroke-opacity=".6" />
+                              <rect x="83" y="19" width="31" height="25" rx="2.5" fill="#FFFFFF" />
+                              <path d="M92 19v25M102 19v25M83 27h31M83 35h31" stroke-opacity=".5" />
+                              <path d="M14 44v7M101 44v7" stroke-opacity=".6" />
+                            </g>
+                          </svg>
+                        </span>
+                        <span class="bk-size-name">8 kW</span>
+                        <span class="bk-size-meta">14–15 panels</span>
+                      </label>
+
+                      <!-- 10 kW -->
+                      <label class="bk-size-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="systemSize" value="10">
+                        <span class="bk-card-tick" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.5l4.4 4.4L19 7.2" />
+                          </svg>
+                        </span>
+                        <span class="bk-size-art" aria-hidden="true">
+                          <svg viewBox="0 0 120 58" fill="none">
+                            <g stroke="#6F9F70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="28" y="3" width="30" height="22" rx="2.5" fill="#FFFFFF" />
+                              <path d="M38 3v22M48 3v22M28 10.5h30M28 18h30" stroke-opacity=".5" />
+                              <rect x="64" y="3" width="30" height="22" rx="2.5" fill="#DCEBD5" />
+                              <path d="M74 3v22M84 3v22M64 10.5h30M64 18h30" stroke-opacity=".6" />
+                              <rect x="28" y="31" width="30" height="22" rx="2.5" fill="#DCEBD5" />
+                              <path d="M38 31v22M48 31v22M28 38.5h30M28 46h30" stroke-opacity=".6" />
+                              <rect x="64" y="31" width="30" height="22" rx="2.5" fill="#FFFFFF" />
+                              <path d="M74 31v22M84 31v22M64 38.5h30M64 46h30" stroke-opacity=".5" />
+                            </g>
+                          </svg>
+                        </span>
+                        <span class="bk-size-name">10 kW</span>
+                        <span class="bk-size-meta">Larger homes</span>
+                      </label>
+
+                      <!-- Above 10 kW -->
+                      <label class="bk-size-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="systemSize" value="10plus">
+                        <span class="bk-card-tick" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.5l4.4 4.4L19 7.2" />
+                          </svg>
+                        </span>
+                        <span class="bk-size-art" aria-hidden="true">
+                          <svg viewBox="0 0 120 58" fill="none">
+                            <circle cx="103" cy="12" r="5.5" fill="#F0F6EC" stroke="#A8C99A" stroke-width="1.6" />
+                            <g stroke="#6F9F70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="16" y="10" width="76" height="38" rx="4" fill="#FFFFFF" />
+                              <path d="M35 10v38M54 10v38M73 10v38M16 19.5h76M16 29h76M16 38.5h76"
+                                stroke-opacity=".52" />
+                              <path d="M7 53h22M91 53h22" stroke-opacity=".45" />
+                            </g>
+                          </svg>
+                        </span>
+                        <span class="bk-size-name">Above 10 kW</span>
+                        <span class="bk-size-meta">Custom quote</span>
+                      </label>
+                    </div>
+                    <p class="bk-group-error" id="bkSizeError" role="alert" tabindex="-1" hidden></p>
+                  </fieldset>
+
+                  <div class="bk-divider" aria-hidden="true"></div>
+
+                  <div class="bk-panel-head bk-panel-head--tight">
+                    <h3 class="bk-panel-title bk-panel-title--sub">Choose Your Plan</h3>
+                    <p class="bk-panel-sub">Choose the cleaning frequency that works best for your solar installation.
+                    </p>
+                  </div>
+
+                  <fieldset class="bk-fieldset">
+                    <legend class="bk-sr-only">Select a cleaning plan</legend>
+                    <div class="bk-plan-grid">
+                      <!-- One-Time Wash -->
+                      <label class="bk-plan-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="cleaningPlan" value="wash">
+                        <span class="bk-plan-top">
+                          <span class="bk-plan-kicker">Plan 01</span>
+                          <span class="bk-plan-badges">
+                            <span class="bk-card-tick" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12.5l4.4 4.4L19 7.2" />
+                              </svg>
+                            </span>
+                          </span>
+                        </span>
+                        <span class="bk-plan-name">One-Time Wash</span>
+                        <span class="bk-plan-tagline">Single professional cleaning</span>
+                        <span class="bk-plan-price">
+                          <strong>₹1,300</strong>
+                          <span class="bk-plan-unit">/ visit</span>
+                        </span>
+                        <span class="bk-plan-meta">Billed once · Pay after the clean</span>
+                        <span class="bk-plan-rule" aria-hidden="true"></span>
+                        <span class="bk-plan-features">
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Full panel wash
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Before &amp; after photographs
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Quick visual inspection
+                          </span>
+                        </span>
+                      </label>
+
+                      <!-- Care Plan 2 (recommended) -->
+                      <label class="bk-plan-card bk-plan-card--recommended">
+                        <input class="bk-choice bk-sr-only" type="radio" name="cleaningPlan" value="care2">
+                        <span class="bk-plan-top">
+                          <span class="bk-plan-kicker">Plan 02</span>
+                          <span class="bk-plan-badges">
+                            <span class="bk-badge">Recommended</span>
+                            <span class="bk-card-tick" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12.5l4.4 4.4L19 7.2" />
+                              </svg>
+                            </span>
+                          </span>
+                        </span>
+                        <span class="bk-plan-name">Care Plan · 2</span>
+                        <span class="bk-plan-tagline">Two scheduled cleanings annually</span>
+                        <span class="bk-plan-price">
+                          <strong>₹2,080</strong>
+                          <span class="bk-plan-unit">/ year</span>
+                        </span>
+                        <span class="bk-plan-meta">₹1,040 per visit · Billed yearly</span>
+                        <span class="bk-plan-rule" aria-hidden="true"></span>
+                        <span class="bk-plan-features">
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Two scheduled cleanings
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Cleaning reminders
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Before &amp; after photographs
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Priority booking
+                          </span>
+                        </span>
+                      </label>
+
+                      <!-- Care Plan 4 -->
+                      <label class="bk-plan-card">
+                        <input class="bk-choice bk-sr-only" type="radio" name="cleaningPlan" value="care4">
+                        <span class="bk-plan-top">
+                          <span class="bk-plan-kicker">Plan 03</span>
+                          <span class="bk-plan-badges">
+                            <span class="bk-card-tick" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12.5l4.4 4.4L19 7.2" />
+                              </svg>
+                            </span>
+                          </span>
+                        </span>
+                        <span class="bk-plan-name">Care Plan · 4</span>
+                        <span class="bk-plan-tagline">Four scheduled cleanings annually</span>
+                        <span class="bk-plan-price bk-plan-price--custom">
+                          <strong>Price on request</strong>
+                        </span>
+                        <span class="bk-plan-meta">Tailored annual care</span>
+                        <span class="bk-plan-rule" aria-hidden="true"></span>
+                        <span class="bk-plan-features">
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Four scheduled cleanings
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Cleaning reminders
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Before &amp; after photographs
+                          </span>
+                          <span class="bk-feature">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M5 12.5l4.4 4.4L19 7.2" />
+                            </svg>
+                            Priority booking
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                    <p class="bk-group-error" id="bkPlanError" role="alert" tabindex="-1" hidden></p>
+                  </fieldset>
+                </section>
+
+                <!-- ============ STEP 02 — SCHEDULE ============ -->
+                <section class="bk-panel" data-panel="2" hidden aria-labelledby="bkStep2Title">
+                  <div class="bk-panel-head">
+                    <p class="bk-overline">Step 02 · Schedule</p>
+                    <h3 class="bk-panel-title" id="bkStep2Title" tabindex="-1">Select Your Preferred Date &amp; Time
+                    </h3>
+                    <p class="bk-panel-sub">Choose a convenient date and time for your solar panel cleaning.</p>
+                  </div>
+
+                  <div class="bk-schedule-grid">
+                    <div class="bk-calendar-wrap">
+                      <h4 class="bk-group-title">Pick a date</h4>
+                      <div class="bk-calendar" id="bkCalendar">
+                        <div class="bk-cal-top">
+                          <button type="button" class="bk-cal-nav" id="bkCalPrev" aria-label="Previous month">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M15 6l-6 6 6 6" />
+                            </svg>
+                          </button>
+                          <div class="bk-cal-month" id="bkCalMonth" aria-live="polite"></div>
+                          <button type="button" class="bk-cal-nav" id="bkCalNext" aria-label="Next month">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M9 6l6 6-6 6" />
+                            </svg>
+                          </button>
+                        </div>
+                        <div class="bk-cal-weekdays" aria-hidden="true">
+                          <span>Mon</span>
+                          <span>Tue</span>
+                          <span>Wed</span>
+                          <span>Thu</span>
+                          <span>Fri</span>
+                          <span>Sat</span>
+                          <span>Sun</span>
+                        </div>
+                        <div class="bk-cal-days" id="bkCalDays" role="group" aria-label="Available dates"></div>
+                      </div>
+                      <p class="bk-group-error" id="bkDateError" role="alert" tabindex="-1" hidden></p>
+                    </div>
+
+                    <div class="bk-slots-wrap">
+                      <div class="bk-slots-head">
+                        <h4 class="bk-group-title">Pick a time</h4>
+                        <span class="bk-tz">IST</span>
+                      </div>
+                      <div class="bk-slots" id="bkTimeSlots" role="group" aria-label="Available time slots">
+                        <button type="button" class="bk-slot" data-slot="09:00" aria-pressed="false">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                          </svg>
+                          <span class="bk-slot-label">9:00 AM – 11:00 AM</span>
+                          <span class="bk-slot-note"></span>
+                        </button>
+                        <button type="button" class="bk-slot" data-slot="11:00" aria-pressed="false">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                          </svg>
+                          <span class="bk-slot-label">11:00 AM – 1:00 PM</span>
+                          <span class="bk-slot-note"></span>
+                        </button>
+                        <button type="button" class="bk-slot" data-slot="14:00" aria-pressed="false">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                          </svg>
+                          <span class="bk-slot-label">2:00 PM – 4:00 PM</span>
+                          <span class="bk-slot-note"></span>
+                        </button>
+                        <button type="button" class="bk-slot" data-slot="16:00" aria-pressed="false">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                          </svg>
+                          <span class="bk-slot-label">4:00 PM – 6:00 PM</span>
+                          <span class="bk-slot-note"></span>
+                        </button>
+                      </div>
+                      <p class="bk-slot-hint" id="bkSlotHint">Select a date first to view available times.</p>
+                      <p class="bk-group-error" id="bkTimeError" role="alert" tabindex="-1" hidden></p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- ============ STEP 03 — DETAILS ============ -->
+                <section class="bk-panel" data-panel="3" hidden aria-labelledby="bkStep3Title">
+                  <div class="bk-panel-head">
+                    <p class="bk-overline">Step 03 · Details</p>
+                    <h3 class="bk-panel-title" id="bkStep3Title" tabindex="-1">Almost There!</h3>
+                    <p class="bk-panel-sub">Enter your details to complete your booking.</p>
+                  </div>
+
+                  <form class="bk-form" id="bkForm" novalidate autocomplete="on">
+                    <div class="bk-form-row">
+                      <div class="bk-field" data-field="fullName">
+                        <label for="bkFullName">Full Name <span class="bk-req" aria-hidden="true">*</span></label>
+                        <input type="text" id="bkFullName" name="fullName" autocomplete="name" maxlength="80"
+                          placeholder="e.g. Ananya Sharma" required aria-describedby="err-fullName">
+                        <p class="bk-field-error" id="err-fullName" role="alert" hidden></p>
+                      </div>
+                      <div class="bk-field" data-field="phone">
+                        <label for="bkPhone">Phone Number <span class="bk-req" aria-hidden="true">*</span></label>
+                        <input type="tel" id="bkPhone" name="phone" autocomplete="tel" inputmode="tel" maxlength="18"
+                          placeholder="+91 98765 43210" required aria-describedby="err-phone">
+                        <p class="bk-field-error" id="err-phone" role="alert" hidden></p>
+                      </div>
+                    </div>
+
+                    <div class="bk-form-row">
+                      <div class="bk-field" data-field="email">
+                        <label for="bkEmail">Email Address <span class="bk-optional">(Optional)</span></label>
+                        <input type="email" id="bkEmail" name="email" autocomplete="email" maxlength="120"
+                          placeholder="you@example.com" aria-describedby="err-email">
+                        <p class="bk-field-error" id="err-email" role="alert" hidden></p>
+                      </div>
+                      <div class="bk-field" data-field="district">
+                        <label for="bkDistrict">District / Location <span class="bk-req" aria-hidden="true">*</span></label>
+                        <input type="text" id="bkDistrict" name="district" autocomplete="address-level2" maxlength="80"
+                          placeholder="e.g. Bengaluru Urban" required aria-describedby="err-district">
+                        <p class="bk-field-error" id="err-district" role="alert" hidden></p>
+                      </div>
+                    </div>
+
+                    <div class="bk-field" data-field="address">
+                      <label for="bkAddress">Complete Address <span class="bk-req" aria-hidden="true">*</span></label>
+                      <textarea id="bkAddress" name="address" autocomplete="street-address" rows="2" maxlength="300"
+                        placeholder="House / flat, street, area, landmark, city, PIN code" required
+                        aria-describedby="err-address"></textarea>
+                      <p class="bk-field-error" id="err-address" role="alert" hidden></p>
+                    </div>
+
+                    <div class="bk-field" data-field="instructions">
+                      <label for="bkInstructions">Additional Instructions <span
+                          class="bk-optional">(Optional)</span></label>
+                      <textarea id="bkInstructions" name="instructions" rows="3" maxlength="600"
+                        placeholder="Gate code, roof access notes, parking details…"
+                        aria-describedby="err-instructions"></textarea>
+                      <p class="bk-field-error" id="err-instructions" role="alert" hidden></p>
+                    </div>
+
+                    <div class="bk-form-alert" id="bkSubmitError" role="alert" tabindex="-1" hidden>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7.5v5.5M12 16.4v.1" />
+                      </svg>
+                      <div>
+                        <span id="bkSubmitErrorText">We couldn't record your booking right now. Your details are still
+                          here — please try again.</span>
+                        <a id="bkSubmitErrorWa" href="https://wa.me/91XXXXXXXXXX" target="_blank"
+                          rel="noopener noreferrer">Chat on WhatsApp</a>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="bk-sr-only" tabindex="-1" aria-hidden="true">Confirm Booking</button>
+                  </form>
+                </section>
+              </div>
+
+              <!-- Navigation -->
+              <div class="bk-nav-row" id="bkNavRow">
+                <button type="button" class="bk-btn bk-btn-ghost" id="bkBackBtn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5M11 6l-6 6 6 6" />
+                  </svg>
+                  <span>Back</span>
+                </button>
+                <button type="button" class="bk-btn bk-btn-primary" id="bkPrimaryBtn">
+                  <span class="bk-spinner" aria-hidden="true"></span>
+                  <span id="bkPrimaryLabel">Continue</span>
+                  <svg class="bk-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                  <svg class="bk-btn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.4 4.4L19 7.2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Booking summary -->
+            <aside class="bk-summary" aria-label="Booking summary">
+              <div class="bk-summary-head">
+                <p class="bk-summary-eyebrow">Your Booking</p>
+                <h3 class="bk-summary-title">Booking Summary</h3>
+              </div>
+
+              <dl class="bk-summary-list">
+                <div class="bk-summary-row">
+                  <dt>System Size</dt>
+                  <dd id="sumSystem">—</dd>
+                </div>
+                <div class="bk-summary-row">
+                  <dt>Cleaning Plan</dt>
+                  <dd id="sumPlan">—</dd>
+                </div>
+                <div class="bk-summary-row">
+                  <dt>Number of Visits</dt>
+                  <dd id="sumVisits">—</dd>
+                </div>
+                <div class="bk-summary-row">
+                  <dt>Preferred Date</dt>
+                  <dd id="sumDate">—</dd>
+                </div>
+                <div class="bk-summary-row">
+                  <dt>Preferred Time</dt>
+                  <dd id="sumTime">—</dd>
+                </div>
+              </dl>
+
+              <div class="bk-summary-total">
+                <p class="bk-total-label">Total Price</p>
+                <p class="bk-total-amount" id="sumTotal">—</p>
+                <p class="bk-total-note" id="sumTotalNote">Select a cleaning plan to see your total.</p>
+              </div>
+
+              <a class="bk-wa-btn" id="bkWaBtn" href="https://wa.me/91XXXXXXXXXX" target="_blank"
+                rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.24-1.289.168-1.413-.073-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                <span>Chat on WhatsApp</span>
+              </a>
+              <p class="bk-summary-foot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6l7-3z" />
+                  <path d="M9 12l2.2 2.2L15.4 10" />
+                </svg>
+                No advance payment required
+              </p>
+            </aside>
+          </div>
+
+          <!-- Booking confirmation (only shown after the server records the booking) -->
+          <div class="bk-confirmation" id="bkConfirmation" hidden>
+            <div class="bk-confirm-inner">
+              <div class="bk-confirm-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12.5l4.4 4.4L19 7.2" />
+                </svg>
+              </div>
+              <p class="bk-overline bk-overline--center">Booking Received</p>
+              <h3 class="bk-confirm-title" id="bkConfirmTitle" tabindex="-1">Booking Confirmed!</h3>
+              <p class="bk-confirm-text">Thank you for choosing FLYBY POWER. Your solar panel cleaning booking has been
+                received.</p>
+
+              <div class="bk-confirm-ref">
+                <span>Booking Reference</span>
+                <strong id="confRef">—</strong>
+              </div>
+
+              <dl class="bk-confirm-grid">
+                <div class="bk-confirm-item">
+                  <dt>Customer Name</dt>
+                  <dd id="confName">—</dd>
+                </div>
+                <div class="bk-confirm-item">
+                  <dt>System Size</dt>
+                  <dd id="confSystem">—</dd>
+                </div>
+                <div class="bk-confirm-item">
+                  <dt>Selected Plan</dt>
+                  <dd id="confPlan">—</dd>
+                </div>
+                <div class="bk-confirm-item">
+                  <dt>Preferred Date</dt>
+                  <dd id="confDate">—</dd>
+                </div>
+                <div class="bk-confirm-item">
+                  <dt>Preferred Time</dt>
+                  <dd id="confTime">—</dd>
+                </div>
+                <div class="bk-confirm-item bk-confirm-amount">
+                  <dt>Booking Amount</dt>
+                  <dd id="confAmount">—</dd>
+                  <p class="bk-confirm-amount-note" id="confAmountNote" hidden>Custom quote — our team will confirm the
+                    amount before your visit.</p>
+                </div>
+              </dl>
+
+              <div class="bk-confirm-actions">
+                <a href="index.html" class="bk-btn bk-btn-primary">
+                  <span>Return Home</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <a href="contact.html" class="bk-btn bk-btn-ghost">
+                  <span>Contact Support</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         WHY CHOOSE FLYBY POWER
+         ============================================ -->
+    <section class="bk-why-section" aria-labelledby="bkWhyTitle">
+      <div class="bk-container">
+        <div class="bk-why-head">
+          <div>
+            <p class="bk-eyebrow bk-eyebrow--dark"><span aria-hidden="true"></span> Why Flyby Power</p>
+            <h2 id="bkWhyTitle">More Than Just Solar Cleaning</h2>
+          </div>
+          <p class="bk-why-intro">Thoughtful care for your rooftop system — from the first wash to the photograph that
+            proves the difference.</p>
+        </div>
+
+        <div class="bk-why-grid">
+          <article class="bk-why-item">
+            <div class="bk-why-top">
+              <span class="bk-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3c2.9 3.6 5.2 6.4 5.2 9.6a5.2 5.2 0 01-10.4 0C6.8 9.4 9.1 6.6 12 3z" />
+                  <path d="M9.4 13.4a2.6 2.6 0 002.6 2.6" />
+                  <path d="M19 4.5v3M17.5 6h3" />
+                </svg>
+              </span>
+              <span class="bk-why-num" aria-hidden="true">01</span>
+            </div>
+            <h3>Professional Cleaning</h3>
+            <p>Careful cleaning using appropriate professional equipment, keeping your panels and rooftop safe.</p>
+          </article>
+
+          <article class="bk-why-item">
+            <div class="bk-why-top">
+              <span class="bk-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 8.5h2.2l1.4-2h8.8l1.4 2H20a1.5 1.5 0 011.5 1.5v8A1.5 1.5 0 0120 19.5H4A1.5 1.5 0 012.5 18V10A1.5 1.5 0 014 8.5z" />
+                  <circle cx="12" cy="13.8" r="3.2" />
+                  <path d="M18.2 11.3h.1" />
+                </svg>
+              </span>
+              <span class="bk-why-num" aria-hidden="true">02</span>
+            </div>
+            <h3>Proof on Every Job</h3>
+            <p>Before-and-after photographs with every visit, so you can see exactly what changed up on the roof.</p>
+          </article>
+
+          <article class="bk-why-item">
+            <div class="bk-why-top">
+              <span class="bk-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M20.2 13.2l-7-7a2 2 0 00-1.4-.6H5.2A2.2 2.2 0 003 7.8v6.6a2 2 0 00.6 1.4l7 7a2 2 0 002.8 0l6.8-6.8a2 2 0 000-2.8z" />
+                  <circle cx="7.8" cy="8.8" r="1.3" />
+                  <path d="M12.7 15.6c.7-.7.7-1.8 0-2.5s-1.8-.7-2.5 0" />
+                </svg>
+              </span>
+              <span class="bk-why-num" aria-hidden="true">03</span>
+            </div>
+            <h3>Transparent Pricing</h3>
+            <p>Clear pricing based on your solar system size, stated up front. No advance payment and no surprises.</p>
+          </article>
+
+          <article class="bk-why-item">
+            <div class="bk-why-top">
+              <span class="bk-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.4" />
+                  <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+                  <path d="M6.4 16.5h11.2l-1.6 3H8z" />
+                </svg>
+              </span>
+              <span class="bk-why-num" aria-hidden="true">04</span>
+            </div>
+            <h3>Solar Expertise</h3>
+            <p>A team with practical knowledge of rooftop solar systems, panel care and performance monitoring.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="bk-footer">
+    <div class="bk-container">
+      <div class="bk-footer-grid">
+        <div class="bk-footer-brand">
+          <a href="index.html" class="bk-brand bk-brand--footer" aria-label="Flyby Power — home">
+            <span class="bk-brand-badge">
+              <img src="images/logo.png" alt="" width="321" height="286">
+            </span>
+            <span class="bk-brand-name">FLYBY <em>POWER</em></span>
+          </a>
+          <p>Professional solar panel cleaning and scheduled care that helps your rooftop system perform at its best.
+          </p>
+        </div>
+
+        <nav class="bk-footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="bk-footer-col" aria-label="Legal">
+          <h3>Legal</h3>
+          <ul>
+            <li><button type="button" class="bk-linklike" data-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="bk-linklike" data-legal="terms">Terms &amp; Conditions</button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="bk-footer-bottom">
+        <p>© 2026 Flyby Power. All rights reserved.</p>
+        <p>No advance payment · Before &amp; after photo proof on every visit</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       LEGAL DIALOGS
+       ============================================ -->
+  <dialog class="bk-modal" id="bkPrivacyModal" aria-labelledby="bkPrivacyTitle">
+    <div class="bk-modal-head">
+      <div>
+        <p class="bk-overline">Legal</p>
+        <h2 id="bkPrivacyTitle">Privacy Policy</h2>
+      </div>
+      <button type="button" class="bk-modal-close" data-close-dialog aria-label="Close privacy policy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="bk-modal-body">
+      <p>This Privacy Policy explains how Flyby Power collects and uses the information you share when you book a solar
+        panel cleaning visit. Last updated: December 2026.</p>
+      <h3>What we collect</h3>
+      <ul>
+        <li>Your name, phone number and (if you choose to share it) your email address.</li>
+        <li>Your complete address, district and any access instructions you add.</li>
+        <li>Your selected system size, cleaning plan, preferred date and time slot.</li>
+      </ul>
+      <h3>How we use it</h3>
+      <ul>
+        <li>To record, confirm and deliver your cleaning booking and send visit reminders.</li>
+        <li>To share before-and-after photographs and respond to support requests.</li>
+        <li>We do not sell your personal information or use it for unrelated marketing.</li>
+      </ul>
+      <h3>Storage and retention</h3>
+      <p>Booking details are stored in our booking system and are available only to the Flyby Power team. We keep them
+        for as long as needed to service your booking and care plan, or until you ask us to remove them.</p>
+      <h3>Your choices</h3>
+      <p>To access, correct or delete your details, get in touch through our <a href="contact.html">Contact page</a>.</p>
+    </div>
+    <div class="bk-modal-foot">
+      <button type="button" class="bk-btn bk-btn-primary" data-close-dialog>Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="bk-modal" id="bkTermsModal" aria-labelledby="bkTermsTitle">
+    <div class="bk-modal-head">
+      <div>
+        <p class="bk-overline">Legal</p>
+        <h2 id="bkTermsTitle">Terms &amp; Conditions</h2>
+      </div>
+      <button type="button" class="bk-modal-close" data-close-dialog aria-label="Close terms and conditions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="bk-modal-body">
+      <p>These terms apply to solar panel cleaning bookings made with Flyby Power through this page. Last updated:
+        December 2026.</p>
+      <h3>Bookings and quotes</h3>
+      <ul>
+        <li>A submitted booking is recorded and confirmed with a booking reference. Our team may contact you to verify
+          access details or reschedule a visit.</li>
+        <li>One-Time Wash is priced at ₹1,300 per visit and Care Plan · 2 at ₹2,080 per year. Care Plan · 4 and systems
+          above 10 kW are priced on request after we review your system.</li>
+        <li>No advance payment is required. Payment is collected after the service as arranged with our team.</li>
+      </ul>
+      <h3>Scheduling and access</h3>
+      <ul>
+        <li>Preferred date and time slots are subject to confirmation and weather. Unsafe rooftop conditions may require
+          a reschedule at no extra charge.</li>
+        <li>Please make sure safe rooftop access is available and share any gate, parking or access notes in advance.</li>
+      </ul>
+      <h3>Scope of service</h3>
+      <ul>
+        <li>Standard cleaning includes a full panel wash, a quick visual inspection and before-and-after photographs.
+        </li>
+        <li>Electrical repairs, panel lifting, warranty work and structural maintenance are not part of a cleaning visit
+          unless separately agreed in writing.</li>
+        <li>Care plans include the stated number of scheduled cleanings over 12 months from the first visit, along with
+          reminders and priority booking.</li>
+      </ul>
+      <h3>After your visit</h3>
+      <p>Please report any concern about a completed visit within 48 hours through our <a href="contact.html">Contact
+          page</a> so we can review it. Our responsibility for a booking is limited to the cleaning service provided.</p>
+    </div>
+    <div class="bk-modal-foot">
+      <button type="button" class="bk-btn bk-btn-primary" data-close-dialog>Close</button>
+    </div>
+  </dialog>
+
+  <div class="bk-sr-only" id="bkLive" role="status" aria-live="polite"></div>
+  <noscript>
+    <div class="bk-noscript">This booking page needs JavaScript enabled to select a plan, schedule a visit and record
+      your booking. You can also reach us through the <a href="contact.html">contact page</a>.</div>
+  </noscript>
+
+  <script type="module" src="booking.js"></script>
+</body>
+
+</html>

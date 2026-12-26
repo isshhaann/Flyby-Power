@@ -636,12 +636,14 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--shop-indigo);
-  background: rgba(18,33,59,0.07);
-  border: 1px solid rgba(18,33,59,0.12);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(18,33,59,0.14);
+  box-shadow: 0 2px 8px rgba(18,33,59,0.08);
   border-radius: 6px;
   padding: 3px 9px;
   z-index: 2;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Image tile */
@@ -743,9 +745,20 @@
   margin-top: auto;
 }
 
-.shop-price {
+.shop-warranty {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--shop-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--shop-muted);
+  white-space: nowrap;
+}
+
+.shop-warranty strong {
   font-family: var(--shop-mono);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--shop-indigo);
   letter-spacing: -0.01em;
@@ -758,6 +771,8 @@
   color: var(--shop-amber-d);
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  white-space: nowrap;
+  margin-left: auto;
   transition: border-color 0.2s, color 0.2s;
 }
 
@@ -1155,11 +1170,23 @@
   .shop-card-name {
     font-size: 0.84rem;
   }
-  .shop-price {
-    font-size: 0.92rem;
+  .shop-card-footer {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .shop-spec-label,
+  .shop-spec-value {
+    font-size: 0.72rem;
+  }
+  .shop-warranty {
+    font-size: 0.67rem;
+    gap: 3px;
+  }
+  .shop-warranty strong {
+    font-size: 0.8rem;
   }
   .shop-details-link {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
   }
   .shop-main {
     padding: 32px 12px 40px;
@@ -1179,5 +1206,19 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+  }
+}
+
+/* Very small phones: single-column cards keep specs & warranty readable */
+@media (max-width: 360px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+  .shop-card-img-wrap {
+    height: 170px;
+    padding: 14px;
+  }
+  .shop-card-img {
+    max-height: 142px;
   }
 }

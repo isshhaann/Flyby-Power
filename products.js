@@ -61,10 +61,7 @@
     all: 'All',
     panel: 'Panels',
     inverter: 'Inverters',
-    battery: 'Batteries',
-    ev: 'EV Chargers',
-    mounting: 'Mounting',
-    accessory: 'Accessories'
+    'micro-inverter': 'Micro Inverters'
   };
 
   function applyFilter() {

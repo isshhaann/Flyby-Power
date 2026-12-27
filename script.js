@@ -17,6 +17,21 @@ function initInteractive() {
     });
   }
 
+  // About Flyby Power icons: duplicate the row so the mobile marquee loops
+  // seamlessly (must run before Lucide/icons are rendered).
+  if (typeof document !== 'undefined') {
+    const aboutIconsRow = document.querySelector('.about-icons-row');
+    if (aboutIconsRow && !aboutIconsRow.querySelector('.about-icon-clone')) {
+      Array.from(aboutIconsRow.children).forEach(child => {
+        if (!child.classList.contains('about-icon-item')) return;
+        const clone = child.cloneNode(true);
+        clone.classList.add('about-icon-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        aboutIconsRow.appendChild(clone);
+      });
+    }
+  }
+
   // Initialize Lucide icons
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();

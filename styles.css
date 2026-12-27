@@ -1257,6 +1257,11 @@ h6 {
   color: #102A43;
 }
 
+/* Cloned marquee items are only shown by the mobile marquee below */
+.about-icon-clone {
+  display: none;
+}
+
 /* Thin Gray Divider */
 .about-divider {
   width: 100%;
@@ -1329,14 +1334,42 @@ h6 {
     font-size: 2.2rem;
   }
   
-  .about-icons-row {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px 16px;
+  /* Icons scroll as a horizontal marquee on mobile/tablet */
+  .about-icons-marquee {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 48px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
-  
+
+  .about-icons-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    gap: 0;
+    margin-bottom: 0;
+    animation: aboutIconsMarquee 18s linear infinite;
+    will-change: transform;
+  }
+
+  .about-icons-marquee:hover .about-icons-row {
+    animation-play-state: paused;
+  }
+
   .about-icon-item {
-    flex: 0 0 40%; /* 2 items per row on tablet/mobile */
+    flex: 0 0 auto;
+    min-width: 96px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+
+  .about-icon-clone {
+    display: flex;
+  }
+
+  .about-icon-label {
+    white-space: nowrap;
   }
   
   .about-stats-row {
@@ -1349,9 +1382,29 @@ h6 {
   }
 }
 
-@media (max-width: 480px) {
-  .about-icon-item {
-    flex: 0 0 100%; /* stack icon badges on small screen sizes */
+@keyframes aboutIconsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-icons-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .about-icons-marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .about-icons-row {
+    animation: none;
+    will-change: auto;
+  }
+  .about-icon-clone {
+    display: none;
   }
 }
 

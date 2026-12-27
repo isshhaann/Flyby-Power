@@ -162,32 +162,138 @@
     // ============================================
     // CONTACT FORM
     // ============================================
+    // Replace with your deployed Google Apps Script Web App URL (ending in /exec)
+    var CONTACT_ENDPOINT =
+      'https://script.google.com/macros/s/AKfycbzBBG_AXpVWpST29QGGLGdCGklYQ3FIy-rjlgGAdoffBwswaULacRkqei_vT2_SeWA/exec';
+    var CONTACT_ENDPOINT_PLACEHOLDER = 'REPLACE_WITH_YOUR_CONTACT_DEPLOYMENT_ID';
+
     var contactForm = document.getElementById('contactForm');
     if (contactForm) {
+      var isSubmitting = false;
+      var requestId = '';
+
+      function makeRequestId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'inq-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+      }
+
+      var statusEl = document.createElement('p');
+      statusEl.className = 'contact-form-status';
+      statusEl.setAttribute('aria-live', 'polite');
+      statusEl.style.marginTop = '12px';
+      statusEl.style.fontSize = '0.92rem';
+      statusEl.style.display = 'none';
+      contactForm.appendChild(statusEl);
+
+      function showStatus(msg, isError) {
+        statusEl.textContent = msg;
+        statusEl.style.color = isError ? '#c62828' : '#2e7d32';
+        statusEl.style.display = msg ? 'block' : 'none';
+      }
+
       contactForm.addEventListener('submit', function (event) {
         event.preventDefault();
+        if (isSubmitting) return;
 
         var submitBtn = contactForm.querySelector('.form-submit');
         if (!submitBtn || submitBtn.disabled) return;
 
-        var originalText = submitBtn.textContent;
+        var name = (document.getElementById('contactName').value || '').trim();
+        var phone = (document.getElementById('contactPhone').value || '').trim();
+        var email = (document.getElementById('contactEmail').value || '').trim();
+        var service = (document.getElementById('contactService').value || '').trim();
+        var message = (document.getElementById('contactMessage').value || '').trim();
 
+        if (!name || !phone || !email || !service || !message) {
+          showStatus('Please fill in all required fields.', true);
+          return;
+        }
+
+        var phoneDigits = phone.replace(/\D/g, '');
+        if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+          showStatus('Please enter a valid phone number.', true);
+          return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          showStatus('Please enter a valid email address.', true);
+          return;
+        }
+
+        if (CONTACT_ENDPOINT.indexOf(CONTACT_ENDPOINT_PLACEHOLDER) !== -1) {
+          showStatus('Contact form endpoint is not configured yet.', true);
+          return;
+        }
+
+        if (!requestId) requestId = makeRequestId();
+
+        var originalText = submitBtn.textContent;
+        isSubmitting = true;
+        showStatus('', false);
         submitBtn.textContent = 'Sending...';
         submitBtn.style.opacity = '0.7';
         submitBtn.disabled = true;
 
-        window.setTimeout(function () {
-          submitBtn.textContent = '✓ Message Sent!';
-          submitBtn.style.background = '#2e7d32';
-          submitBtn.style.opacity = '1';
+        var params = new URLSearchParams({
+          name: name,
+          phone: phone,
+          email: email,
+          service: service,
+          message: message,
+          requestId: requestId,
+          source: 'flyby-website-contact'
+        });
 
-          window.setTimeout(function () {
-            contactForm.reset();
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timeoutId = controller
+          ? window.setTimeout(function () { controller.abort(); }, 30000)
+          : null;
+
+        fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          body: params,
+          redirect: 'follow',
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return null; }).then(function (data) {
+              if (!response.ok || !data || data.ok !== true || !data.inquiry || !data.inquiry.inquiryId) {
+                var errMsg = (data && data.error) ? data.error : 'Unable to send your message right now. Please try again.';
+                throw new Error(errMsg);
+              }
+              return data.inquiry;
+            });
+          })
+          .then(function (inquiry) {
+            submitBtn.textContent = '✓ Message Sent!';
+            submitBtn.style.background = '#2e7d32';
+            submitBtn.style.opacity = '1';
+            showStatus('Thank you! Your inquiry ID is ' + inquiry.inquiryId + '.', false);
+            requestId = '';
+
+            window.setTimeout(function () {
+              contactForm.reset();
+              submitBtn.textContent = originalText;
+              submitBtn.style.background = '';
+              submitBtn.disabled = false;
+              isSubmitting = false;
+            }, 3000);
+          })
+          .catch(function (err) {
+            var msg = err && err.name === 'AbortError'
+              ? 'Request timed out. Please try again.'
+              : (err && err.message) || 'Unable to send your message right now.';
+            showStatus(msg, true);
             submitBtn.textContent = originalText;
-            submitBtn.style.background = '';
+            submitBtn.style.opacity = '1';
             submitBtn.disabled = false;
-          }, 3000);
-        }, 1500);
+            isSubmitting = false;
+          })
+          .finally(function () {
+            if (timeoutId) window.clearTimeout(timeoutId);
+          });
       });
     }
   }

@@ -2,7 +2,7 @@
 // FLYBY POWER — Solar Panel Cleaning Booking
 // Client logic for booking.html: stepper, selection cards,
 // calendar + time slots, live summary, validation and the
-// POST /api/bookings submission that records the booking.
+// Google Apps Script submission that saves the booking to Google Sheets.
 // ============================================================
 import {
   SYSTEM_SIZES,
@@ -21,6 +21,14 @@ import {
 // (country code + number, digits only) when it is available.
 const WHATSAPP_NUMBER = '91XXXXXXXXXX';
 const WA_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
+// Google Apps Script Web App endpoint used to store bookings in the team's
+// Google Sheet. Deploy the script in google-apps-script/Code.gs with access
+// set to "Anyone", then replace the placeholder below with the /exec URL.
+// This URL is not a secret; never put Google passwords or API keys here.
+const BOOKING_ENDPOINT =
+  'https://script.google.com/macros/s/AKfycbweYLyVfS7lNzrhJwWHMMwnDbvxFkU9_oYe-fpOW1S7pEWUXs-ssHDnsMfAujebmNKzVA/exec';
+const BOOKING_ENDPOINT_PLACEHOLDER = 'REPLACE_WITH_YOUR_DEPLOYMENT_ID';
+const BOOKING_REQUEST_TIMEOUT_MS = 30000;
 const MAX_ADVANCE_DAYS = 366;
 const FIELD_NAMES = ['fullName', 'phone', 'email', 'address', 'district', 'instructions'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -29,9 +37,10 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
 const el = {
-  header: $('#bkHeader'),
-  menuBtn: $('#bkMenuBtn'),
-  mobileNav: $('#bkMobileNav'),
+  header: $('#navbar'),
+  menuBtn: $('#navHamburger'),
+  menuLinks: $('#navLinks'),
+  overlay: $('#navOverlay'),
   card: $('#bookingCard'),
   layout: $('#bookingLayout'),
   confirmation: $('#bkConfirmation'),
@@ -79,6 +88,7 @@ const el = {
   confirmTitle: $('#bkConfirmTitle'),
   confRef: $('#confRef'),
   confName: $('#confName'),
+  confStatus: $('#confStatus'),
   confSystem: $('#confSystem'),
   confPlan: $('#confPlan'),
   confDate: $('#confDate'),
@@ -253,10 +263,11 @@ function syncBodyScrollLock() {
 
 function setMenu(open) {
   menuOpen = Boolean(open);
-  if (!el.header || !el.menuBtn || !el.mobileNav) return;
-  el.header.classList.toggle('is-menu-open', menuOpen);
-  el.mobileNav.classList.toggle('is-open', menuOpen);
-  el.mobileNav.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+  if (!el.menuBtn || !el.menuLinks || !el.overlay) return;
+  el.header.classList.toggle('menu-open', menuOpen);
+  el.menuBtn.classList.toggle('active', menuOpen);
+  el.menuLinks.classList.toggle('active', menuOpen);
+  el.overlay.classList.toggle('active', menuOpen);
   el.menuBtn.setAttribute('aria-expanded', menuOpen ? 'true' : 'false');
   el.menuBtn.setAttribute('aria-label', menuOpen ? 'Close menu' : 'Open menu');
   syncBodyScrollLock();
@@ -264,7 +275,7 @@ function setMenu(open) {
 
 function onHeaderScroll() {
   if (!el.header) return;
-  el.header.classList.toggle('is-scrolled', window.scrollY > 24);
+  el.header.classList.toggle('scrolled', window.scrollY > 50);
 }
 
 /* ------------------------------------------------------------
@@ -498,6 +509,7 @@ function selectDate(iso) {
   if (!isDaySelectable(iso)) return;
   const hadTimeError = Boolean(errors.time);
   state.selectedDate = iso;
+  state.idempotencyKey = null;
   errors.date = '';
   if (state.selectedTime && !slotIsAvailable(iso, state.selectedTime)) {
     state.selectedTime = '';
@@ -517,6 +529,7 @@ function selectSlot(slotId) {
     return;
   }
   state.selectedTime = slotId;
+  state.idempotencyKey = null;
   errors.time = '';
   syncStep2Errors();
   renderSlots();
@@ -733,7 +746,7 @@ function updateActionButtons() {
   }
   if (el.primaryLabel) {
     el.primaryLabel.textContent = submitting
-      ? 'Recording Booking...'
+      ? 'Saving Booking...'
       : state.step === 3
         ? 'Confirm Booking'
         : 'Continue';
@@ -901,6 +914,65 @@ function buildPayload() {
   };
 }
 
+/* ------------------------------------------------------------
+   Google Apps Script (Google Sheets) booking backend
+   ------------------------------------------------------------ */
+function getBookingEndpoint() {
+  const override =
+    typeof window !== 'undefined' && typeof window.FLYBY_BOOKING_ENDPOINT === 'string'
+      ? window.FLYBY_BOOKING_ENDPOINT.trim()
+      : '';
+  const url = override || String(BOOKING_ENDPOINT || '').trim();
+  if (
+    !url ||
+    url.indexOf(BOOKING_ENDPOINT_PLACEHOLDER) !== -1 ||
+    !/^https:\/\/script\.google\.com\/(?:a\/)?macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)
+  ) {
+    return '';
+  }
+  return url;
+}
+
+function buildBookingParams(payload, quote) {
+  const view = getQuoteView();
+  const slot = TIME_SLOTS.find((item) => item.id === payload.time) || null;
+  const params = new URLSearchParams();
+  const totalPrice =
+    quote && !quote.custom && quote.amount != null ? String(quote.amount) : 'On Request';
+
+  params.append('requestId', payload.idempotencyKey);
+  params.append('fullName', payload.customer.fullName);
+  params.append('phone', payload.customer.phone);
+  params.append('email', payload.customer.email);
+  params.append('district', payload.customer.district);
+  params.append('address', payload.customer.address);
+  params.append('instructions', payload.customer.instructions);
+  params.append('systemId', payload.systemId);
+  params.append('system', view.system ? view.system.name : '');
+  params.append('planId', payload.planId);
+  params.append('plan', view.plan ? view.plan.name : '');
+  params.append('visits', quote ? String(quote.visits) : '');
+  params.append('preferredDate', payload.date);
+  params.append('preferredTimeId', payload.time);
+  params.append('preferredTime', slot ? slot.label : payload.time);
+  params.append('totalPrice', totalPrice);
+  params.append('source', 'booking-page');
+
+  return params;
+}
+
+function readBookingResponse(response) {
+  return response.text().then((text) => {
+    let data = null;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      data = null;
+    }
+    return data;
+  });
+}
+
 function handleServerFieldErrors(fields, message) {
   let step1 = false;
   let step2 = false;
@@ -949,10 +1021,13 @@ function showConfirmation(booking) {
   state.confirmed = true;
   state.submitting = false;
 
+  const bookingId = String(booking.bookingId || booking.reference || '').trim();
+  const status = String(booking.status || 'Pending').trim() || 'Pending';
   const slot = TIME_SLOTS.find((item) => item.id === booking.time) || null;
   const custom = Boolean(booking.customQuote) || booking.amount == null;
 
-  if (el.confRef) el.confRef.textContent = booking.reference;
+  if (el.confRef) el.confRef.textContent = bookingId;
+  if (el.confStatus) el.confStatus.textContent = status;
   if (el.confName) el.confName.textContent = booking.customerName || readCustomer().fullName.trim();
   if (el.confSystem) el.confSystem.textContent = booking.systemSize || '—';
   if (el.confPlan) el.confPlan.textContent = booking.plan || '—';
@@ -968,7 +1043,7 @@ function showConfirmation(booking) {
   if (el.confirmation) el.confirmation.hidden = false;
   updateActionButtons();
 
-  announce(`Booking confirmed. Your reference is ${booking.reference}.`);
+  announce(`Booking confirmed. Your booking ID is ${bookingId}. Status: ${status}.`);
   if (el.confirmTitle) el.confirmTitle.focus({ preventScroll: true });
   scrollToCard();
 }
@@ -1000,36 +1075,45 @@ async function submitBooking() {
   }
 
   clearSubmitError();
+
+  const endpoint = getBookingEndpoint();
+  if (!endpoint) {
+    const message =
+      'Online booking is temporarily unavailable. Please try again shortly or send us a message on WhatsApp.';
+    setSubmitError(message);
+    announce(message);
+    if (el.submitError) el.submitError.focus({ preventScroll: true });
+    scrollToEl(el.submitError, 130);
+    return;
+  }
+
   if (!state.idempotencyKey) state.idempotencyKey = makeIdempotencyKey();
   const payload = buildPayload();
+  const quote = computeQuote(payload.systemId, payload.planId);
+  const requestBody = buildBookingParams(payload, quote);
 
   state.submitting = true;
   updateActionButtons();
 
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+  const timeoutId = window.setTimeout(() => controller.abort(), BOOKING_REQUEST_TIMEOUT_MS);
 
   try {
-    const response = await fetch('/api/bookings', {
+    const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
+      body: requestBody,
       signal: controller.signal,
+      redirect: 'follow',
     });
 
-    let data = null;
-    try {
-      data = await response.json();
-    } catch {
-      data = null;
-    }
+    const data = await readBookingResponse(response);
 
     if (!response.ok) {
       const serverMessage =
         data && typeof data.error === 'string' && data.error.trim() ? data.error.trim() : '';
       const error = new Error(
         response.status >= 500
-          ? "We couldn't record your booking right now. Your details are still here — please try again in a moment."
+          ? "We couldn't save your booking right now. Your details are still here — please try again in a moment."
           : serverMessage || 'Please check your details and try again.'
       );
       error.status = response.status;
@@ -1040,19 +1124,43 @@ async function submitBooking() {
       throw error;
     }
 
-    if (
-      !data ||
-      data.ok !== true ||
-      !data.booking ||
-      typeof data.booking.reference !== 'string' ||
-      !data.booking.reference.trim()
-    ) {
-      const error = new Error('The booking service did not return a stored booking reference.');
+    if (!data || typeof data !== 'object') {
+      const error = new Error('The booking service returned an unreadable response. Please try again.');
       error.status = response.status;
       throw error;
     }
 
-    showConfirmation(data.booking);
+    if (data.ok !== true) {
+      const serverMessage =
+        typeof data.error === 'string' && data.error.trim() ? data.error.trim() : '';
+      const error = new Error(serverMessage || 'Please check your details and try again.');
+      error.status = response.status;
+      error.fields =
+        data.fields && typeof data.fields === 'object' && !Array.isArray(data.fields)
+          ? data.fields
+          : null;
+      throw error;
+    }
+
+    // Only a structured acknowledgement from the web app counts as a saved
+    // booking. HTML error/login pages or empty bodies are treated as failures.
+    const booking = data.booking;
+    const bookingId =
+      booking && typeof booking.bookingId === 'string' && booking.bookingId.trim()
+        ? booking.bookingId.trim()
+        : booking && typeof booking.reference === 'string'
+          ? booking.reference.trim()
+          : '';
+    if (!booking || !bookingId) {
+      const error = new Error('The booking service did not confirm a saved booking ID.');
+      error.status = response.status;
+      throw error;
+    }
+
+    if (!booking.bookingId) booking.bookingId = bookingId;
+    if (!booking.reference) booking.reference = bookingId;
+
+    showConfirmation(booking);
   } catch (error) {
     if (error && error.fields) {
       handleServerFieldErrors(error.fields, error.message);
@@ -1111,8 +1219,13 @@ function wireEvents() {
   if (el.menuBtn) {
     el.menuBtn.addEventListener('click', () => setMenu(!menuOpen));
   }
-  if (el.mobileNav) {
-    $$('a', el.mobileNav).forEach((link) => {
+  if (el.overlay) {
+    el.overlay.addEventListener('click', () => {
+      if (menuOpen) setMenu(false);
+    });
+  }
+  if (el.menuLinks) {
+    $$('a', el.menuLinks).forEach((link) => {
       link.addEventListener('click', () => {
         if (menuOpen) setMenu(false);
       });
@@ -1128,13 +1241,14 @@ function wireEvents() {
     }
   });
   window.addEventListener('resize', () => {
-    if (menuOpen && window.innerWidth > 900) setMenu(false);
+    if (menuOpen && window.innerWidth > 960) setMenu(false);
   });
 
   el.systemInputs.forEach((input) => {
     input.addEventListener('change', () => {
       if (!input.checked) return;
       state.systemId = input.value;
+      state.idempotencyKey = null;
       errors.systemId = '';
       syncStep1Errors();
       updateSelectedCards();
@@ -1146,6 +1260,7 @@ function wireEvents() {
     input.addEventListener('change', () => {
       if (!input.checked) return;
       state.planId = input.value;
+      state.idempotencyKey = null;
       errors.planId = '';
       syncStep1Errors();
       updateSelectedCards();
@@ -1210,7 +1325,8 @@ function wireEvents() {
   });
 
   $$('[data-legal]').forEach((button) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
       const dialog = button.dataset.legal === 'privacy' ? el.privacyModal : el.termsModal;
       openDialog(dialog);
     });

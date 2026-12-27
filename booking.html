@@ -12,60 +12,42 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Outfit:wght@400;500;600;700;800;900&amp;display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="booking.css">
 </head>
 
-<body>
+<body class="bk-page">
   <a class="bk-skip-link" href="#booking">Skip to booking</a>
 
   <!-- ============================================
-       HEADER
+       NAVIGATION (shared site header)
        ============================================ -->
-  <header class="bk-header" id="bkHeader">
-    <div class="bk-container bk-header-inner">
-      <a href="index.html" class="bk-brand" aria-label="Flyby Power — home">
-        <span class="bk-brand-badge">
-          <img src="images/logo.png" alt="" width="321" height="286">
-        </span>
-        <span class="bk-brand-name">FLYBY <em>POWER</em></span>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo" id="navLogo">
+        <img src="images/logo.png" class="nav-logo-img" alt="Flyby Power Logo">
+        <span class="nav-brand-name">Flyby Power</span>
       </a>
-
-      <nav class="bk-nav" aria-label="Primary">
+      <div class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
-        <a href="index.html#services">Services</a>
         <a href="index.html#about">About</a>
-        <a href="#booking" class="bk-nav-cta">
-          Book Now
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
-      </nav>
-
-      <button class="bk-menu-btn" id="bkMenuBtn" type="button" aria-label="Open menu" aria-controls="bkMobileNav"
-        aria-expanded="false">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#solar">Solar Solutions</a>
+        <a href="index.html#ev-chargers">EV Chargers</a>
+        <a href="index.html#training">Training</a>
+        <a href="products.html">Shop</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Open menu"
+        aria-controls="navLinks" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </div>
-
-    <nav class="bk-mobile-nav" id="bkMobileNav" aria-label="Mobile" aria-hidden="true">
-      <a href="index.html">Home</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#about">About</a>
-      <a href="#booking" class="bk-mobile-cta">
-        Book Now
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </nav>
-  </header>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
 
   <main>
     <!-- ============================================
@@ -695,7 +677,7 @@
             </aside>
           </div>
 
-          <!-- Booking confirmation (only shown after the server records the booking) -->
+          <!-- Booking confirmation (only shown after the Apps Script backend confirms the booking was saved) -->
           <div class="bk-confirmation" id="bkConfirmation" hidden>
             <div class="bk-confirm-inner">
               <div class="bk-confirm-icon" aria-hidden="true">
@@ -707,10 +689,10 @@
               <p class="bk-overline bk-overline--center">Booking Received</p>
               <h3 class="bk-confirm-title" id="bkConfirmTitle" tabindex="-1">Booking Confirmed!</h3>
               <p class="bk-confirm-text">Thank you for choosing FLYBY POWER. Your solar panel cleaning booking has been
-                received.</p>
+                received and saved. Our team will confirm your appointment shortly.</p>
 
               <div class="bk-confirm-ref">
-                <span>Booking Reference</span>
+                <span>Booking ID</span>
                 <strong id="confRef">—</strong>
               </div>
 
@@ -734,6 +716,10 @@
                 <div class="bk-confirm-item">
                   <dt>Preferred Time</dt>
                   <dd id="confTime">—</dd>
+                </div>
+                <div class="bk-confirm-item bk-confirm-status">
+                  <dt>Booking Status</dt>
+                  <dd id="confStatus">Pending</dd>
                 </div>
                 <div class="bk-confirm-item bk-confirm-amount">
                   <dt>Booking Amount</dt>
@@ -845,44 +831,88 @@
   </main>
 
   <!-- ============================================
-       FOOTER
+       FOOTER (shared site footer)
        ============================================ -->
-  <footer class="bk-footer">
-    <div class="bk-container">
-      <div class="bk-footer-grid">
-        <div class="bk-footer-brand">
-          <a href="index.html" class="bk-brand bk-brand--footer" aria-label="Flyby Power — home">
-            <span class="bk-brand-badge">
-              <img src="images/logo.png" alt="" width="321" height="286">
-            </span>
-            <span class="bk-brand-name">FLYBY <em>POWER</em></span>
-          </a>
-          <p>Professional solar panel cleaning and scheduled care that helps your rooftop system perform at its best.
-          </p>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo.png" class="footer-logo-img" alt="Flyby Power" loading="lazy" decoding="async">
+          <p>Powering a cleaner future with reliable renewable energy solutions for homes, businesses, and institutions
+            across the region.</p>
+          <div class="contact-socials">
+            <a href="#" class="contact-social" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="contact-social" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" class="contact-social" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+            <a href="#" class="contact-social" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+          </div>
         </div>
 
-        <nav class="bk-footer-col" aria-label="Explore">
-          <h3>Explore</h3>
+        <div class="footer-col">
+          <h4>Services</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#services">Services</a></li>
-            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#solar">Solar Installation</a></li>
+            <li><a href="index.html#ev-chargers">EV Chargers</a></li>
+            <li><a href="index.html#training">Training</a></li>
+            <li><a href="index.html#wind-energy">Wind Energy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#gallery">Projects</a></li>
+            <li><a href="index.html#testimonials">Testimonials</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
-        </nav>
+        </div>
 
-        <nav class="bk-footer-col" aria-label="Legal">
-          <h3>Legal</h3>
+        <div class="footer-col">
+          <h4>Solutions</h4>
           <ul>
-            <li><button type="button" class="bk-linklike" data-legal="privacy">Privacy Policy</button></li>
-            <li><button type="button" class="bk-linklike" data-legal="terms">Terms &amp; Conditions</button></li>
+            <li><a href="index.html#solar">Residential Solar</a></li>
+            <li><a href="index.html#solar">Commercial Solar</a></li>
+            <li><a href="index.html#solar">Hybrid Systems</a></li>
+            <li><a href="index.html#ev-chargers">Home EV Chargers</a></li>
+            <li><a href="index.html#ev-chargers">Commercial Chargers</a></li>
           </ul>
-        </nav>
+        </div>
       </div>
 
-      <div class="bk-footer-bottom">
-        <p>© 2026 Flyby Power. All rights reserved.</p>
-        <p>No advance payment · Before &amp; after photo proof on every visit</p>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Flyby Power. All rights reserved. Powering a cleaner future.</p>
+        <div class="footer-bottom-links">
+          <a href="#" data-legal="privacy">Privacy Policy</a>
+          <a href="#" data-legal="terms">Terms of Service</a>
+          <a href="index.html">Sitemap</a>
+        </div>
       </div>
     </div>
   </footer>

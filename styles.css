@@ -8734,3 +8734,81 @@ h6 {
     display: none;
   }
 }
+
+/* ============================================
+   ABOUT SECTION — MOBILE COMPACT & MARQUEE
+   ============================================ */
+.about-icon-clone {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 48px 0;
+  }
+
+  .about-glass-card {
+    padding: 28px 18px;
+  }
+
+  .about-title {
+    margin-bottom: 12px;
+  }
+
+  .about-paragraph {
+    margin-bottom: 20px;
+  }
+
+  .about-icons-marquee {
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .about-icons-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    gap: 24px;
+    animation: aboutIconsMarquee 16s linear infinite;
+  }
+
+  .about-icon-item,
+  .about-icon-clone {
+    flex: 0 0 auto;
+    min-width: 96px;
+  }
+
+  .about-icon-clone {
+    display: flex;
+  }
+
+  .about-divider {
+    margin: 20px auto;
+  }
+
+  .about-stats-row {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .about-stat-col {
+    flex: 1 1 0;
+  }
+
+  .about-stat-val {
+    font-size: 2.25rem;
+  }
+}
+
+@keyframes aboutIconsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

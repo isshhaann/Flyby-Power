@@ -2356,9 +2356,25 @@ h6 {
   .solar-story-card-desc {
     font-size: 16px;
   }
+  .solar-story-panel {
+    min-height: 460px;
+    height: auto;
+    padding: 20px 16px;
+  }
+  .solar-story-glass-card {
+    padding: 22px 18px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .solar-story-features {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
   .feature-chip {
-    font-size: 14px;
-    padding: 6px 14px;
+    font-size: 13px;
+    padding: 6px 12px;
   }
 }
 

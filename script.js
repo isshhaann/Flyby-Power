@@ -1373,71 +1373,88 @@ function initInteractive() {
 
         // Stacked storytelling panels scroll animation
         if (storyWrapper) {
-          // Set initial starting state for story panel contents to animate on scroll
-          gsap.set('.panel-1 .solar-story-glass-card', { opacity: 1, y: 0 });
-          gsap.set('.panel-2 .solar-story-glass-card', { opacity: 0, y: 60 });
-          gsap.set('.panel-3 .solar-story-glass-card', { opacity: 0, y: 60 });
+          const storyMedia = gsap.matchMedia();
 
-          const storyTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: storyWrapper,
-              start: 'top top',
-              end: '+=280%', // extended scroll length for slower, smoother transition
-              scrub: 1.2,    // smooth catch-up interpolation instead of instant jumps
-              pin: true,
-              anticipatePin: 1
-            }
+          // Desktop / tablet: pinned stacked-panel storytelling.
+          // 769px keeps this in sync with the <= 768px layout in styles.css.
+          storyMedia.add('(min-width: 769px)', () => {
+            // Set initial starting state for story panel contents to animate on scroll
+            gsap.set('.panel-1 .solar-story-glass-card', { opacity: 1, y: 0 });
+            gsap.set('.panel-2 .solar-story-glass-card', { opacity: 0, y: 60 });
+            gsap.set('.panel-3 .solar-story-glass-card', { opacity: 0, y: 60 });
+
+            const storyTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: storyWrapper,
+                start: 'top top',
+                end: '+=280%', // extended scroll length for slower, smoother transition
+                scrub: 1.2,    // smooth catch-up interpolation instead of instant jumps
+                pin: true,
+                anticipatePin: 1
+              }
+            });
+
+            // Transition 1: Panel 1 recedes/scales down, Panel 2 slides up from bottom
+            storyTl.to('.solar-story-panel.panel-1', {
+              scale: 0.96,
+              opacity: 0.85,
+              duration: 1,
+              ease: 'power2.inOut' // smoother acceleration/deceleration curve
+            }, 'transition-1')
+            .to('.solar-story-panel.panel-1 .solar-story-img', {
+              y: '12%',
+              scale: 1.05,
+              duration: 1,
+              ease: 'power2.inOut'
+            }, 'transition-1')
+            .to('.solar-story-panel.panel-2', {
+              y: '0%',
+              duration: 1,
+              ease: 'power2.inOut'
+            }, 'transition-1')
+            .to('.panel-2 .solar-story-glass-card', {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: 'power2.out'
+            }, 'transition-1+=0.3');
+
+            // Transition 2: Panel 2 recedes/scales down, Panel 3 slides up from bottom
+            storyTl.to('.solar-story-panel.panel-2', {
+              scale: 0.96,
+              opacity: 0.85,
+              duration: 1,
+              ease: 'power2.inOut'
+            }, 'transition-2')
+            .to('.solar-story-panel.panel-2 .solar-story-img', {
+              y: '12%',
+              scale: 1.05,
+              duration: 1,
+              ease: 'power2.inOut'
+            }, 'transition-2')
+            .to('.solar-story-panel.panel-3', {
+              y: '0%',
+              duration: 1,
+              ease: 'power2.inOut'
+            }, 'transition-2')
+            .to('.panel-3 .solar-story-glass-card', {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: 'power2.out'
+            }, 'transition-2+=0.3');
           });
 
-          // Transition 1: Panel 1 recedes/scales down, Panel 2 slides up from bottom
-          storyTl.to('.solar-story-panel.panel-1', {
-            scale: 0.96,
-            opacity: 0.85,
-            duration: 1,
-            ease: 'power2.inOut' // smoother acceleration/deceleration curve
-          }, 'transition-1')
-          .to('.solar-story-panel.panel-1 .solar-story-img', {
-            y: '12%',
-            scale: 1.05,
-            duration: 1,
-            ease: 'power2.inOut'
-          }, 'transition-1')
-          .to('.solar-story-panel.panel-2', {
-            y: '0%',
-            duration: 1,
-            ease: 'power2.inOut'
-          }, 'transition-1')
-          .to('.panel-2 .solar-story-glass-card', {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power2.out'
-          }, 'transition-1+=0.3');
-
-          // Transition 2: Panel 2 recedes/scales down, Panel 3 slides up from bottom
-          storyTl.to('.solar-story-panel.panel-2', {
-            scale: 0.96,
-            opacity: 0.85,
-            duration: 1,
-            ease: 'power2.inOut'
-          }, 'transition-2')
-          .to('.solar-story-panel.panel-2 .solar-story-img', {
-            y: '12%',
-            scale: 1.05,
-            duration: 1,
-            ease: 'power2.inOut'
-          }, 'transition-2')
-          .to('.solar-story-panel.panel-3', {
-            y: '0%',
-            duration: 1,
-            ease: 'power2.inOut'
-          }, 'transition-2')
-          .to('.panel-3 .solar-story-glass-card', {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power2.out'
-          }, 'transition-2+=0.3');
+          // Mobile (<= 768px): panels stack in normal flow (see styles.css), so
+          // the pinned scrub timeline does not apply. Without this branch the
+          // pin-spacer adds thousands of pixels of empty scroll and panels 2/3
+          // stay at opacity 0, which makes the cards look blank/missing.
+          storyMedia.add('(max-width: 768px)', () => {
+            gsap.set(
+              '.solar-story-panel, .solar-story-panel .solar-story-img, .solar-story-glass-card',
+              { clearProps: 'all' }
+            );
+          });
         }
       }
 
